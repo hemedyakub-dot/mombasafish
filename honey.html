@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honey Catalogue · Mangrove &amp; Wild Forest Honey | MombasaFish</title>
+<meta name="description" content="Order Mangrove Honey and Wild Forest Honey from the Kenyan coast. Retail from 0.25 kg, wholesale price on every honey when your order reaches 7 kg. Order in two minutes, pay by M-Pesa after we confirm.">
+<link rel="canonical" href="https://mombasafish.com/honey">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_KE">
+<meta property="og:site_name" content="MombasaFish">
+<meta property="og:title" content="MombasaFish Honey Catalogue">
+<meta property="og:description" content="Natural Honey. Coastal Heritage. Quality You Can Trust. Mangrove and Wild Forest Honey — wholesale price from 7 kg.">
+<meta property="og:url" content="https://mombasafish.com/honey">
+<meta property="og:image" content="https://mombasafish.com/images/honey-bees-flying.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5a3a06">
+<link rel="preconnect" href="https://tcpqbrchpxpshmqprbkv.supabase.co" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="images/logo.jpg">
+<link rel="preload" as="image" href="images/honey-bees-flying.jpg" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---- Honey catalogue (scoped .hy-) ---- */
+:root{--hy-dark:#3d2604;--hy-deep:#5a3a06;--hy-amber:#c98a12;--hy-gold:#f2b632;--hy-cream:#fff8e8;--hy-comb:#fdf0cf;--hy-line:rgba(90,58,6,.16);--hy-ok:#0b5e3c}
+body.hy{background:var(--hy-cream)}
+.hy [hidden]{display:none!important}
+.hy-hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;
+  background:#3d2604 url("images/honey-bees-flying.jpg") 58% 40%/cover no-repeat}
+.hy-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,24,2,.15) 0%,rgba(40,24,2,.35) 45%,rgba(40,24,2,.88) 100%)}
+.hy-hero .in{position:relative;width:min(1100px,100%);margin:0 auto;padding:2rem 1.2rem 2.4rem}
+.hy-kick{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--hy-gold);margin-bottom:.6rem}
+.hy-hero h1{font-family:var(--font-display);font-size:clamp(1.9rem,6.4vw,3.6rem);line-height:1.05;letter-spacing:.01em;text-transform:uppercase;margin-bottom:.7rem;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hy-tag{font-size:clamp(1.02rem,3.2vw,1.3rem);font-weight:600;max-width:34rem;margin-bottom:1.3rem;color:#fff6dc}
+.hy-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:54px;padding:0 1.6rem;border-radius:999px;border:0;cursor:pointer;
+  font:700 1.02rem var(--font-body);text-decoration:none;background:var(--hy-gold);color:var(--hy-dark);box-shadow:0 6px 20px rgba(242,182,50,.35);transition:transform .15s ease}
+.hy-btn:hover{transform:translateY(-1px)}
+.hy-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.hy-btn.sec{background:#fff;color:var(--hy-deep);border:2px solid var(--hy-deep);box-shadow:none}
+.hy-btn.wa{background:#25D366;color:#fff;box-shadow:none}
+.hy-brand{margin-top:1rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#fde9b5}
+.hy-wrap{width:min(1100px,100%);margin:0 auto;padding:0 1.1rem}
+.hy-rule{margin:-1.4rem auto 0;position:relative;z-index:2;width:min(1100px,calc(100% - 2.2rem));background:#fff;border:1px solid var(--hy-line);border-radius:18px;
+  padding:1rem 1.2rem;display:flex;gap:.9rem;align-items:center;box-shadow:0 10px 30px rgba(61,38,4,.12)}
+.hy-rule b{color:var(--hy-deep)}
+.hy-rule .ic{flex:0 0 46px;height:46px;border-radius:12px;background:var(--hy-comb);display:grid;place-items:center;font-size:1.5rem}
+.hy-rule p{margin:0;font-size:.95rem;line-height:1.45}
+.hy-sec{padding:2.4rem 0 1rem;scroll-margin-top:4.5rem}
+.hy-sec h2{font-family:var(--font-display);font-size:clamp(1.3rem,4vw,1.8rem);color:var(--hy-dark);margin-bottom:.35rem}
+.hy-sec .sub{color:#6b5328;margin-bottom:1.2rem;font-size:.95rem}
+.hy-grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.hy-card{background:#fff;border:1px solid var(--hy-line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 16px rgba(61,38,4,.07)}
+.hy-card.on{border-color:var(--hy-amber);box-shadow:0 0 0 3px rgba(201,138,18,.25),0 6px 20px rgba(61,38,4,.1)}
+.hy-im{position:relative;aspect-ratio:16/11;background:var(--hy-comb);overflow:hidden}
+.hy-im img{width:100%;height:100%;object-fit:cover}
+.hy-im .badge{position:absolute;left:.8rem;top:.8rem;background:rgba(61,38,4,.82);color:#fde9b5;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .6rem;border-radius:999px}
+.hy-bd{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.hy-bd h3{font-family:var(--font-display);font-size:1.3rem;color:var(--hy-dark);line-height:1.2}
+.hy-sw{font-family:var(--font-mono);font-size:.74rem;color:#8a6a2c;letter-spacing:.06em;margin-top:-.3rem}
+.hy-desc{font-size:.93rem;color:#4a3a1e;margin:0}
+.hy-prices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.25rem 0}
+.hy-pr{border:1px solid var(--hy-line);border-radius:14px;padding:.6rem .7rem;background:var(--hy-cream)}
+.hy-pr span{display:block;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#8a6a2c}
+.hy-pr b{display:block;font-size:1.12rem;color:var(--hy-dark)}
+.hy-pr small{color:#8a6a2c;font-size:.74rem}
+.hy-pr.ws{background:#fff4d6;border-color:rgba(201,138,18,.4)}
+.hy-pr.live{outline:2px solid var(--hy-amber)}
+.hy-min{font-size:.8rem;color:#6b5328;margin:0}
+.hy-qty{display:flex;align-items:center;gap:.5rem;margin-top:auto}
+.hy-qty button{flex:0 0 52px;height:52px;border-radius:14px;border:1px solid var(--hy-line);background:var(--hy-comb);color:var(--hy-dark);font-size:1.5rem;font-weight:700;cursor:pointer}
+.hy-qty button:disabled{opacity:.4;cursor:not-allowed}
+.hy-qty label{flex:1;position:relative}
+.hy-qty input{width:100%;height:52px;border-radius:14px;border:1px solid rgba(90,58,6,.3);text-align:center;font:700 1.2rem var(--font-body);color:var(--hy-dark);padding:0 2.4rem 0 .5rem;background:#fff}
+.hy-qty label::after{content:"kg";position:absolute;right:.85rem;top:50%;transform:translateY(-50%);color:#8a6a2c;font-weight:600;pointer-events:none}
+.hy-quick{display:flex;gap:.4rem;flex-wrap:wrap}
+.hy-quick button{min-height:38px;padding:0 .8rem;border-radius:999px;border:1px solid var(--hy-line);background:#fff;color:var(--hy-deep);font:600 .82rem var(--font-body);cursor:pointer}
+.hy-line-sum{font-size:.88rem;color:var(--hy-deep);font-weight:600;min-height:1.3em}
+/* the photo band */
+.hy-band{position:relative;margin:2.2rem 0 0;color:#fff;background:#3d2604 url("images/honey-bee-flower.jpg") center 40%/cover no-repeat}
+.hy-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,24,2,.9) 0%,rgba(40,24,2,.7) 55%,rgba(40,24,2,.35) 100%)}
+.hy-band .hy-wrap{position:relative;padding-top:2.4rem;padding-bottom:2.4rem}
+.hy-band h2{font-family:var(--font-display);font-size:clamp(1.25rem,4vw,1.7rem);margin-bottom:1rem;color:#fff}
+.hy-steps{list-style:none;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:s;padding:0;margin:0}
+.hy-steps li{counter-increment:s;background:rgba(255,248,232,.1);border:1px solid rgba(253,233,181,.25);border-radius:14px;padding:.85rem .95rem;backdrop-filter:blur(2px)}
+.hy-steps li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hy-gold);color:var(--hy-dark);font-weight:700;margin-right:.5rem}
+.hy-steps b{color:#fff}.hy-steps span{display:block;color:#fde9b5;font-size:.86rem;margin-top:.25rem}
+/* summary */
+.hy-box{background:#fff;border:1px solid var(--hy-line);border-radius:20px;padding:1.2rem;box-shadow:0 4px 16px rgba(61,38,4,.06)}
+.hy-tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.hy-tbl th{text-align:left;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#8a6a2c;font-weight:400;padding:.4rem .3rem;border-bottom:1px solid var(--hy-line)}
+.hy-tbl td{padding:.6rem .3rem;border-bottom:1px solid var(--hy-line);vertical-align:top}
+.hy-tbl .r{text-align:right;white-space:nowrap}
+.hy-tbl tfoot td{border-bottom:0;font-weight:700;color:var(--hy-dark)}
+.hy-tbl tfoot .gt td{font-size:1.15rem;padding-top:.8rem}
+.hy-cat{display:inline-block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .6rem;border-radius:999px;background:var(--hy-comb);color:var(--hy-deep)}
+.hy-cat.ws{background:#dff3ea;color:var(--hy-ok)}
+.hy-msg{border-radius:14px;padding:.85rem 1rem;margin:1rem 0 0;font-size:.95rem}
+.hy-msg.go{background:#dff3ea;color:var(--hy-ok);font-weight:600}
+.hy-msg.more{background:#fff4d6;color:#6b4300}
+.hy-bar{height:10px;border-radius:999px;background:var(--hy-comb);overflow:hidden;margin-top:.6rem}
+.hy-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--hy-amber),var(--hy-gold));width:0;transition:width .3s ease}
+.hy-empty{color:#6b5328;margin:0}
+/* form */
+.hy-form{display:grid;gap:1.2rem}
+.hy-form fieldset{border:0;padding:0;margin:0;display:grid;gap:.85rem;min-width:0}
+.hy-form legend{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hy-amber);margin-bottom:.6rem}
+.hy-row{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.hy-form label.f{display:grid;gap:.3rem;font-size:.88rem;font-weight:600;color:var(--hy-dark)}
+.hy-form label.f small{font-weight:400;color:#8a6a2c}
+.hy-form input[type=text],.hy-form input[type=tel],.hy-form input[type=email],.hy-form select,.hy-form textarea{font:inherit;font-weight:400;padding:.75rem .9rem;border:1px solid rgba(90,58,6,.3);border-radius:12px;background:#fff;color:var(--hy-dark);min-height:50px;width:100%}
+.hy-form textarea{min-height:84px;resize:vertical}
+.hy-form [aria-invalid=true]{border-color:#b3261e;background:#fff6f5}
+.hy-opts{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+.hy-opt{position:relative}
+.hy-opt input{position:absolute;opacity:0;pointer-events:none}
+.hy-opt span{display:grid;gap:.15rem;border:1.5px solid var(--hy-line);border-radius:14px;padding:.8rem .9rem;cursor:pointer;background:#fff;min-height:64px}
+.hy-opt span b{color:var(--hy-dark)}.hy-opt span small{color:#8a6a2c;font-size:.78rem}
+.hy-opt input:checked+span{border-color:var(--hy-amber);background:#fff8e2;box-shadow:0 0 0 3px rgba(201,138,18,.2)}
+.hy-opt input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.hy-check{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;color:#4a3a1e}
+.hy-check input{width:22px;height:22px;margin-top:.1rem;accent-color:var(--hy-amber);flex:0 0 22px}
+.hy-err{background:#fde8e6;color:#8c1d18;border-radius:12px;padding:.8rem 1rem;font-size:.93rem}
+.hy-actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.hy-note{font-size:.85rem;color:#6b5328}
+/* review */
+.hy-dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;font-size:.93rem;margin:0 0 1rem}
+.hy-dl dt{color:#8a6a2c}.hy-dl dd{margin:0;color:var(--hy-dark);font-weight:600;word-break:break-word}
+/* done */
+.hy-done{text-align:center;padding:2rem 1.2rem}
+.hy-done h2{font-family:var(--font-display);color:var(--hy-dark);font-size:clamp(1.4rem,5vw,2rem);margin-bottom:.6rem}
+.hy-ref{display:inline-grid;gap:.2rem;margin:1.1rem auto;background:var(--hy-comb);border:2px dashed var(--hy-amber);border-radius:18px;padding:1rem 1.6rem}
+.hy-ref span{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#8a6a2c}
+.hy-ref b{font-family:var(--font-display);font-size:clamp(1.5rem,6vw,2.1rem);color:var(--hy-dark);letter-spacing:.02em}
+.hy-ref small{color:#6b5328}
+/* sticky bar (phones) */
+.hy-sticky{position:fixed;left:0;right:0;bottom:0;z-index:120;background:var(--hy-dark);color:#fff;padding:.65rem .9rem calc(.65rem + env(safe-area-inset-bottom));display:flex;align-items:center;gap:.8rem;box-shadow:0 -6px 20px rgba(0,0,0,.2);transform:translateY(110%);transition:transform .25s ease}
+.hy-sticky.show{transform:none}
+.hy-sticky .t{flex:1;min-width:0;line-height:1.25}
+.hy-sticky .t b{display:block;font-size:1.08rem}
+.hy-sticky .t span{font-size:.78rem;color:#fde9b5}
+.hy-sticky .hy-btn{min-height:46px;padding:0 1.1rem;font-size:.95rem}
+body.hy.sticky-on .mfwa{bottom:84px}
+@media (min-width:900px){.hy-sticky{display:none}body.hy.sticky-on .mfwa{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.hy-btn,.hy-bar i,.hy-sticky{transition:none}}
+.hy-load{color:#6b5328;padding:1rem 0}
+</style>
+</head>
+<body class="hy">
+<a class="skip" href="#products">Skip to the honey</a>
+<div class="annc">Honey orders · <a href="https://wa.me/254787668888">0787 668 888</a> · Pay by M-Pesa after we confirm</div>
+<header class="hdr">
+  <a class="logo" href="index.html"><img src="images/logo.jpg" alt="MombasaFish logo" width="34" height="34" style="width:34px;height:34px;border-radius:8px;object-fit:cover"><span class="wm">Mombasa<em>Fish</em></span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="catalogue.html">Shop</a>
+    <a href="honey.html" class="on">Honey</a>
+    <a href="wholesale.html">Wholesale</a>
+    <a href="track.html">Track Order</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+<section class="hy-hero" aria-label="MombasaFish Honey Catalogue">
+  <div class="in">
+    <p class="hy-kick">MombasaFish · The Big Fish Shop</p>
+    <h1>MombasaFish<br>Honey Catalogue</h1>
+    <p class="hy-tag">Natural Honey. Coastal Heritage. Quality You Can Trust.</p>
+    <a class="hy-btn" href="#products" id="btnOrderNow">ORDER NOW</a>
+    <p class="hy-brand">Delivery | Quality | Freshness</p>
+  </div>
+</section>
+
+<div class="hy-rule" role="note">
+  <div class="ic" aria-hidden="true">🍯</div>
+  <p><b>Buy more, pay less.</b> When all the honey in your order adds up to <b id="ruleMin">7 kg</b> or more, the <b>wholesale price</b> applies to every honey in it — mix Mangrove and Wild Forest as you like.</p>
+</div>
+
+<section class="hy-sec hy-wrap" id="products" aria-labelledby="prodH">
+  <h2 id="prodH">Choose your honey</h2>
+  <p class="sub">Tap + and − to set the kilograms (steps of 0.25 kg). Choose one honey or both.</p>
+  <div class="hy-grid" id="grid"><p class="hy-load" id="loading">Loading today's honey and prices…</p></div>
+</section>
+
+<section class="hy-band" aria-labelledby="howH">
+  <div class="hy-wrap">
+    <h2 id="howH">How ordering works</h2>
+    <ol class="hy-steps">
+      <li><b>Choose your honey</b><span>Any mix of Mangrove and Wild Forest, from 0.25 kg.</span></li>
+      <li><b>See your price</b><span>Wholesale is applied automatically from 7 kg in total.</span></li>
+      <li><b>Send your details</b><span>Delivery or pickup — no account needed.</span></li>
+      <li><b>We confirm, you pay</b><span>We message you to confirm, then you pay by M-Pesa.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="hy-sec hy-wrap" id="summary" aria-labelledby="sumH">
+  <h2 id="sumH">Your order</h2>
+  <div class="hy-box" aria-live="polite">
+    <div id="sumBody"><p class="hy-empty">No honey chosen yet — add some above.</p></div>
+  </div>
+</section>
+
+<section class="hy-sec hy-wrap" id="details" aria-labelledby="detH" hidden>
+  <h2 id="detH">Your details</h2>
+  <p class="sub">No account needed. We use these only for this order and to contact you about it.</p>
+  <form class="hy-box hy-form" id="form" novalidate>
+    <fieldset>
+      <legend>Who is it for</legend>
+      <div class="hy-row">
+        <label class="f">Full name<input type="text" id="fName" autocomplete="name" maxlength="80" required></label>
+        <label class="f">Mobile number<input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="07xx xxx xxx" maxlength="16" required></label>
+      </div>
+      <label class="f">Email <small>(optional)</small><input type="email" id="fEmail" autocomplete="email" maxlength="120"></label>
+    </fieldset>
+    <fieldset>
+      <legend>How you get it</legend>
+      <div class="hy-opts" role="radiogroup" aria-label="Delivery or pickup">
+        <label class="hy-opt"><input type="radio" name="ful" value="delivery" checked><span><b>Delivery</b><small>Cost confirmed by our team</small></span></label>
+        <label class="hy-opt"><input type="radio" name="ful" value="pickup"><span><b>Pickup</b><small>You collect it</small></span></label>
+      </div>
+      <div class="hy-row">
+        <label class="f">County<select id="fCounty" required><option value="">Choose…</option></select></label>
+        <label class="f">Town or area<input type="text" id="fTown" autocomplete="address-level2" maxlength="80" placeholder="e.g. Nyali, Westlands" required></label>
+      </div>
+      <label class="f"><span id="addrLbl">Delivery address</span><input type="text" id="fAddr" autocomplete="street-address" maxlength="200" required></label>
+      <label class="f">Delivery instructions <small>(optional)</small><textarea id="fNote" maxlength="250" placeholder="Gate, landmark, best time to call…"></textarea></label>
+      <label class="hy-check"><input type="checkbox" id="fRemember" checked><span>Remember my details on this phone for next time</span></label>
+    </fieldset>
+    <div class="hy-err" id="formErr" role="alert" hidden></div>
+    <div class="hy-actions"><button class="hy-btn" type="submit" id="btnReview">Review my order</button></div>
+  </form>
+</section>
+
+<section class="hy-sec hy-wrap" id="review" aria-labelledby="revH" hidden>
+  <h2 id="revH">Check your order</h2>
+  <div class="hy-box">
+    <dl class="hy-dl" id="revWho"></dl>
+    <div id="revLines"></div>
+    <label class="hy-check" style="margin-top:1rem"><input type="checkbox" id="fConfirm"><span>I have checked my order and details. I understand the delivery cost is confirmed by MombasaFish and that I pay by M-Pesa after confirmation.</span></label>
+    <div class="hy-err" id="revErr" role="alert" hidden style="margin-top:1rem"></div>
+    <div class="hy-actions" style="margin-top:1rem">
+      <button class="hy-btn" type="button" id="btnPlace" disabled>Place my order</button>
+      <button class="hy-btn sec" type="button" id="btnEdit">Change something</button>
+    </div>
+  </div>
+</section>
+
+<section class="hy-wrap" id="done" hidden aria-live="polite">
+  <div class="hy-box hy-done">
+    <div style="font-size:2.4rem" aria-hidden="true">🐝</div>
+    <h2>Thank you for ordering from MombasaFish!</h2>
+    <p>Your honey order has been received. Our team will contact you to confirm payment and fulfilment.</p>
+    <div class="hy-ref"><span>Order reference</span><b id="doneRef"></b><small>Tracking code <b id="doneCode" style="font-size:1rem;font-family:var(--font-mono)"></b></small></div>
+    <div id="doneSum"></div>
+    <p class="hy-note">Write down or screenshot your order reference and tracking code — you need both to track your order. Nothing has been charged.</p>
+    <div class="hy-actions" style="justify-content:center;margin-top:1rem">
+      <a class="hy-btn wa" id="doneWa" target="_blank" rel="noopener">Ask us on WhatsApp</a>
+      <a class="hy-btn sec" id="doneTrack" href="track.html" target="_blank" rel="noopener">Track this order</a>
+    </div>
+  </div>
+</section>
+<div style="height:3rem"></div>
+</main>
+
+<div class="hy-sticky" id="sticky" aria-hidden="true">
+  <div class="t"><b id="stTotal">KES 0</b><span id="stInfo">0 kg</span></div>
+  <button class="hy-btn" type="button" id="stGo">Continue</button>
+</div>
+
+<footer>
+  <div class="cols">
+    <div><h2>Pages</h2><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="honey.html">Honey</a><a href="wholesale.html">Wholesale</a><a href="track.html">Track order</a></div>
+    <div><h2>Contact</h2><a href="https://wa.me/254787668888">WhatsApp: 0787 668 888</a><a href="mailto:mombasafish@gmail.com">mombasafish@gmail.com</a><a href="policies.html">Policies &amp; privacy</a></div>
+    <div><h2>Follow us</h2><div class="social"><a href="https://web.facebook.com/mombasafishmarket">Facebook</a><a href="https://instagram.com/mombasafishmarket">Instagram</a><a href="https://youtube.com/mombasafish">YouTube</a><a href="https://tiktok.com/@mombasafish">TikTok</a><a href="https://x.com/mombasa_fish">X</a></div></div>
+  </div>
+  <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — The Big Fish Shop<br>Delivery · Quality · Freshness<br>© 2026 MombasaFish</p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var SB = 'https://tcpqbrchpxpshmqprbkv.supabase.co';
+  var KEY = 'sb_publishable_7YLqP3JMq8AFZQl4XF--bw_itOMj1gA';
+  var WA = '254787668888';
+  var COUNTIES = ['Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado','Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia','Lamu','Machakos','Makueni','Mandera','Marsabit','Meru','Migori','Mombasa',"Murang'a",'Nairobi','Nakuru','Nandi','Narok','Nyamira','Nyandarua','Nyeri','Samburu','Siaya','Taita-Taveta','Tana River','Tharaka-Nithi','Trans Nzoia','Turkana','Uasin Gishu','Vihiga','Wajir','West Pokot'];
+  // photos: the catalogue may give one; otherwise these
+  var PHOTO = { 'mangrove': 'images/asali-mikoko.jpg', 'wild-forest': 'images/honey-bee-flower.jpg' };
+  var S = { cat: null, qty: {}, step: 'choose', clientId: null, sending: false, order: null };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  // money in cents and kg in quarters so 0.1 + 0.2 never shows up
+  function cents(x){ return Math.round(Number(x) * 100); }
+  function kes(c){ var v = c / 100; return 'KES ' + v.toLocaleString('en-KE', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function kg(x){ var v = Math.round(Number(x) * 100) / 100; return v.toLocaleString('en-KE', { maximumFractionDigits: 2 }) + ' kg'; }
+  function uuid(){
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(b);
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function(x){ return (x + 256).toString(16).slice(1); }).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+  function rpc(fn, body){
+    return fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': KEY, 'Authorization': 'Bearer ' + KEY }, body: JSON.stringify(body || {}) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error((j && (j.message || j.hint)) || 'Something went wrong.'); e.status = r.status; throw e; } return j; }); });
+  }
+  function track(ev, p){ try { if (window.mfg) window.mfg(ev, p || {}); } catch(e){} }
+
+  // ---------------------------------------------------------- pricing (mirrors the database)
+  function quote(){
+    var c = S.cat, lines = [], total4 = 0;
+    c.products.forEach(function(p){
+      var q = S.qty[p.slug] || 0; if (q <= 0) return;
+      lines.push({ p: p, kg: q }); total4 += Math.round(q * 4);
+    });
+    var totalKg = total4 / 4, min = Number(c.wholesale_min_kg), ws = totalKg >= min && totalKg > 0;
+    var sub = 0;
+    lines.forEach(function(l){
+      l.unit = cents(ws ? l.p.wholesale_kes_per_kg : l.p.retail_kes_per_kg);
+      l.line = Math.round(l.unit * Math.round(l.kg * 4) / 4);
+      sub += l.line;
+    });
+    return { lines: lines, totalKg: totalKg, min: min, wholesale: ws, sub: sub, short: Math.max(0, Math.round((min - totalKg) * 4) / 4) };
+  }
+
+  // ---------------------------------------------------------- products
+  function renderProducts(){
+    var c = S.cat, g = $('grid');
+    $('ruleMin').textContent = kg(c.wholesale_min_kg);
+    if (!c.products.length) { g.innerHTML = '<p class="hy-empty">No honey is available to order right now. Message us on <a href="https://wa.me/' + WA + '">WhatsApp</a>.</p>'; return; }
+    g.innerHTML = c.products.map(function(p){
+      var img = p.image_url || PHOTO[p.slug] || 'images/honey-bee-flower.jpg';
+      return '<article class="hy-card" id="card-' + esc(p.slug) + '" data-slug="' + esc(p.slug) + '">'
+        + '<div class="hy-im"><img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" width="800" height="550"><span class="badge">' + esc(p.swahili_name || '') + '</span></div>'
+        + '<div class="hy-bd"><h3>' + esc(p.name) + '</h3><div class="hy-sw">' + esc(p.swahili_name || '') + '</div>'
+        + '<p class="hy-desc">' + esc(p.description || '') + '</p>'
+        + '<div class="hy-prices"><div class="hy-pr rt" data-k="r"><span>Retail</span><b>' + kes(cents(p.retail_kes_per_kg)) + '</b><small>per kg</small></div>'
+        + '<div class="hy-pr ws" data-k="w"><span>Wholesale</span><b>' + kes(cents(p.wholesale_kes_per_kg)) + '</b><small>per kg · ' + kg(c.wholesale_min_kg) + '+ in total</small></div></div>'
+        + '<p class="hy-min">Minimum ' + kg(p.min_qty_kg) + ' · steps of ' + kg(p.step_kg) + '</p>'
+        + '<div class="hy-quick">' + [0.5, 1, 2, 5].map(function(v){ return '<button type="button" data-set="' + v + '" aria-label="Set ' + p.name + ' to ' + v + ' kg">' + kg(v) + '</button>'; }).join('') + '</div>'
+        + '<div class="hy-qty"><button type="button" data-d="-1" aria-label="Less ' + esc(p.name) + '">−</button>'
+        + '<label><span class="skip" style="position:absolute;left:-9999px">' + esc(p.name) + ' in kg</span><input type="text" inputmode="decimal" id="q-' + esc(p.slug) + '" value="0" aria-label="' + esc(p.name) + ' in kg"></label>'
+        + '<button type="button" data-d="1" aria-label="More ' + esc(p.name) + '">+</button></div>'
+        + '<div class="hy-line-sum" id="ls-' + esc(p.slug) + '"></div>'
+        + '</div></article>';
+    }).join('');
+    c.products.forEach(function(p){
+      var card = $('card-' + p.slug), inp = $('q-' + p.slug), st = Number(p.step_kg), mn = Number(p.min_qty_kg);
+      card.addEventListener('click', function(e){
+        var b = e.target.closest('button'); if (!b) return;
+        var cur = S.qty[p.slug] || 0, nv = cur;
+        if (b.dataset.d) {
+          if (b.dataset.d === '1') nv = cur < mn ? mn : cur + st;
+          else nv = cur - st < mn ? 0 : cur - st;
+        } else if (b.dataset.set) nv = Number(b.dataset.set);
+        setQty(p, nv);
+      });
+      inp.addEventListener('change', function(){
+        var v = Number(String(inp.value).replace(',', '.'));
+        if (!isFinite(v) || v < 0) v = 0;
+        if (v > 0 && v < mn) v = mn;
+        v = Math.round(v / st) * st;
+        setQty(p, v);
+      });
+      inp.addEventListener('focus', function(){ inp.select(); });
+    });
+  }
+  function setQty(p, v){
+    v = Math.max(0, Math.min(500, Math.round(Number(v) * 4) / 4));
+    S.qty[p.slug] = v;
+    $('q-' + p.slug).value = String(v);
+    if (S.step !== 'choose') backToChoose();
+    renderAll();
+  }
+
+  // ---------------------------------------------------------- live summary
+  function renderAll(){
+    var q = quote();
+    S.cat.products.forEach(function(p){
+      var card = $('card-' + p.slug), v = S.qty[p.slug] || 0;
+      card.classList.toggle('on', v > 0);
+      card.querySelector('[data-d="-1"]').disabled = v <= 0;
+      card.querySelector('.rt').classList.toggle('live', v > 0 && !q.wholesale);
+      card.querySelector('.ws').classList.toggle('live', v > 0 && q.wholesale);
+      var l = q.lines.filter(function(x){ return x.p.slug === p.slug; })[0];
+      $('ls-' + p.slug).textContent = l ? kg(l.kg) + ' × ' + kes(l.unit) + ' = ' + kes(l.line) : '';
+    });
+    var b = $('sumBody');
+    if (!q.lines.length) {
+      b.innerHTML = '<p class="hy-empty">No honey chosen yet — add some above.</p>';
+      $('details').hidden = true;
+    } else {
+      b.innerHTML = linesTable(q)
+        + (q.wholesale
+          ? '<div class="hy-msg go">🎉 Congratulations! Your order qualifies for wholesale pricing.</div>'
+          : '<div class="hy-msg more">Add more honey to reach our wholesale minimum of ' + kg(q.min) + '. <b>' + kg(q.short) + ' more</b> to go.<div class="hy-bar" aria-hidden="true"><i style="width:' + Math.min(100, q.totalKg / q.min * 100) + '%"></i></div></div>');
+      if (S.step === 'choose') $('details').hidden = false;
+    }
+    var sticky = $('sticky');
+    $('stTotal').textContent = kes(q.sub);
+    $('stInfo').textContent = kg(q.totalKg) + ' · ' + (q.wholesale ? 'Wholesale price' : (q.lines.length ? kg(q.short) + ' to wholesale' : 'Choose your honey'));
+    var showSticky = q.lines.length > 0 && S.step !== 'done';
+    sticky.classList.toggle('show', showSticky); sticky.setAttribute('aria-hidden', showSticky ? 'false' : 'true');
+    document.body.classList.toggle('sticky-on', showSticky);
+  }
+  function linesTable(q, extra){
+    return '<table class="hy-tbl"><thead><tr><th>Honey</th><th class="r">Qty</th><th class="r">Price / kg</th><th class="r">Subtotal</th></tr></thead><tbody>'
+      + q.lines.map(function(l){ return '<tr><td>' + esc(l.p.name) + '<br><small style="color:#8a6a2c">' + esc(l.p.swahili_name || '') + '</small></td><td class="r">' + kg(l.kg) + '</td><td class="r">' + kes(l.unit) + '</td><td class="r">' + kes(l.line) + '</td></tr>'; }).join('')
+      + '</tbody><tfoot><tr><td>Combined</td><td class="r">' + kg(q.totalKg) + '</td><td class="r" colspan="2"><span class="hy-cat ' + (q.wholesale ? 'ws' : '') + '">' + (q.wholesale ? 'Wholesale price' : 'Retail price') + '</span></td></tr>'
+      + (extra || '')
+      + '<tr class="gt"><td colspan="3">Honey total</td><td class="r">' + kes(q.sub) + '</td></tr></tfoot></table>';
+  }
+
+  // ---------------------------------------------------------- details form
+  function fillCounties(){
+    var s = $('fCounty');
+    COUNTIES.forEach(function(c){ var o = document.createElement('option'); o.textContent = c; s.appendChild(o); });
+  }
+  function ful(){ var r = document.querySelector('input[name=ful]:checked'); return r ? r.value : 'delivery'; }
+  function onFul(){
+    var pick = ful() === 'pickup';
+    $('addrLbl').textContent = pick ? 'Where would you like to collect it?' : 'Delivery address';
+    $('fAddr').placeholder = pick ? 'e.g. Mombasa shop, or the place we agree on WhatsApp' : 'Estate, street, house or building';
+  }
+  function remembered(){
+    try { var d = JSON.parse(localStorage.getItem('mf_honey_me') || 'null'); if (!d) return;
+      ['Name','Phone','Email','Town','Addr'].forEach(function(k){ if (d[k]) $('f' + k).value = d[k]; });
+      if (d.County) $('fCounty').value = d.County;
+      if (d.ful) { var r = document.querySelector('input[name=ful][value="' + d.ful + '"]'); if (r) r.checked = true; }
+    } catch(e){}
+  }
+  function readForm(){
+    return { name: $('fName').value.trim(), phone: $('fPhone').value.replace(/[\s-]/g, ''), email: $('fEmail').value.trim(),
+             county: $('fCounty').value, town: $('fTown').value.trim(), address: $('fAddr').value.trim(), fulfilment: ful(), notes: $('fNote').value.trim() };
+  }
+  function check(f){
+    var bad = [];
+    function m(id, ok, msg){ $(id).setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push([id, msg]); }
+    m('fName', f.name.length >= 2, 'Please give the name for the order.');
+    m('fPhone', /^(\+?254|0)[17][0-9]{8}$/.test(f.phone), 'That phone number does not look right. Use 07xx xxx xxx or 01xx xxx xxx.');
+    m('fEmail', !f.email || /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email), 'That email address does not look right (or leave it empty).');
+    m('fCounty', !!f.county, 'Please choose your county.');
+    m('fTown', f.town.length >= 2, 'Please write your town or area.');
+    m('fAddr', f.address.length >= 2, f.fulfilment === 'pickup' ? 'Write where you would like to collect the honey.' : 'Write the delivery address.');
+    return bad;
+  }
+  function onReview(ev){
+    ev.preventDefault();
+    var q = quote(); if (!q.lines.length) { location.hash = '#products'; return; }
+    var f = readForm(), bad = check(f), err = $('formErr');
+    if (bad.length) { err.innerHTML = bad.map(function(b){ return esc(b[1]); }).join('<br>'); err.hidden = false; $(bad[0][0]).focus(); return; }
+    err.hidden = true;
+    try {
+      if ($('fRemember').checked) localStorage.setItem('mf_honey_me', JSON.stringify({ Name: f.name, Phone: f.phone, Email: f.email, County: f.county, Town: f.town, Addr: f.address, ful: f.fulfilment }));
+      else localStorage.removeItem('mf_honey_me');
+    } catch(e){}
+    S.form = f; S.step = 'review'; S.clientId = S.clientId || uuid();
+    $('revWho').innerHTML = [['Name', f.name], ['Mobile', f.phone], ['Email', f.email || '—'], ['County', f.county], ['Town / area', f.town],
+      [f.fulfilment === 'pickup' ? 'Collect at' : 'Deliver to', f.address], ['Method', f.fulfilment === 'pickup' ? 'Customer pickup' : 'Delivery'],
+      ['Instructions', f.notes || '—']].map(function(r){ return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+    var deliv = '<tr><td colspan="3">' + (f.fulfilment === 'pickup' ? 'Pickup' : 'Delivery') + '</td><td class="r">' + (f.fulfilment === 'pickup' ? 'No charge' : 'To be confirmed') + '</td></tr>';
+    $('revLines').innerHTML = linesTable(q, deliv)
+      + '<p class="hy-note" style="margin-top:.6rem">Final payable: <b>' + kes(q.sub) + '</b>' + (f.fulfilment === 'pickup' ? '' : ' + delivery (we confirm the delivery cost with you before you pay)') + '.</p>';
+    $('fConfirm').checked = false; $('btnPlace').disabled = true; $('revErr').hidden = true;
+    $('details').hidden = true; $('review').hidden = false;
+    $('review').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    track('begin_checkout', { currency: 'KES', value: q.sub / 100 });
+    renderAll();
+  }
+  function backToChoose(){
+    S.step = 'choose'; S.clientId = null;
+    $('review').hidden = true;
+  }
+
+  // ---------------------------------------------------------- place order
+  function place(){
+    if (S.sending) return;
+    var q = quote(), f = S.form, err = $('revErr');
+    if (!q.lines.length || !f) return;
+    S.sending = true; var btn = $('btnPlace'); btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
+    var src = ''; try { src = sessionStorage.getItem('mf_src') || ''; } catch(e){}
+    rpc('mfm_honey_place_order', { p: { client_id: S.clientId, name: f.name, phone: f.phone, email: f.email, county: f.county, town: f.town,
+        address: f.address, fulfilment: f.fulfilment, notes: f.notes, source: src,
+        lines: q.lines.map(function(l){ return { slug: l.p.slug, kg: l.kg }; }) } })
+      .then(function(r){ done(r, q, f); })
+      .catch(function(e){
+        S.sending = false; btn.disabled = !$('fConfirm').checked; btn.textContent = 'Place my order';
+        err.innerHTML = esc(e.status ? e.message : 'No connection. Check your internet and tap “Place my order” again — you will not be charged twice.')
+          + '<br><a href="' + waLink(waText(q, f, null)) + '" target="_blank" rel="noopener">Or send this order on WhatsApp</a>';
+        err.hidden = false;
+      });
+  }
+  function waLink(t){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
+  function waText(q, f, ref){
+    return 'Hello MombasaFish, ' + (ref ? 'about my honey order ' + ref + '.' : 'I would like to order honey:') + '\n'
+      + q.lines.map(function(l){ return '• ' + l.p.name + ' ' + kg(l.kg); }).join('\n')
+      + '\nTotal ' + kg(q.totalKg) + ' — ' + kes(q.sub) + ' (' + (q.wholesale ? 'wholesale' : 'retail') + ')'
+      + (f ? '\n' + f.name + ', ' + f.town + ', ' + f.county + ' (' + (f.fulfilment === 'pickup' ? 'pickup' : 'delivery') + ')' : '');
+  }
+  function done(r, q, f){
+    S.step = 'done'; S.order = r;
+    $('review').hidden = true; $('details').hidden = true;
+    $('products').hidden = true; document.querySelector('.hy-band').hidden = true; $('summary').hidden = true; document.querySelector('.hy-rule').hidden = true;
+    $('doneRef').textContent = r.order_number; $('doneCode').textContent = r.tracking_code || '';
+    var serverSub = cents(r.subtotal_kes);
+    $('doneSum').innerHTML = '<p>' + kg(r.total_kg) + ' of honey · <b>' + kes(serverSub) + '</b> · ' + (r.pricing === 'wholesale' ? 'wholesale price' : 'retail price')
+      + (f.fulfilment === 'pickup' ? ' · pickup' : ' · delivery cost to be confirmed') + '</p>'
+      + (serverSub !== q.sub ? '<p class="hy-note">Our prices changed while you were ordering — the amount above is the correct one.</p>' : '');
+    $('doneWa').href = waLink(waText(q, f, r.order_number));
+    $('doneTrack').href = 'https://mombasafishteam.netlify.app/?order=' + encodeURIComponent(r.order_number) + '&code=' + encodeURIComponent(r.tracking_code || '');
+    $('done').hidden = false;
+    $('done').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    track('purchase', { transaction_id: r.order_number, currency: 'KES', value: serverSub / 100, items: q.lines.map(function(l){ return { item_name: l.p.name, quantity: l.kg }; }) });
+    renderAll();
+  }
+
+  // ---------------------------------------------------------- wiring
+  function stickyGo(){
+    var target = S.step === 'review' ? 'review' : (!$('details').hidden ? 'details' : 'summary');
+    $(target).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function start(){
+    fillCounties(); remembered(); onFul();
+    document.querySelectorAll('input[name=ful]').forEach(function(r){ r.addEventListener('change', onFul); });
+    $('form').addEventListener('submit', onReview);
+    $('fConfirm').addEventListener('change', function(){ $('btnPlace').disabled = !this.checked || S.sending; });
+    $('btnPlace').addEventListener('click', place);
+    $('btnEdit').addEventListener('click', function(){ backToChoose(); $('details').hidden = false; $('details').scrollIntoView({ behavior: 'smooth', block: 'start' }); renderAll(); });
+    $('stGo').addEventListener('click', stickyGo);
+    rpc('mfm_honey_catalogue').then(function(c){
+      S.cat = c; c.products.forEach(function(p){ S.qty[p.slug] = 0; });
+      renderProducts(); renderAll();
+      track('view_item_list', { item_list_name: 'Honey' });
+    }).catch(function(){
+      $('grid').innerHTML = '<p class="hy-empty">We could not load the honey prices just now. Please refresh the page, or order on <a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello MombasaFish, I would like to order honey.') + '">WhatsApp 0787 668 888</a>.</p>';
+    });
+  }
+  start();
+})();
+</script>
+<script src="ui.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
