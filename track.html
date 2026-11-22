@@ -21,6 +21,7 @@
 <link rel="preload" as="image" href="images/blog-journey.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <style>.rmap{margin:1.1rem 0 .4rem}.rmap h3{font-family:var(--font-display);font-size:1rem;color:var(--abyss);margin:0 0 .6rem}.rmap .cap{font-weight:600;margin:.7rem 0 .2rem;color:var(--ink)}.rmap .nt{font-size:.8rem;color:var(--muted);margin:0}</style>
+<style>.rfc{margin:1rem 0 .4rem;padding:1rem 1.1rem;border:1px solid #FFB84D;border-left-width:4px;border-radius:6px;background:rgba(255,184,77,.10)}.rfc h3{margin:0 0 .2rem;font-size:.95rem;color:#8a5a00}.rfc .amt{font-family:var(--font-mono,monospace);font-size:1.4rem;color:var(--abyss,#032A2E)}.rfc .sub{font-size:.85rem;margin:.15rem 0 .7rem;color:#3d5a58}.rfc .row{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:.55rem}.rfc .u{background:#fff;border:1px solid rgba(7,71,76,.15);border-radius:6px;padding:.45rem .1rem;text-align:center}.rfc .u b{display:block;font-family:var(--font-mono,monospace);font-size:1.4rem;line-height:1.1;color:var(--abyss,#032A2E);font-variant-numeric:tabular-nums}.rfc .u span{font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:#5b7472}.rfc .bar{height:6px;border-radius:3px;background:rgba(7,71,76,.12);overflow:hidden}.rfc .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7FD4C1,#FFB84D)}.rfc .due{font-size:.8rem;color:#3d5a58;margin-top:.45rem}.rfc.over{border-color:#FF6B5A;background:rgba(255,107,90,.08)}.rfc.over h3{color:#b42318}.rfc.paid{border-color:#2f9e86;background:rgba(127,212,193,.14)}.rfc.paid h3{color:#1f6f5f}</style>
 <style>.hero.hero-photo{--hero-img:url("images/blog-journey.jpg");min-height:32vh;padding:3rem 1rem 2.5rem}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mombasafish.com/"},{"@type":"ListItem","position":2,"name":"Track Order","item":"https://mombasafish.com/track"}]}</script>
 </head>
@@ -145,6 +146,7 @@
       go.disabled=false;go.textContent='Track order';
       if(!b||!b.found){err.style.display='block';return;}
       paint(b.order);
+      paintRefund(b.refund, b.order);
       drawMap(b.route);
     }).catch(function(){
       go.disabled=false;go.textContent='Track order';
@@ -152,6 +154,46 @@
       err.style.display='block';
     });
   });
+
+  /* refund owed on a cancelled order: amount + live 2-week countdown (server clock) */
+  var rfTimer=null;
+  function paintRefund(r,o){
+    if(rfTimer){clearInterval(rfTimer);rfTimer=null;}
+    var old=document.getElementById('r-refund');if(old)old.remove();
+    if(!r||o.stage!==-1)return;
+    var box=document.createElement('div');box.id='r-refund';
+    var st=document.getElementById('r-stages');st.parentNode.insertBefore(box,st.nextSibling);
+    function fmt(d){return d.toLocaleString('en-KE',{timeZone:'Africa/Nairobi',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});}
+    var kes=r.amount_kes?'KES '+Number(r.amount_kes).toLocaleString('en-KE'):'Your refund';
+    if(r.paid_at){
+      box.className='rfc paid';
+      box.innerHTML='<h3>Refund sent · Marejesho yamelipwa</h3><div class="amt"></div><div class="sub"></div>';
+      box.querySelector('.amt').textContent=kes;
+      box.querySelector('.sub').textContent='Sent to your M-Pesa on '+fmt(new Date(r.paid_at))+'. Thank you for your patience.';
+      return;
+    }
+    var skew=new Date(r.now)-Date.now(),due=new Date(r.due_at),start=new Date(r.initiated_at),DAY=864e5;
+    box.className='rfc';
+    box.innerHTML='<h3>Your refund · Marejesho ya pesa</h3><div class="amt"></div><div class="sub">Back to your M-Pesa within 2 weeks · ndani ya wiki 2</div>'+
+      '<div class="row">'+['days','hours','min','sec'].map(function(u){return '<div class="u"><b>00</b><span>'+u+'</span></div>';}).join('')+'</div>'+
+      '<div class="bar"><i></i></div><div class="due"></div>';
+    box.querySelector('.amt').textContent=kes;
+    box.querySelector('.due').textContent='Due by '+fmt(due)+' (Kenya time)';
+    var nums=box.querySelectorAll('.u b'),bar=box.querySelector('.bar i');
+    function tick(){
+      var now=Date.now()+skew,left=due-now;
+      if(left<=0){
+        clearInterval(rfTimer);rfTimer=null;box.className='rfc over';
+        box.querySelector('h3').textContent='We are late — sorry · Tumechelewa';
+        box.querySelector('.sub').innerHTML='The 2 weeks have passed. Please <a href="https://wa.me/254787668888?text='+encodeURIComponent('Hello Mombasafish, my refund for order '+o.order_number+' is past 2 weeks.')+'">message us on WhatsApp</a> and we will sort it out today.';
+        for(var k=0;k<4;k++)nums[k].textContent='00';bar.style.width='100%';return;
+      }
+      var v=[Math.floor(left/DAY),Math.floor(left%DAY/36e5),Math.floor(left%36e5/6e4),Math.floor(left%6e4/1e3)];
+      for(var j=0;j<4;j++)nums[j].textContent=(v[j]<10?'0':'')+v[j];
+      bar.style.width=Math.min(100,Math.max(2,(now-start)/(due-start)*100))+'%';
+    }
+    tick();rfTimer=setInterval(tick,1000);
+  }
 
   /* route map: Shimoni -> Mombasa check point -> the customer's county (never the exact address) */
   function drawMap(r){
@@ -171,7 +213,7 @@
     rpc('confirm_receipt',{p_order:cur.ord,p_code:cur.code}).then(function(){
       b.disabled=false;b.textContent='✓ I have received my order';
       return rpc('track_order_bundle',{p_order:cur.ord,p_code:cur.code});
-    }).then(function(b){if(b&&b.found){paint(b.order);drawMap(b.route);}})
+    }).then(function(b){if(b&&b.found){paint(b.order);paintRefund(b.refund,b.order);drawMap(b.route);}})
     .catch(function(){b.disabled=false;b.textContent='✓ I have received my order';});
   });
 })();
