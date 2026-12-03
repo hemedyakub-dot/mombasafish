@@ -2,6 +2,7 @@
 """Publish one new blog post from a JSON spec.
 
 Usage:  python3 blog_publish.py post.json [--date 2026-12-04] [--dry-run]
+        python3 blog_publish.py --which-section [morning|evening]   # today's section from the rotation
 
 post.json:
 {
@@ -31,10 +32,23 @@ SECTIONS = {
     "guide":     ("Product Guide", "Product Guide"),
     "blue":      ("Blue Economy", "Blue Economy"),
     "naturals":  ("Coast Naturals", "Coast Naturals"),
+    "ocean":     ("Ocean Life", "Ocean Life"),
     "shimoni":   ("Shimoni Life", "Shimoni Life"),
+    "basics":    ("Seafood Basics", "Seafood Basics"),
     "wholesale": ("Wholesale", "Wholesale & Business"),
+    "trace":     ("Traceability", "Traceability"),
 }
-SECTION_ORDER = ["journey", "kitchen", "blue", "guide", "naturals", "shimoni", "wholesale"]
+# Order of the filter buttons, and the posting rotation: 2 posts a day (morning, evening),
+# each section comes round every 5 days. Morning takes the even places, evening the odd ones.
+SECTION_ORDER = ["journey", "kitchen", "guide", "blue", "naturals", "ocean", "shimoni", "basics", "wholesale", "trace"]
+ROTATION_START = datetime.date(2026, 12, 4)
+
+
+def section_for(date, slot):
+    """slot 0 = morning, 1 = evening."""
+    n = (date - ROTATION_START).days
+    return SECTION_ORDER[(2 * n + slot) % len(SECTION_ORDER)]
+
 
 NAV = [("../index.html", "Home"), ("../catalogue.html", "Shop"), ("../fishguide.html", "Fish Guide"),
        ("../track.html", "Track Order"), ("../blog.html", "Blog"), ("../about.html", "About"),
@@ -251,6 +265,13 @@ def main():
     args = sys.argv[1:]
     if not args:
         die(__doc__)
+    if args[0] == "--which-section":
+        now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3)))
+        slot = 0 if now.hour < 12 else 1
+        if len(args) > 1:
+            slot = {"morning": 0, "evening": 1}[args[1]]
+        print(section_for(now.date(), slot), "morning" if slot == 0 else "evening")
+        return
     spec = args[0]
     dry = "--dry-run" in args
     date = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).date()
