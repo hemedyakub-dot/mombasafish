@@ -330,6 +330,17 @@
   "desc": "Clean taste, tender bite when cooked fast and hot. Crispy rings, garlic butter fry, coconut curry."
  },
  {
+  "slug": "ngisi-mkondo",
+  "title": "Shortfin Squid",
+  "sub": "Ngisi Mkondo · flower squid",
+  "price": 700,
+  "unit": "kg",
+  "img": "ngisi-mkondo.jpg",
+  "cat": "Shellfish &amp; More",
+  "name": "Shortfin Squid (Ngisi Mkondo)",
+  "desc": "Whole squid at half the calamari price. Fry as rings, grill whole, or cook slowly in coconut curry."
+ },
+ {
   "slug": "chaza",
   "title": "Oysters",
   "sub": "Chaza · per piece",
