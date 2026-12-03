@@ -5,6 +5,14 @@
   var hdr=document.querySelector('.hdr'), logo=document.querySelector('.logo'), nav=document.querySelector('.nav');
   if(!hdr||!logo||!nav) return;
 
+  /* 0. My orders (customer accounts, Dec 2026): one link on every page, after Track Order */
+  if(!nav.querySelector('a[href$="account.html"]')){
+    var acc=document.createElement('a');
+    acc.href='/account.html'; acc.textContent='My orders';
+    var trk=nav.querySelector('a[href$="track.html"]');
+    if(trk&&trk.nextSibling) nav.insertBefore(acc,trk.nextSibling); else nav.appendChild(acc);
+  }
+
   /* 1. Skip to content */
   var skip=document.createElement('a');
   skip.className='skip'; skip.href='#main'; skip.textContent='Skip to content';

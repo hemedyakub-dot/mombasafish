@@ -56,6 +56,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
 @media(max-width:480px){body.cart-open .mfwa{bottom:88px}}
 @media(prefers-reduced-motion:reduce){.mfwa{transition:none}}
 </style>
+<style>.ordacct{font-size:.82rem;color:var(--muted);margin:.7rem 0 .3rem;line-height:1.45}.ordacct a,.ordsaved a{color:var(--deep);font-weight:700}.ordsaved{margin-top:.75rem;font-size:.9rem}</style>
 </head>
 <body>
 
@@ -1022,6 +1023,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
       <div class="wide"><label for="onote">Anything we should know <span>(optional)</span></label><input id="onote" name="note" type="text" maxlength="200" placeholder="e.g. deliver Saturday morning"></div>
     </div>
     <label class="ordoptin" for="ooptin"><input id="ooptin" type="checkbox"> <div>Send me fresh-catch alerts and offers on WhatsApp. <span>About once a week. Reply STOP anytime.</span></div></label>
+    <p class="ordacct" id="ordacct"></p>
     <button class="btn btn-foam" style="width:100%" id="osend" type="submit">Place order</button>
     <p class="ordsmall">No payment now. We confirm availability and your total first.</p>
     <p class="orderr" id="orderr" role="alert" hidden></p>
@@ -1230,6 +1232,10 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   document.getElementById('cclose').addEventListener('click',function(){
     panel.classList.remove('open');document.body.classList.remove('cart-sheet');
   });
+  // catalogue.html#cart ("Go to cart", "Order again"): open the cart straight away
+  if(location.hash==='#cart'&&selected().length){
+    setTimeout(function(){ var v=document.getElementById('oview'); if(v) v.click(); },250);
+  }
 
   /* Checkout on WhatsApp now records the order first, instead of
      opening a chat and quietly throwing the basket away. */
@@ -1273,6 +1279,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
 })();
 </script>
 
+<script src="acct.js?v=1"></script>
 <script>
 (function(){
   var SB='https://tcpqbrchpxpshmqprbkv.supabase.co';
@@ -1280,6 +1287,21 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   var f=document.getElementById('ordf'); if(!f) return;
   var errEl=document.getElementById('orderr'), okEl=document.getElementById('ordok'),
       btn=document.getElementById('osend');
+
+  /* customer accounts: say who is signed in, and fill in their saved details */
+  var A=window.MFAccount, acctEl=document.getElementById('ordacct');
+  function escA(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  (function(){
+    var s=A&&A.session();
+    if(acctEl) acctEl.innerHTML=s
+      ? 'Signed in as <b>'+escA(s.email)+'</b> — this order will be saved to <a href="account.html">My orders</a>.'
+      : '<a href="account.html?next=catalogue">Sign in</a> to keep all your orders in one place (optional).';
+    if(!s) return;
+    function fill(id,v){ var el=document.getElementById(id); if(el&&!el.value&&v) el.value=v; }
+    fill('oname',s.name); fill('ophone',s.phone); fill('oplace',s.place);
+    var co=document.getElementById('ccounty');
+    if(co&&!co.value&&s.county){ co.value=s.county; if(co.value){ try{ co.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} } }
+  })();
 
   function cartLines(){
     var out=[], t=0;
@@ -1358,6 +1380,18 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
         +'<p style="margin-top:.7rem"><a href="track.html">Track this order →</a></p>';
       okEl.scrollIntoView({block:'center',behavior:'smooth'});
       try{localStorage.removeItem('mf_cart_v1');}catch(e){}
+      if(A&&A.signedIn()){
+        A.addOrder(row.order_number,row.tracking_code).then(function(r){
+          if(r&&r.ok) okEl.insertAdjacentHTML('beforeend','<p class="ordsaved">✓ Saved to <a href="account.html">My orders</a>.</p>');
+        }).catch(function(){});
+        var me=A.session();
+        if(me&&(!me.name||!me.phone||!me.county)){   // first order: remember the details for next time
+          A.call('mfm_site_save_profile',{p_name:me.name||name,p_phone:me.phone||phone,p_county:me.county||county,p_place:me.place||place||null})
+            .then(function(r){ if(r&&r.user) A.remember(r.user); }).catch(function(){});
+        }
+      }else if(A){
+        okEl.insertAdjacentHTML('beforeend','<p class="ordsaved">Want all your orders in one place? <a href="account.html?add='+encodeURIComponent(row.order_number)+'&code='+encodeURIComponent(row.tracking_code)+'">Sign in with your email</a> and this order is saved there.</p>');
+      }
       var wa=document.getElementById('csend');
       if(wa){
         wa.dataset.order=row.order_number;

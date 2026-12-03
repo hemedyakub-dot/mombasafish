@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://tcpqbrchpxpshmqprbkv.supabase.co" crossorigin>
+<title>My Orders · MombasaFish</title>
+<meta name="description" content="Sign in with your email to see all your MombasaFish orders in one place: status, payments and refunds.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mombasafish.com/account">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="images/logo.jpg">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero.hero-photo{--hero-img:url("images/hero-shoreline.jpg");min-height:26vh;padding:2.6rem 1rem 2.2rem}
+.acc{max-width:36rem;margin:0 auto}
+.af label{font-size:.78rem;font-family:var(--font-mono);color:var(--deep);display:block;margin:.95rem 0 .35rem;letter-spacing:.05em}
+.af input,.af select{width:100%;padding:.85rem;border-radius:12px;border:2px solid var(--line);background:var(--cream);color:var(--ink);font-family:var(--font-mono);font-size:1rem}
+.af input:focus,.af select:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 3px rgba(7,71,76,.12)}
+#aCode{font-size:1.6rem;letter-spacing:.5em;text-align:center}
+.aerr{background:rgba(255,107,90,.1);border:1.5px solid var(--coral);color:var(--ink);border-radius:12px;padding:.75rem .85rem;font-size:.86rem;margin:.9rem 0 0}
+.anote{background:rgba(127,212,193,.18);border:1.5px solid var(--foam);color:var(--ink);border-radius:12px;padding:.7rem .85rem;font-size:.88rem;margin:0 0 .9rem}
+.afine{font-size:.8rem;color:var(--muted);margin:.7rem 0 0}
+.asent{font-size:.9rem;margin:0 0 .3rem;color:var(--ink)}
+.alinks{font-size:.86rem;margin:.9rem 0 0;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;color:var(--deep);text-decoration:underline;cursor:pointer;font:inherit}
+.linkbtn:disabled{color:var(--muted);text-decoration:none;cursor:default}
+.aload{text-align:center;color:var(--muted);padding:2rem 0}
+.ahello{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1rem 1.2rem;margin-bottom:1rem;box-shadow:0 6px 24px rgba(3,42,46,.06)}
+.ahi{font-family:var(--font-display);font-size:1.2rem;color:var(--abyss);margin:0}
+.awho{font-size:.82rem;color:var(--muted);margin:.15rem 0 0;word-break:break-all}
+.astat{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:.2rem 0 .4rem}
+.aord{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1.1rem 1.2rem;margin:.8rem 0;box-shadow:0 6px 24px rgba(3,42,46,.06)}
+.aord header{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.aord header b{font-family:var(--font-mono);color:var(--abyss);letter-spacing:.04em}
+.apill{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px;background:rgba(127,212,193,.28);color:var(--deep)}
+.apill small{font-size:inherit;opacity:.75;text-transform:none}
+.apill.p,.apill.s3{background:rgba(255,184,77,.28);color:#8a5a00}
+.apill.x{background:rgba(255,107,90,.16);color:#b3382a}
+.apill.s4{background:var(--abyss);color:var(--sand)}
+.adate{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);margin:.3rem 0 .6rem}
+.aitems{list-style:none;margin:0 0 .5rem;padding:0;font-size:.9rem}
+.aitems li{display:flex;justify-content:space-between;gap:.8rem;padding:.22rem 0;border-bottom:1px dashed var(--line)}
+.aitems li em{font-style:normal;color:var(--ink);min-width:0}
+.aitems li span{font-family:var(--font-mono);color:var(--muted);white-space:nowrap}
+.aitems li.more{color:var(--muted);font-size:.82rem;border:0}
+.amon{margin:.6rem 0 0;font-size:.92rem;line-height:1.45}
+.amon b{font-family:var(--font-mono)}
+.amon span{font-size:.82rem;color:var(--muted)}
+.amon.due{color:#8a5a00}.amon.ok{color:#1d6e5c}
+.abar{margin:.7rem 0 0}
+.abt{display:flex;justify-content:space-between;gap:.6rem;font-size:.86rem;flex-wrap:wrap}
+.abt b{font-family:var(--font-mono);color:#8a5a00;white-space:nowrap}
+.abtr{height:10px;border-radius:5px;background:rgba(3,42,46,.1);overflow:hidden;margin:.4rem 0 0}
+.abtr i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#B57A1F,#FFB84D)}
+.aacts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.85rem}
+.abtn{display:inline-block;padding:.55rem 1.05rem;border-radius:999px;font-weight:700;font-size:.85rem;border:2px solid var(--abyss);background:transparent;color:var(--abyss);text-decoration:none;cursor:pointer;font-family:var(--font-body)}
+.abtn.pri{background:var(--abyss);color:var(--sand)}
+.abtn.ghost{border-color:transparent;color:var(--muted);font-weight:600;padding-left:.5rem;padding-right:.5rem}
+.abtn:disabled{opacity:.5;cursor:default}
+.aempty{background:var(--white);border:1px dashed var(--line);border-radius:20px;padding:1.3rem 1.2rem;text-align:center;color:var(--muted);font-size:.92rem}
+.aempty b{color:var(--abyss)}
+details.abox{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1rem 1.2rem;margin:1rem 0}
+details.abox summary{cursor:pointer;font-weight:700;color:var(--abyss)}
+details.abox[open] summary{margin-bottom:.3rem}
+</style>
+</head>
+<body>
+
+<div class="annc">Fresh catch daily · Order on WhatsApp <a href="https://wa.me/254787668888">0787 668 888</a> · Pay with M-Pesa</div>
+
+<header class="hdr">
+  <a class="logo" href="index.html"><img src="images/logo.jpg" alt="MombasaFish logo" width="34" height="34" fetchpriority="high" style="width:34px;height:34px;border-radius:8px;object-fit:cover"><span class="wm">Mombasa<em>Fish</em></span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="catalogue.html">Shop</a>
+    <a href="fishguide.html">Fish Guide</a>
+    <a href="ask.html">Ask</a>
+    <a href="recipes.html">Recipes</a>
+    <a href="shimoni.html">Why Shimoni</a>
+    <a href="ocean.html">Ocean Explorers</a>
+    <a href="wholesale.html">Wholesale</a>
+    <a href="track.html">Track Order</a>
+    <a href="account.html" class="on">My orders</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">About</a>
+    <a href="ecosystem.html">Ecosystem</a>
+  </nav>
+</header>
+
+<div class="hero hero-photo">
+  <p class="tag">Your account · Akaunti yako</p>
+  <h1>My <span>orders</span></h1>
+</div>
+
+<div class="wrap">
+<section class="acc">
+
+  <!-- signed out: email → code -->
+  <div id="vIn" hidden>
+    <p class="sec-sub" style="text-align:center;margin-left:auto;margin-right:auto">All your MombasaFish orders in one place: where each one is, what you paid, and any refund. No password — we email you a 6-digit code.</p>
+    <p class="anote" id="inNote" hidden></p>
+    <form class="trackbox af" id="fEmail" novalidate>
+      <label for="aEmail">Your email</label>
+      <input id="aEmail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required>
+      <button class="btn btn-foam" style="width:100%;margin-top:1.1rem" id="bEmail" type="submit">Email me a code</button>
+      <p class="aerr" id="eEmail" role="alert" hidden></p>
+      <p class="afine">New here? The same code creates your account.</p>
+    </form>
+    <form class="trackbox af" id="fCode" novalidate hidden>
+      <p class="asent">We sent a 6-digit code to <b id="aSentTo"></b>. It works for 10 minutes — check your spam folder too.</p>
+      <label for="aCode">6-digit code</label>
+      <input id="aCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>
+      <button class="btn btn-foam" style="width:100%;margin-top:1.1rem" id="bCode" type="submit">Sign in</button>
+      <p class="aerr" id="eCode" role="alert" hidden></p>
+      <p class="alinks"><button type="button" class="linkbtn" id="bResend">Send a new code</button> · <button type="button" class="linkbtn" id="bOther">Use a different email</button></p>
+    </form>
+  </div>
+
+  <!-- loading -->
+  <div id="vLoad" class="aload" hidden><p>Loading your orders…</p></div>
+
+  <!-- signed in -->
+  <div id="vMe" hidden>
+    <div class="ahello">
+      <div><p class="ahi" id="aHi"></p><p class="awho">Signed in as <b id="aWho"></b></p></div>
+      <button type="button" class="abtn ghost" id="bOut">Sign out</button>
+    </div>
+    <p class="anote" id="aNote" role="status" hidden></p>
+    <p class="astat" id="aStat"></p>
+    <div id="aList"></div>
+
+    <details class="abox" id="dAdd">
+      <summary>＋ Add an order from WhatsApp, or an older order</summary>
+      <form class="af" id="fAdd" novalidate>
+        <p class="afine">Use the order number and tracking code from your receipt — or paste the whole tracking link.</p>
+        <label for="adOrd">Order number or tracking link</label>
+        <input id="adOrd" autocomplete="off" autocapitalize="characters" placeholder="e.g. MSA-DEC 253">
+        <label for="adCode">Tracking code</label>
+        <input id="adCode" autocomplete="off" autocapitalize="characters" placeholder="e.g. 7HUWCBJRS">
+        <button class="btn btn-foam" style="width:100%;margin-top:1rem" id="bAdd" type="submit">Add to my orders</button>
+        <p class="aerr" id="eAdd" role="alert" hidden></p>
+      </form>
+    </details>
+
+    <details class="abox" id="dProf">
+      <summary>Your details — we fill the checkout for you</summary>
+      <form class="af" id="fProf" novalidate>
+        <label for="pName">Name</label>
+        <input id="pName" autocomplete="name" maxlength="80">
+        <label for="pPhone">Phone (M-Pesa)</label>
+        <input id="pPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xx xxx xxx">
+        <label for="pCounty">County</label>
+        <select id="pCounty">
+        <option value="">Choose…</option>
+        <option>Baringo</option>
+        <option>Bomet</option>
+        <option>Bungoma</option>
+        <option>Busia</option>
+        <option>Elgeyo-Marakwet</option>
+        <option>Embu</option>
+        <option>Garissa</option>
+        <option>Homa Bay</option>
+        <option>Isiolo</option>
+        <option>Kajiado</option>
+        <option>Kakamega</option>
+        <option>Kericho</option>
+        <option>Kiambu</option>
+        <option>Kilifi</option>
+        <option>Kirinyaga</option>
+        <option>Kisii</option>
+        <option>Kisumu</option>
+        <option>Kitui</option>
+        <option>Kwale</option>
+        <option>Laikipia</option>
+        <option>Lamu</option>
+        <option>Machakos</option>
+        <option>Makueni</option>
+        <option>Mandera</option>
+        <option>Marsabit</option>
+        <option>Meru</option>
+        <option>Migori</option>
+        <option>Mombasa</option>
+        <option>Murang'a</option>
+        <option>Nairobi</option>
+        <option>Nakuru</option>
+        <option>Nandi</option>
+        <option>Narok</option>
+        <option>Nyamira</option>
+        <option>Nyandarua</option>
+        <option>Nyeri</option>
+        <option>Samburu</option>
+        <option>Siaya</option>
+        <option>Taita-Taveta</option>
+        <option>Tana River</option>
+        <option>Tharaka-Nithi</option>
+        <option>Trans Nzoia</option>
+        <option>Turkana</option>
+        <option>Uasin Gishu</option>
+        <option>Vihiga</option>
+        <option>Wajir</option>
+        <option>West Pokot</option>
+        <option value="Outside Kenya (I'll say on WhatsApp)">Outside Kenya</option>
+      </select>
+        <label for="pPlace">Town, estate or stage</label>
+        <input id="pPlace" maxlength="80" placeholder="e.g. Nyali, Mombasa">
+        <button class="btn btn-foam" style="width:100%;margin-top:1rem" id="bProf" type="submit">Save my details</button>
+        <p class="aerr" id="eProf" role="alert" hidden></p>
+        <p class="afine">Your phone fills the checkout. Soon you will also be able to sign in with it by SMS, and every order on your number will show here.</p>
+      </form>
+    </details>
+
+    <p class="alinks" style="text-align:center"><button type="button" class="linkbtn" id="bOutAll">Sign out on all devices</button></p>
+  </div>
+
+  <p style="text-align:center;font-size:.84rem;color:var(--muted);margin-top:1.5rem">Questions about an order? <a href="https://wa.me/254787668888">Chat with us on WhatsApp</a>.</p>
+</section>
+</div>
+
+<footer>
+  <div class="cols">
+    <div><h2>Pages</h2>
+      <a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="blog.html">Blog</a><a href="about.html">About</a></div>
+    <div><h2>Contact</h2><a href="https://wa.me/254787668888">WhatsApp: 0787 668 888</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><a href="policies.html">Policies &amp; privacy</a><p style="font-size:.82rem;margin-top:.4rem">Payment: M-Pesa</p></div>
+    <div><h2>Follow us</h2><div class="social"><a href="https://web.facebook.com/mombasafishmarket">Facebook</a><a href="https://instagram.com/mombasafishmarket">Instagram</a><a href="https://youtube.com/mombasafish">YouTube</a><a href="https://tiktok.com/@mombasafish">TikTok</a><a href="https://x.com/mombasa_fish">X</a></div></div>
+  </div>
+  <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Quality · Delivery · Freshness · Traceable to the Source<br>© 2026 MombasaFish</p>
+</footer>
+
+<script src="acct.js?v=1"></script>
+<script>
+(function(){
+  var A=window.MFAccount; if(!A) return;
+  function $(id){ return document.getElementById(id); }
+  var qp; try{ qp=new URLSearchParams(location.search); }catch(e){ qp={get:function(){return null;}}; }
+  var pendingAdd=qp.get('add')?{order:qp.get('add'),code:qp.get('code')||''}:null;
+  var next=qp.get('next')==='catalogue'?'catalogue.html#cart':null;
+  var email='', data=null, cool=0, coolT=null, verifying=false;
+  var ST={1:['Order received','Imepokelewa'],2:['Being packed','Inaandaliwa'],3:['On the way','Imetumwa'],4:['Delivered','Imefika']};
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function K(n){ return 'KES '+Math.round(Number(n)||0).toLocaleString('en-KE'); }
+  function day(s){ try{ return new Date(s).toLocaleDateString('en-GB',{timeZone:'Africa/Nairobi',day:'numeric',month:'short',year:'numeric'}); }catch(e){ return ''; } }
+  function show(v){ $('vIn').hidden=v!=='in'; $('vMe').hidden=v!=='me'; $('vLoad').hidden=v!=='load'; }
+  function err(id,m){ var e=$(id); e.textContent=m; e.hidden=false; }
+  function clear(id){ $(id).hidden=true; }
+  function note(m){ var n=$('aNote'); n.textContent=m; n.hidden=false; clearTimeout(note.t); note.t=setTimeout(function(){ n.hidden=true; },6000); }
+
+  /* ---------- sign in: email → 6-digit code ---------- */
+  function sendCode(v){
+    var em=String(v||'').trim().toLowerCase(); clear('eEmail'); clear('eCode');
+    if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){ err('eEmail','That email address does not look right.'); return; }
+    var b=$('bEmail'); b.disabled=true; b.textContent='Sending…';
+    A.rpc('mfm_site_send_code',{p_email:em}).then(function(){
+      email=em; $('aSentTo').textContent=em;
+      $('fEmail').hidden=true; $('fCode').hidden=false; $('aCode').value='';
+      setTimeout(function(){ try{ $('aCode').focus(); }catch(_){} },60);
+      startCool(60);
+    }).catch(function(x){
+      if(!$('fCode').hidden) err('eCode',x.message); else err('eEmail',x.message);
+    }).then(function(){ b.disabled=false; b.textContent='Email me a code'; });
+  }
+  function startCool(s){ cool=s; tick(); clearInterval(coolT); coolT=setInterval(tick,1000); }
+  function tick(){
+    var b=$('bResend');
+    if(cool>0){ b.disabled=true; b.textContent='Send a new code ('+cool+'s)'; cool--; }
+    else{ b.disabled=false; b.textContent='Send a new code'; clearInterval(coolT); }
+  }
+  function verify(){
+    if(verifying) return;
+    var code=$('aCode').value.replace(/\D/g,''); clear('eCode');
+    if(code.length!==6){ err('eCode','Type the 6-digit code from the email.'); return; }
+    verifying=true; var b=$('bCode'); b.disabled=true; b.textContent='Checking…';
+    A.rpc('mfm_site_verify_code',{p_email:email,p_code:code,p_device:(navigator.userAgent||'').slice(0,120)}).then(function(r){
+      if(!r||!r.ok){
+        err('eCode',(r&&r.error)||'That code did not work. Try again.');
+        if(r&&r.expired){ $('aCode').value=''; cool=0; tick(); }
+        return;
+      }
+      A.start(r);
+      afterSignIn(!!r.new_account);
+    }).catch(function(x){ err('eCode',x.message); })
+    .then(function(){ verifying=false; b.disabled=false; b.textContent='Sign in'; });
+  }
+  function afterSignIn(isNew){
+    var p=pendingAdd?A.addOrder(pendingAdd.order,pendingAdd.code).catch(function(){ return null; }):Promise.resolve(null);
+    p.then(function(r){
+      var added=r&&r.ok?r.order_number:null;
+      pendingAdd=null;
+      try{ history.replaceState(null,'','account.html'+(next?'?next=catalogue':'')); }catch(e){}
+      if(next){ location.href=next; return; }
+      load(isNew,added);
+    });
+  }
+
+  /* ---------- my orders ---------- */
+  function load(isNew,added){
+    show('load');
+    A.call('mfm_site_me').then(function(d){
+      data=d; A.remember(d.user);
+      render(isNew); show('me');
+      if(added) note('✓ '+added+' is saved to your orders.');
+      else if(isNew) note('✓ Welcome! Your account is ready.');
+    }).catch(function(x){
+      if(x.signedOut){ resetIn(); show('in'); return; }
+      $('vLoad').innerHTML='<p class="aerr">'+esc(x.message)+'</p><p style="text-align:center"><button type="button" class="abtn" id="bRetry">Try again</button></p>';
+      $('bRetry').onclick=function(){ $('vLoad').innerHTML='<p>Loading your orders…</p>'; load(); };
+    });
+  }
+  function lines(items){
+    var head=String(items||'').split(' | ')[0], out=[];
+    head.split('; ').forEach(function(l){
+      l=l.trim(); if(!l) return;
+      var m=l.match(/^(.*?) — ([\d.]+) (kg|pc|g)\b/);
+      if(m) out.push({name:m[1],qty:+m[2],unit:m[3]}); else out.push({raw:l});
+    });
+    return out;
+  }
+  function qty(l){
+    if(l.unit==='kg') return l.qty+' kg';
+    if(l.unit==='g') return l.qty+' g';
+    return l.qty+(l.qty===1?' pc':' pcs');
+  }
+  function money(o){
+    var t=o.total_kes!=null?Number(o.total_kes):null, paid=Number(o.paid_kes)||0;
+    var plusDel=(o.delivery_kes==null&&o.delivery_type!=='pickup'&&/Placed on (website|honey page)/.test(o.items||''))?' + delivery':'';   // website orders: transport is confirmed before paying
+    if(o.stage===-1){
+      if(!o.refund) return '';
+      if(o.refund.paid_at) return '<p class="amon ok">Refund'+(o.refund.amount_kes?' of '+K(o.refund.amount_kes):'')+' sent ✓</p>';
+      return '<p class="amon due">Refund'+(o.refund.amount_kes?' of '+K(o.refund.amount_kes):'')+' owed to you · due by '+day(o.refund.due_at)+'</p>';
+    }
+    if(o.awaiting_payment){
+      return '<p class="amon due">To pay: <b>'+(t!=null?K(t):'—')+'</b>'+plusDel+'<br><span>M-Pesa Buy Goods Till <b>9948037</b> (Hemed Yakub)</span></p>';
+    }
+    if(o.payment_status==='partial'&&t){
+      var pct=Math.min(100,Math.round(paid/t*100));
+      return '<div class="abar"><div class="abt"><span>Paid '+K(paid)+' of '+K(t)+'</span><b>Balance '+K(Math.max(t-paid,0))+'</b></div>'
+        +'<div class="abtr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="'+pct+'% paid"><i style="width:'+pct+'%"></i></div>'
+        +'<p class="afine">Pay the balance when your order arrives — Till 9948037.</p></div>';
+    }
+    return '<p class="amon ok">'+(t!=null?K(t)+' · ':'')+'Paid ✓</p>';
+  }
+  function card(o,i){
+    var st=o.stage===-1?['Cancelled','Imesitishwa','x']:(o.awaiting_payment?['Awaiting payment','Inasubiri malipo','p']:(ST[o.stage]||ST[1]).concat('s'+o.stage));
+    var ls=lines(o.items);
+    var items=ls.slice(0,6).map(function(l){
+      return l.raw?'<li><em>'+esc(l.raw.slice(0,100))+'</em></li>':'<li><em>'+esc(l.name)+'</em><span>'+esc(qty(l))+'</span></li>';
+    }).join('')+(ls.length>6?'<li class="more">+ '+(ls.length-6)+' more</li>':'');
+    var rider=o.stage===3&&o.rider_name?'<p class="afine">Rider: <b>'+esc(o.rider_name)+'</b>'+(o.rider_phone?' · <a href="tel:'+esc(o.rider_phone)+'">'+esc(o.rider_phone)+'</a>':'')+(o.eta_note?' · '+esc(o.eta_note):'')+'</p>':'';
+    var canAgain=o.honey||ls.some(function(l){ return !l.raw; });
+    return '<article class="aord">'
+      +'<header><b>'+esc(o.order_number)+'</b><span class="apill '+st[2]+'">'+esc(st[0])+'<small> · '+esc(st[1])+'</small></span></header>'
+      +'<p class="adate">'+day(o.placed_at)+(o.county?' · '+esc(o.county):'')+(o.honey?' · Honey':'')+'</p>'
+      +(items?'<ul class="aitems">'+items+'</ul>':'')
+      +money(o)+rider
+      +'<div class="aacts">'
+      +(o.tracking_code?'<a class="abtn pri" href="track.html?order='+encodeURIComponent(o.order_number)+'&code='+encodeURIComponent(o.tracking_code)+'">Track</a>':'')
+      +(canAgain?'<button type="button" class="abtn" data-again="'+i+'">Order again</button>':'')
+      +'<button type="button" class="abtn ghost" data-hide="'+esc(o.order_number)+'">Remove</button>'
+      +'</div></article>';
+  }
+  function render(){
+    var u=data.user||{}, os=data.orders||[];
+    $('aWho').textContent=u.email||'';
+    $('aHi').textContent='Karibu'+(u.name?', '+u.name.split(' ')[0]:'')+'!';
+    var done=os.filter(function(o){ return o.stage===4; }).length;
+    $('aStat').textContent=os.length?(os.length+(os.length===1?' order':' orders')+(done?' · '+done+' delivered':'')):'';
+    $('aList').innerHTML=os.length?os.map(card).join('')
+      :'<div class="aempty"><p><b>No orders here yet.</b></p><p>Orders you place on this website while signed in show up here by themselves. Ordered on WhatsApp, or before you had an account? Add it below with the order number and tracking code from your receipt.</p><p><a class="btn btn-foam" href="catalogue.html">Shop the catch</a></p></div>';
+    $('pName').value=u.name||''; $('pPhone').value=u.phone||''; $('pCounty').value=u.county||''; $('pPlace').value=u.place||'';
+    if(!os.length) $('dAdd').open=true;
+    if(!u.name&&!u.phone) $('dProf').open=true;
+  }
+  function again(i){
+    var o=data.orders[i]; if(!o) return;
+    if(o.honey){ location.href='honey.html'; return; }
+    try{
+      var c=JSON.parse(localStorage.getItem('mf_cart_v1')||'{}'); c.q=c.q||{};
+      lines(o.items).forEach(function(l){ if(!l.raw&&l.unit!=='g') c.q[l.name]=Math.max(c.q[l.name]||0,l.qty); });
+      if(o.county&&!c.county) c.county=o.county;
+      localStorage.setItem('mf_cart_v1',JSON.stringify(c));
+    }catch(e){}
+    location.href='catalogue.html#cart';
+  }
+  function hide(order,btn){
+    if(!confirm('Remove '+order+' from your list?\n\nThe order itself is not changed. You can add it back with its tracking code.')) return;
+    btn.disabled=true;
+    A.call('mfm_site_hide_order',{p_order:order}).then(function(){ note('Removed '+order+' from your list.'); load(); })
+    .catch(function(x){ btn.disabled=false; if(x.signedOut){ resetIn(); show('in'); } else note(x.message); });
+  }
+
+  /* ---------- add an order / my details / sign out ---------- */
+  function splitLink(){
+    var v=$('adOrd').value, m=v.match(/[?&]order=([^&#]+)/i);
+    if(!m) return;
+    var c=v.match(/[?&]code=([^&#]+)/i);
+    try{ $('adOrd').value=decodeURIComponent(m[1].replace(/\+/g,' ')); if(c) $('adCode').value=decodeURIComponent(c[1]); }catch(e){}
+  }
+  function addOrder(e){
+    e.preventDefault(); splitLink(); clear('eAdd');
+    var o=$('adOrd').value.trim(), c=$('adCode').value.trim();
+    if(!o||!c){ err('eAdd','Type the order number and the tracking code — or paste the tracking link.'); return; }
+    var b=$('bAdd'); b.disabled=true; b.textContent='Checking…';
+    A.addOrder(o,c).then(function(r){
+      if(!r||!r.ok){ err('eAdd',(r&&r.error)||'That did not work. Check the details.'); return; }
+      $('adOrd').value=''; $('adCode').value=''; $('dAdd').open=false;
+      note('✓ '+r.order_number+(r.added?' added to your orders.':' is already in your orders.'));
+      load();
+    }).catch(function(x){ if(x.signedOut){ resetIn(); show('in'); } else err('eAdd',x.message); })
+    .then(function(){ b.disabled=false; b.textContent='Add to my orders'; });
+  }
+  function saveProfile(e){
+    e.preventDefault(); clear('eProf');
+    var b=$('bProf'); b.disabled=true; b.textContent='Saving…';
+    A.call('mfm_site_save_profile',{p_name:$('pName').value,p_phone:$('pPhone').value,p_county:$('pCounty').value,p_place:$('pPlace').value})
+    .then(function(r){
+      A.remember(r.user); for(var k in r.user) data.user[k]=r.user[k];
+      render(); $('dProf').open=false; note('✓ Saved. The checkout will fill these in for you.');
+    }).catch(function(x){ if(x.signedOut){ resetIn(); show('in'); } else err('eProf',x.message); })
+    .then(function(){ b.disabled=false; b.textContent='Save my details'; });
+  }
+  function resetIn(){
+    $('fCode').hidden=true; $('fEmail').hidden=false; clear('eEmail'); clear('eCode');
+    var s=A.session(); if(email||(s&&s.email)) $('aEmail').value=email||s.email;
+  }
+  function signOut(all){
+    A.signOut(all).then(function(){ data=null; resetIn(); show('in'); window.scrollTo(0,0); });
+  }
+
+  $('fEmail').addEventListener('submit',function(e){ e.preventDefault(); sendCode($('aEmail').value); });
+  $('fCode').addEventListener('submit',function(e){ e.preventDefault(); verify(); });
+  $('aCode').addEventListener('input',function(){
+    var v=this.value.replace(/\D/g,'').slice(0,6); if(v!==this.value) this.value=v;
+    if(v.length===6) verify();
+  });
+  $('bResend').addEventListener('click',function(){ if(cool<=0) sendCode(email); });
+  $('bOther').addEventListener('click',function(){ $('fCode').hidden=true; $('fEmail').hidden=false; clear('eCode'); try{ $('aEmail').focus(); }catch(e){} });
+  $('fAdd').addEventListener('submit',addOrder);
+  $('adOrd').addEventListener('input',splitLink);
+  $('fProf').addEventListener('submit',saveProfile);
+  $('bOut').addEventListener('click',function(){ signOut(false); });
+  $('bOutAll').addEventListener('click',function(){ if(confirm('Sign out on every phone and computer where you are signed in?')) signOut(true); });
+  $('aList').addEventListener('click',function(e){
+    var a=e.target.closest('[data-again]'); if(a){ again(+a.getAttribute('data-again')); return; }
+    var h=e.target.closest('[data-hide]'); if(h) hide(h.getAttribute('data-hide'),h);
+  });
+
+  if(A.signedIn()){
+    if(pendingAdd) afterSignIn(false); else load();
+  }else{
+    show('in');
+    if(pendingAdd){ $('inNote').textContent='Sign in to save order '+pendingAdd.order+' to your account.'; $('inNote').hidden=false; }
+    else if(next){ $('inNote').textContent='Sign in, then you go straight back to your basket.'; $('inNote').hidden=false; }
+  }
+})();
+</script>
+<script src="search.js" defer></script>
+<script src="ui.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

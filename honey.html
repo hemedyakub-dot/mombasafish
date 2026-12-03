@@ -294,6 +294,7 @@ body.hy.sticky-on .mfwa{bottom:84px}
   <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — The Big Fish Shop<br>Delivery · Quality · Freshness<br>© 2026 MombasaFish</p>
 </footer>
 
+<script src="acct.js?v=1"></script>
 <script>
 (function(){
   'use strict';
@@ -464,6 +465,12 @@ body.hy.sticky-on .mfwa{bottom:84px}
       if (d.ful) { var r = document.querySelector('input[name=ful][value="' + d.ful + '"]'); if (r) r.checked = true; }
     } catch(e){}
   }
+  function fromAccount(){   // signed in on mombasafish.com: fill what is still empty
+    try { var A = window.MFAccount, s = A && A.session(); if (!s) return;
+      [['Name', s.name], ['Phone', s.phone], ['Email', s.email], ['Town', s.place]].forEach(function(p){ if (p[1] && !$('f' + p[0]).value) $('f' + p[0]).value = p[1]; });
+      if (s.county && !$('fCounty').value) $('fCounty').value = s.county;
+    } catch(e){}
+  }
   function readForm(){
     return { name: $('fName').value.trim(), phone: $('fPhone').value.replace(/[\s-]/g, ''), email: $('fEmail').value.trim(),
              county: $('fCounty').value, town: $('fTown').value.trim(), address: $('fAddr').value.trim(), fulfilment: ful(), notes: $('fNote').value.trim() };
@@ -546,6 +553,9 @@ body.hy.sticky-on .mfwa{bottom:84px}
     $('doneWa').href = waLink(waText(q, f, r.order_number));
     $('doneTrack').href = 'https://mombasafishteam.netlify.app/?order=' + encodeURIComponent(r.order_number) + '&code=' + encodeURIComponent(r.tracking_code || '');
     $('done').hidden = false;
+    try { var A = window.MFAccount;   // signed in: keep it in My orders
+      if (A && A.signedIn() && r.tracking_code) A.addOrder(r.order_number, r.tracking_code).catch(function(){});
+    } catch(e){}
     $('done').scrollIntoView({ behavior: 'smooth', block: 'start' });
     track('purchase', { transaction_id: r.order_number, currency: 'KES', value: serverSub / 100, items: q.lines.map(function(l){ return { item_name: l.p.name, quantity: l.kg }; }) });
     void 0;
@@ -558,7 +568,7 @@ body.hy.sticky-on .mfwa{bottom:84px}
     $(target).scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function start(){
-    fillCounties(); remembered(); onFul();
+    fillCounties(); remembered(); fromAccount(); onFul();
     document.querySelectorAll('input[name=ful]').forEach(function(r){ r.addEventListener('change', onFul); });
     $('form').addEventListener('submit', onReview);
     $('fConfirm').addEventListener('change', function(){ $('btnPlace').disabled = !this.checked || S.sending; });
