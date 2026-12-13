@@ -174,7 +174,7 @@
       '<div class="amt">'+K(paid)+(total!=null?' <small>of '+K(total)+' paid</small>':' <small>paid</small>')+'</div>'+
       '<div class="trk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="'+pct+'% paid"><i></i></div>'+
       '<div class="pct"><span>'+pct+'% paid</span>'+(!full&&bal!=null?'<b>Balance '+K(bal)+'</b>':'')+'</div>'+
-      (!full&&bal?'<div class="sub">'+(o.stage>=4?'Please pay the balance':'Pay the balance when your order arrives')+' — M-Pesa Buy Goods Till <b>9948037</b> (Hemed Yakub).</div>':'')+
+      (!full&&bal?'<div class="sub">'+(o.stage>=4?'Please pay the balance':'Pay the balance when your order arrives')+' — M-Pesa Buy Goods Till <b>4515459</b> (Hemed Yakub Hanzuan).</div>':'')+
       (pays.length?'<div class="lst">'+pays.map(function(x){return '<div><span>'+(KIND[x.kind]||'Payment · Malipo')+' · '+day(x.at)+'</span><span>'+K(x.kes)+'</span></div>';}).join('')+'</div>':'');
     var st=document.getElementById('r-stages');st.parentNode.insertBefore(box,st.nextSibling);
     requestAnimationFrame(function(){requestAnimationFrame(function(){box.querySelector('.trk i').style.width=pct+'%';});});
