@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coast Naturals · Nature's Treasures, Coastal Origins · MombasaFish</title>
 <meta name="description" content="A curated marketplace for natural products from East African coastal communities — sea moss farmed and sun-dried on the Kenyan shore, and mangrove honey from the Shimoni forests.">
@@ -184,6 +185,14 @@ footer a:hover{color:var(--white)}
 .fbot{margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid rgba(174,185,181,.2);
  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- Page-to-page fades (browsers with cross-document view transitions: Chrome, Edge, Safari 18.2+) ---------- */
+@view-transition{navigation:auto}
+.hdr{view-transition-name:mf-header}
+::view-transition-old(root){animation:mf-vt-out .2s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:mf-vt-in .36s cubic-bezier(0,0,.2,1) both}
+@keyframes mf-vt-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes mf-vt-in{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>

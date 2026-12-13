@@ -10,7 +10,7 @@ NAV=[("index.html","Home"),("catalogue.html","Shop"),("fishguide.html","Fish Gui
      ("blog.html","Blog"),("about.html","About"),("ecosystem.html","Ecosystem")]
 
 def head(title,desc,url,img,extra_ld=None,up="",on=""):
-    h=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">',
+    h=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">', '<style>@view-transition{navigation:auto}</style>',
      '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
      '<title>%s</title>'%e(title),'<meta name="description" content="%s">'%e(desc),
      '<link rel="canonical" href="%s">'%url,
@@ -23,7 +23,7 @@ def head(title,desc,url,img,extra_ld=None,up="",on=""):
      '<meta name="twitter:card" content="summary_large_image">',
      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
      '<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">',
-     '<link rel="icon" href="%simages/logo.jpg">'%up,'<link rel="stylesheet" href="%sstyle.css">'%up]
+     '<link rel="icon" href="%simages/logo.jpg">'%up,'<link rel="stylesheet" href="%sstyle.css?v=20261213">'%up]
     for ld in (extra_ld or []): h.append('<script type="application/ld+json">%s</script>'%json.dumps(ld,ensure_ascii=False))
     h+=['</head>','<body class="oe">',
      '<div class="annc">Fresh catch daily · Order on WhatsApp <a href="https://wa.me/254787668888">0787 668 888</a> · Pay with M-Pesa</div>',

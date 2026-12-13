@@ -15,7 +15,7 @@
   +'.srch-none a{font-weight:700}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
-  var nav=document.querySelector('.nav'); if(!nav) return;
+  var nav=document.querySelector('.nav'), hdr=document.querySelector('.hdr'); if(!nav||!hdr) return;   // pages without the standard header (coast-naturals.html) have no search bar
   var btn=document.createElement('button');
   btn.className='srch-btn'; btn.setAttribute('aria-label','Search'); btn.innerHTML='&#128269;';
   nav.appendChild(btn);
@@ -23,7 +23,6 @@
   var bar=document.createElement('div');
   bar.className='srch-wrap';
   bar.innerHTML='<div class="srch-in"><input type="search" id="srchq" placeholder="Search: jodari, prawns, sea moss, honey…" autocomplete="off"><button id="srchx" aria-label="Close">&times;</button></div><p class="srch-count" id="srchc"></p>';
-  var hdr=document.querySelector('.hdr');
   hdr.parentNode.insertBefore(bar,hdr.nextSibling);
 
   var input=document.getElementById('srchq'), count=document.getElementById('srchc');

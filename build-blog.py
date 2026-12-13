@@ -59,7 +59,7 @@ def build(p,others):
       {"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},
       {"@type":"ListItem","position":2,"name":"Blog","item":BASE+"/blog"},
       {"@type":"ListItem","position":3,"name":p['title'],"item":url}]}
-    h=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">',
+    h=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">', '<style>@view-transition{navigation:auto}</style>',
       '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
       '<title>%s | MombasaFish</title>'%e(p['title']),
       '<meta name="description" content="%s">'%e(re.sub(r'<[^>]+>','',p['ex'])[:158]),
@@ -76,7 +76,7 @@ def build(p,others):
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
       '<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">',
       '<link rel="icon" href="../images/logo.jpg">',
-      '<link rel="stylesheet" href="../style.css">',
+      '<link rel="stylesheet" href="../style.css?v=20261213">',
       '<script type="application/ld+json">%s</script>'%json.dumps(ld,ensure_ascii=False),
       '<script type="application/ld+json">%s</script>'%json.dumps(crumb,ensure_ascii=False),
       '</head>','<body>',

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mombasafish — Thanks for your order</title>
 <meta name="description" content="Order again, track your order, storage tips and recipes for your Mombasafish seafood — landed in Shimoni, delivered across Kenya.">
@@ -84,6 +85,14 @@
   footer a{color:var(--deep);text-decoration:none;font-weight:600}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:.25s;pointer-events:none}
   .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- Page-to-page fades (browsers with cross-document view transitions: Chrome, Edge, Safari 18.2+) ---------- */
+@view-transition{navigation:auto}
+.hdr{view-transition-name:mf-header}
+::view-transition-old(root){animation:mf-vt-out .2s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:mf-vt-in .36s cubic-bezier(0,0,.2,1) both}
+@keyframes mf-vt-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes mf-vt-in{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>

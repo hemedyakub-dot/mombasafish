@@ -87,7 +87,7 @@ NAV=[("index.html","Home"),("catalogue.html","Shop"),("fishguide.html","Fish Gui
      ("ask.html","Ask"),("recipes.html","Recipes"),("wholesale.html","Wholesale"),
      ("track.html","Track Order"),("blog.html","Blog"),("about.html","About"),("ecosystem.html","Ecosystem")]
 
-p=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">',
+p=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">', '<style>@view-transition{navigation:auto}</style>',
  '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
  '<title>Ask the Fishmonger — which fish should I buy? | MombasaFish</title>',
  '<meta name="description" content="Which fish has fewest bones? Which is best for frying? What should children eat? Straight answers from the counter, with the fish to buy for each.">',
@@ -102,7 +102,7 @@ p=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">',
  '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
  '<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">',
  '<link rel="icon" href="images/logo.jpg">',
- '<link rel="stylesheet" href="style.css">',
+ '<link rel="stylesheet" href="style.css?v=20261213">',
  '<script type="application/ld+json">%s</script>'%json.dumps(faq,ensure_ascii=False),
  '<script type="application/ld+json">%s</script>'%json.dumps(crumb,ensure_ascii=False),
  '</head>','<body>',

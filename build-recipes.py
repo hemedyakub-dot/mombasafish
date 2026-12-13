@@ -177,7 +177,7 @@ def head(r,up=".."):
       {"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},
       {"@type":"ListItem","position":2,"name":"Recipes","item":BASE+"/recipes"},
       {"@type":"ListItem","position":3,"name":r['sw'],"item":url}]}
-    h=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">',
+    h=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">', '<style>@view-transition{navigation:auto}</style>',
      '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
      '<title>%s (%s) — Swahili coast recipe | MombasaFish</title>'%(e(r['sw']),e(r['en'])),
      '<meta name="description" content="%s">'%e(re.sub(r'<[^>]+>','',r['lede'])[:155]),
@@ -190,7 +190,7 @@ def head(r,up=".."):
      '<meta name="twitter:card" content="summary_large_image">',
      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
      '<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">',
-     '<link rel="icon" href="%s/images/logo.jpg">'%up,'<link rel="stylesheet" href="%s/style.css">'%up,
+     '<link rel="icon" href="%s/images/logo.jpg">'%up,'<link rel="stylesheet" href="%s/style.css?v=20261213">'%up,
      '<script type="application/ld+json">%s</script>'%json.dumps(ld,ensure_ascii=False),
      '<script type="application/ld+json">%s</script>'%json.dumps(crumb,ensure_ascii=False),
      '</head>','<body>',

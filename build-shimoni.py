@@ -46,7 +46,7 @@ place={"@context":"https://schema.org","@type":"Place","name":"Shimoni, Kwale Co
  "geo":{"@type":"GeoCoordinates","latitude":-4.6469,"longitude":39.3806},
  "address":{"@type":"PostalAddress","addressRegion":"Kwale County","addressCountry":"KE"}}
 
-p=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">',
+p=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">', '<style>@view-transition{navigation:auto}</style>',
  '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
  '<title>Why Shimoni? The Pemba Channel, the reefs and the boats | MombasaFish</title>',
  '<meta name="description" content="Why our seafood comes from Shimoni: the Pemba Channel\'s deep water, coral reef and seagrass, traditional small-boat fishing, and the eight stages from ocean to your kitchen.">',
@@ -62,7 +62,7 @@ p=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">',
  '<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">',
  '<link rel="icon" href="images/logo.jpg">',
  '<link rel="preload" as="image" href="images/shimoni-beach.jpg" fetchpriority="high">',
- '<link rel="stylesheet" href="style.css">',
+ '<link rel="stylesheet" href="style.css?v=20261213">',
  '<style>.hero.hero-photo{--hero-img:url("images/shimoni-beach.jpg");min-height:56vh}</style>',
  '<script type="application/ld+json">%s</script>'%json.dumps(place,ensure_ascii=False),
  '<script type="application/ld+json">%s</script>'%json.dumps(howto,ensure_ascii=False),

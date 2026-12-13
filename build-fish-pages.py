@@ -75,7 +75,7 @@ def build(p):
         lds.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
           {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]})
 
-    h=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">',
+    h=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">', '<style>@view-transition{navigation:auto}</style>',
       '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
       '<title>%s</title>'%esc(title),
       '<meta name="description" content="%s">'%esc(desc),
@@ -91,7 +91,7 @@ def build(p):
       '<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">',
       '<link rel="icon" href="../images/logo.jpg">',
       '<link rel="preload" as="image" href="../images/%s" fetchpriority="high">'%p['img'],
-      '<link rel="stylesheet" href="../style.css">']
+      '<link rel="stylesheet" href="../style.css?v=20261213">']
     for l in lds: h.append('<script type="application/ld+json">%s</script>'%json.dumps(l,ensure_ascii=False))
     h+=['</head>','<body>',
       '<div class="annc">Fresh catch daily · Order on WhatsApp <a href="https://wa.me/254787668888">0787 668 888</a> · Pay with M-Pesa</div>',
