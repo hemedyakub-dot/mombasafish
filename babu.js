@@ -104,7 +104,7 @@
      One Swahili word is not enough: Kenyans code-switch constantly
      ("which samaki is good?" is an English question). Decisive words
      settle it alone; ordinary ones need two. */
-  var SW_STRONG = ['nataka','ninahitaji','naomba','niambie','sitaki','tafadhali','kwa nini',
+  var SW_STRONG = ['nataka','ninahitaji','agiza','kuagiza','niagizie','nitumie','naomba','niambie','sitaki','tafadhali','kwa nini',
     'bei gani','ni gani','samaki gani','ngapi','vipi','unaweza','unauza','mnauza','nipike',
     'ninunue','nifanye','naweza','tuma','nisaidie','hujambo','shikamoo','mnauzaje',
     'habari za','habari ya','habari yako','asante','shukrani','kwaheri','marahaba','jambo',
@@ -1380,6 +1380,11 @@
     /* a recipe or a meal plan comes with what to buy for it: the card quantities follow it, and one tap adds it all */
     var set = KIDS ? [] : (j.basket || []).map(function (b) { var p = bySlug(b.slug); return p ? { p: p, n: toBatch(p, +b.qty || 1) } : null; })
       .filter(Boolean);
+    /* what this answer would have them buy: "I want to order" with an empty basket offers it in one tap */
+    var one = !set.length && prods.length === 1 ? bySlug(prods[0]) : null;
+    LAST_SET = set.length ? set.map(function (x) { return [x.p.slug, x.n]; })
+      : (one && !KIDS ? [[one.slug, toBatch(one, batchOf(one) || 1)]] : null);
+    LAST_SET_AT = Date.now();
     var setQty = {};
     set.forEach(function (x) { setQty[x.p.slug] = x.n; if (prods.indexOf(x.p.slug) < 0 && prods.length < 4) prods.push(x.p.slug); });
     var target = !qq ? '' : (pq && prods.indexOf(pq.slug) > -1) ? pq.slug : (prods.length === 1 ? prods[0] : '');
@@ -1424,7 +1429,7 @@
      The same order the Shop page's form places (mfm_place_order, the same item lines, so the Dispatch app,
      the order value and the items list read it the same way). Name and phone are never logged, kept in
      the chat memory or sent to the model. */
-  var ORD = null;
+  var ORD = null, LAST_SET = null, LAST_SET_AT = 0;
   var ORDER_NOW_RE = /\b(want|like|ready|wish|need) to (place an |make an |place my |make my )?order\b|^\s*(can|could|may|how do|how can) i (place an |make an )?order\b|\b(place|make|complete|finish|submit|send)\s+(my |the |an |this |our )?order\b|\bcheck ?out\b|\border (it|them|this|now|here)\b|\bi('?m| am) ready to order\b|\btake my order\b|\bi('ll| will) take (it|them|all)\b|\bbuy (it|them|this) now\b|nataka kuagiza|ninataka kuagiza|niagizie|agiza (sasa|hapa)|weka oda|tuma oda|nataka kuweka oda|maliza oda|chukua oda yangu/i;
   var CANCEL_RE = /^\s*(cancel|stop|quit|never ?mind|forget it|acha|achana nayo|sitaki|basi tu)\b/i;
   var YES_RE = /^\s*(yes|yeah|yep|ok|okay|sure|confirm|place( it| my order)?|go ahead|send( it)?|ndiyo|ndio|sawa|haya|tuma|weka|agiza|thibitisha)\b/i;
@@ -1528,6 +1533,23 @@
     loadBoxes().then(function () {
       var b = basketNow();
       if (!b.items.length) {
+        /* the fish he has just suggested, offered in one tap */
+        var offer = LAST_SET && Date.now() - LAST_SET_AT < 15 * 60000 ? LAST_SET.map(function (it) {
+          var p = bySlug(it[0]); return p ? { p: p, n: +it[1] || 1 } : null; }).filter(Boolean) : [];
+        if (offer.length) {
+          var what = offer.map(function (x) {
+            var nm = x.p.name || x.p.title;
+            return x.p.unit === 'kg' ? TL(L, x.n + ' kg ' + nm, nm + ', kilo ' + x.n)
+              : (x.n > 1 ? TL(L, x.n + ' × ' + nm, nm + ' × ' + x.n) : nm);
+          }).join(' + ');
+          var sum = offer.reduce(function (t, x) { return t + x.p.price * x.n; }, 0);
+          say(TL(L, 'Your basket is empty, mwanangu. Shall I put in ' + what + ' (KES ' + money(sum) + ') and take the order?',
+                    'Kikapu chako ni tupu, mwanangu. Niweke ' + what + ' (KES ' + money(sum) + ') kisha nichukue oda?'),
+            'b', '<button class="bs-wa bs-dark bs-addset" type="button" data-go="' + L + '" data-set="'
+              + esc(JSON.stringify(offer.map(function (x) { return [x.p.slug, x.n]; }))) + '">'
+              + TL(L, 'Yes, add it and order →', 'Ndiyo, weka na uagize →') + '</button>', null, true);
+          return;
+        }
         say(TL(L, 'Your basket is empty, mwanangu. Tell me what you want, or tap Add on anything I show you, then tap "Order here".',
                   'Kikapu chako ni tupu, mwanangu. Niambie unachotaka, au bonyeza Weka kwenye chochote ninachokuonyesha, kisha bonyeza "Agiza hapa".'),
           'b', '', null, true);
@@ -2373,8 +2395,10 @@
       try { list = JSON.parse(aset.getAttribute('data-set') || '[]'); } catch (x) { list = []; }
       list.forEach(function (it) { var p = bySlug(it[0]); if (p) addToCart(p, +it[1] || 1); });
       aset.disabled = true;
-      aset.textContent = T('Added ✓', 'Imewekwa ✓');
+      var go = aset.getAttribute('data-go');
+      aset.textContent = go ? TL(go, 'Added ✓', 'Imewekwa ✓') : T('Added ✓', 'Imewekwa ✓');
       logTap('add_cart', 'set: ' + list.map(function (it) { return it[0]; }).join(' '));
+      if (go) { answer(TL(go, 'Order now', 'Agiza sasa')); return; }
       var m0 = aset.closest('.bs-msg'), g0 = m0 && m0.querySelector('.bs-go');
       if (g0) g0.outerHTML = basketLink(); else aset.insertAdjacentHTML('afterend', basketLink());
       return;
