@@ -1457,9 +1457,19 @@
       body = TL(L, 'it is being packed on ice right now. Next it goes out to you.',
                    'inafungwa kwenye barafu sasa hivi. Inayofuata ni kutumwa kwako.');
     } else if (s === 3) {
-      body = TL(L, 'it is on the way', 'iko njiani') + (o.dispatched_at ? TL(L, ' — it left ', ' — ilitoka ') + when(o.dispatched_at, true) : '') + '.';
-      if (o.delivery_type) body += TL(L, ' Coming by: ', ' Inakuja kwa: ') + o.delivery_type + '.';
-      if (o.rider_name || o.rider_phone) body += TL(L, '\n\nRider: ', '\n\nMpelekaji: ') + [o.rider_name, o.rider_phone].filter(Boolean).join(', ') + '.';
+      /* delivery_type is the shop's own code: mombasa (a rider), upcountry (bus or courier; rider_name
+         then holds the company, e.g. Dreamline Bus), pickup (collect at the shop) */
+      var dt = String(o.delivery_type || '').toLowerCase(), gone = o.dispatched_at ? when(o.dispatched_at, true) : '';
+      if (dt === 'pickup') {
+        body = TL(L, 'it is ready for you to collect at the shop.', 'iko tayari, unaweza kuichukua dukani.');
+      } else {
+        body = (dt === 'upcountry'
+          ? TL(L, 'it is on its way to you by bus or courier', 'iko njiani kwako kwa basi au courier')
+          : TL(L, 'it is on the way with the rider', 'iko njiani na mpelekaji'))
+          + (gone ? TL(L, ' — it left ', ' — ilitoka ') + gone : '') + '.';
+        if (o.rider_name || o.rider_phone) body += (dt === 'upcountry' ? TL(L, '\n\nSent with: ', '\n\nImetumwa kwa: ') : TL(L, '\n\nRider: ', '\n\nMpelekaji: '))
+          + [o.rider_name, o.rider_phone].filter(Boolean).join(', ') + '.';
+      }
       if (o.eta_note) body += '\n\n' + o.eta_note;
     } else {
       body = o.confirmed_at
