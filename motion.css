@@ -1,0 +1,87 @@
+/* MombasaFish — homepage motion (index.html only, with motion.js).
+   Everything here is opt-in through html.motion, which a small script in
+   <head> adds unless the visitor's phone asks for reduced motion. If
+   motion.js does not run, that script takes the class off after 2.5 s.
+   Only opacity, transforms and clip-paths move, so phones stay smooth. */
+
+/* ---------- 1. Hero arrival (CSS only, starts with the first paint) ---------- */
+/* the wordmark letters are spans: keep white Mombasa and gold Fish (style.css colours every span in the hero h1) */
+.hero h1 .mo-ch{color:inherit}
+.motion .hero::before{animation:mo-settle 2.8s cubic-bezier(.2,.7,.2,1) both;translate:0 calc(var(--hp,0) * 22%)}
+.motion .hero>img{animation:mo-pop 1s .1s cubic-bezier(.2,.8,.2,1) both}
+.motion .hero h1{animation:none}
+.motion .hero h1 .mo-ch{display:inline-block;animation:mo-letter .9s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay:calc(.3s + var(--i,0) * 45ms)}
+.motion .hero .wm em::after{transform-origin:0 50%;animation:mo-line .9s 1s cubic-bezier(.2,.8,.2,1) both}
+.motion .hero .bism{animation:mo-rise .9s .95s cubic-bezier(.2,.8,.2,1) both}
+.motion .hero .cta{animation:mo-rise .9s 1.1s cubic-bezier(.2,.8,.2,1) both}
+.motion .hero .mo-hc{translate:0 calc(var(--hp,0) * 80px)}
+/* the main button catches the light once, and again on hover */
+.motion .hero .btn-wa{position:relative;overflow:hidden;isolation:isolate}
+.motion .hero .btn-wa::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  transform:translateX(-130%);animation:mo-shine 1.1s 2.2s ease-in-out both}
+.motion .hero .btn-wa:hover::after{animation:mo-shine2 .9s ease-in-out}
+/* scroll cue: a thin line with a falling dot, wide screens only */
+.mo-cue{display:none}
+@media (min-width:720px) and (min-height:640px){
+  .motion .mo-cue{display:block;position:absolute;left:50%;bottom:96px;width:1px;height:46px;margin-left:-.5px;
+    background:rgba(255,255,255,.35);overflow:hidden;opacity:0;animation:mo-fade .8s 1.9s ease both;transition:opacity .4s}
+  .motion .mo-cue::before{content:"";position:absolute;left:0;top:-14px;width:1px;height:14px;background:#fff;
+    animation:mo-drop 1.8s 2.3s cubic-bezier(.6,0,.4,1) infinite}
+  .motion .mo-cue.gone{opacity:0!important;animation:none}
+}
+
+@keyframes mo-settle{from{scale:1.16}to{scale:1}}
+@keyframes mo-pop{from{opacity:0;transform:scale(.7) rotate(-8deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mo-letter{from{opacity:0;transform:translateY(.55em) rotate(6deg)}to{opacity:1;transform:none}}
+@keyframes mo-line{from{transform:scaleX(0)}to{transform:none}}
+@keyframes mo-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes mo-fade{from{opacity:0}to{opacity:1}}
+@keyframes mo-shine{to{transform:translateX(130%)}}
+@keyframes mo-shine2{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+@keyframes mo-drop{to{top:46px}}
+
+/* ---------- 2. Motto becomes a slow ticker ---------- */
+.motion .motto{flex-wrap:nowrap;justify-content:flex-start;overflow:hidden;padding-left:0;padding-right:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.motion .motto span{white-space:nowrap;flex:0 0 auto}
+.mo-track{display:flex;flex:0 0 auto;width:max-content;animation:mo-marquee var(--mq,40s) linear infinite}
+.mo-half{display:flex;flex:0 0 auto;gap:2.6rem;padding-right:2.6rem}
+.motion .motto:hover .mo-track{animation-play-state:paused}
+@keyframes mo-marquee{to{transform:translateX(-50%)}}
+
+/* ---------- 3. The statement lights up word by word as you scroll ---------- */
+.motion .statement .mo-w{transition:opacity .35s ease;
+  opacity:clamp(.16,calc((var(--p,0) * (var(--n,1) + 4) - var(--i,0)) / 4),1)}
+
+/* ---------- 4. Sections arrive as they come into view ---------- */
+.motion .mo{opacity:0;transform:translateY(28px);
+  transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);
+  transition-delay:calc(var(--d,0) * 85ms)}
+.motion .mo.mo-in{opacity:1;transform:none}
+.motion .mo .mo-zoom{transform:scale(1.14);transition:transform 1.6s cubic-bezier(.2,.7,.2,1);
+  transition-delay:calc(var(--d,0) * 85ms)}
+.motion .mo.mo-in .mo-zoom{transform:none}
+/* spotlight cards: the photo is unveiled like a curtain */
+.motion .spot.mo{transform:translateY(40px)}
+.motion .spot .mo-wipe{clip-path:inset(0 0 100% 0);transform:scale(1.12);
+  transition:clip-path 1.2s cubic-bezier(.65,0,.25,1) .1s,transform 1.8s cubic-bezier(.2,.7,.2,1) .1s}
+@media (min-width:720px){.motion .spot .mo-wipe{clip-path:inset(0 100% 0 0)}}
+.motion .spot.mo-in .mo-wipe{clip-path:inset(0 0 0 0);transform:none}
+/* WhatsApp review bubbles pop up like new messages */
+.motion .rvgrid>.mo{transform:translateY(22px) scale(.96);transform-origin:15% 100%}
+/* full-width photo bands drift slower than the page */
+.motion .band.mo-par{background-image:none!important;overflow:hidden}
+.mo-bandbg{position:absolute;left:0;right:0;top:-18%;bottom:-18%;z-index:-2;background-size:cover;
+  background-position:center;translate:0 calc(var(--bp,0) * 12%);will-change:translate}
+/* FAQ answers ease open */
+.motion .faq details[open] .a{animation:mo-rise .45s cubic-bezier(.2,.8,.2,1)}
+/* photo tiles lean gently toward the pointer (mouse only) */
+.motion .tile.mo-tilt{transition:transform .2s ease,box-shadow .22s}
+
+/* motion switched off part-way (motion.js missing): stop the old hero animations from replaying */
+.mo-static .hero h1,.mo-static .hero .cta{animation:none}
+
+@media print{.motion .mo,.motion .statement .mo-w{opacity:1!important;transform:none!important}}
