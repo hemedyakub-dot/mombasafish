@@ -120,3 +120,11 @@ for p in posts:
     open("blog/%s.html"%p['id'],"w",encoding="utf-8").write(build(p,posts))
 json.dump(posts,open("/tmp/posts.json","w"),ensure_ascii=False)
 print("wrote %d article pages"%len(posts))
+
+
+# keep Babu Samaki's knowledge file (babu-knowledge.json, read by the babu-ask edge function) in step with the pages
+try:
+    import subprocess as _sp, sys as _sys, os as _os
+    _sp.run([_sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "build-babu-knowledge.py")], check=False)
+except Exception as _e:
+    print("babu-knowledge.json not rebuilt:", _e)

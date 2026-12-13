@@ -294,3 +294,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # keep Babu Samaki's knowledge file (babu-knowledge.json, read by the babu-ask edge function) in step with the posts
+    try:
+        import subprocess as _sp, sys as _sys
+        _sp.run([_sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-babu-knowledge.py")], check=False)
+    except Exception as _e:
+        print("babu-knowledge.json not rebuilt:", _e)

@@ -245,3 +245,11 @@ for r in R: open("recipes/%s.html"%r['slug'],"w",encoding="utf-8").write(build(r
 json.dump([{k:r[k] for k in ("slug","sw","en","img","prep","cook","yield_","cat","lede")} for r in R],
           open("recipes-index.json","w"),ensure_ascii=False,indent=1)
 print("recipe pages:",len(R))
+
+
+# keep Babu Samaki's knowledge file (babu-knowledge.json, read by the babu-ask edge function) in step with the pages
+try:
+    import subprocess as _sp, sys as _sys, os as _os
+    _sp.run([_sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "build-babu-knowledge.py")], check=False)
+except Exception as _e:
+    print("babu-knowledge.json not rebuilt:", _e)

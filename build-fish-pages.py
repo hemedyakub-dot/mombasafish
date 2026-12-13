@@ -171,3 +171,11 @@ json.dump([{k:p[k] for k in ("slug","title","sub","price","unit","img","cat","na
           open("fish-index.json","w"),ensure_ascii=False,indent=1)
 print("generated %d pages"%len(P))
 print("slugs:", ", ".join(sorted(p['slug'] for p in P)))
+
+
+# keep Babu Samaki's knowledge file (babu-knowledge.json, read by the babu-ask edge function) in step with the pages
+try:
+    import subprocess as _sp, sys as _sys, os as _os
+    _sp.run([_sys.executable, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "build-babu-knowledge.py")], check=False)
+except Exception as _e:
+    print("babu-knowledge.json not rebuilt:", _e)

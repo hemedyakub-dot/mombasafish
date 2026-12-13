@@ -793,7 +793,7 @@
   /* ---------- the ready-made boxes, read from the shop page ----------
      Hard-coding these went stale the day a price moved. He now reads
      catalogue.html, so adding or repricing a box needs no change here. */
-  var BOXES = null, BOXES_LOADING = null, COOLERS = [];
+  var BOXES = null, BOXES_LOADING = null, COOLERS = [], SHELF = null;
   function loadBoxes() {
     if (BOXES) return Promise.resolve();
     if (BOXES_LOADING) return BOXES_LOADING;
@@ -807,7 +807,13 @@
         /* the cooler boxes, for delivery answers: size in kg and price */
         COOLERS = [];
         doc.querySelectorAll('.card[data-box]').forEach(function (c) {
-          COOLERS.push({ kg: +c.getAttribute('data-box'), kes: +c.getAttribute('data-price') });
+          COOLERS.push({ kg: +c.getAttribute('data-box'), kes: +c.getAttribute('data-price'), name: c.getAttribute('data-name') });
+        });
+        /* every line on the Shop page, as the basket names it: price, unit, weight (boxes), cooler size */
+        SHELF = {};
+        doc.querySelectorAll('.card[data-name]').forEach(function (c) {
+          SHELF[c.getAttribute('data-name')] = { price: +c.getAttribute('data-price') || 0, unit: c.getAttribute('data-unit') || 'kg',
+            weight: parseFloat(c.getAttribute('data-weight') || '0') || 0, box: parseFloat(c.getAttribute('data-box') || '0') || 0 };
         });
         COOLERS.sort(function (a, z) { return a.kg - z.kg; });
         doc.querySelectorAll('.bcard').forEach(function (c) {
@@ -956,6 +962,7 @@
   function readCart() { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { return {}; } }
   /* every priced line in the basket, boxes included (they are not in fish-index) */
   function priceOf(name) {
+    if (SHELF && SHELF[name]) return SHELF[name].price;
     var p = CAT.filter(function (x) { return x.name === name; })[0];
     if (p) return p.price;
     var b = (BOXES || []).filter(function (x) { return x.cart === name; })[0];
@@ -986,7 +993,7 @@
 
   /* He only fills the basket on a plain instruction: "add 2 kg nguru", "weka kilo mbili za changu",
      "nataka kilo 3 za jodari". "I want nguru for ten people?" is a question, not an order of 10 kg. */
-  var ADD_VERB = /\b(add|put)\b|\bweka\b|\bniwekee\b|\bongeza\b|\bniongezee\b/i;
+  var ADD_VERB = /\b(add|put|order)\b|\bweka\b|\bniwekee\b|\bongeza\b|\bniongezee\b|\bagiza\b/i;
   var WANTS_ADD = /\b(i want|i'll take|ill take|give me|send me|bring me)\b|nataka|niletee|nipe|ninataka|nitumie/i;
   var WANTS_PRICE = /how much|what.{0,6}cost|price of|bei gani|bei ya|ni pesa ngapi/i;
 
@@ -1081,7 +1088,18 @@
     + '.bs-head img{width:38px;height:38px;border-radius:50%;flex:0 0 auto}'
     + '.bs-head b{font:500 .95rem/1.2 Inter,system-ui,sans-serif;display:block}'
     + '.bs-head span{font:400 .72rem/1.3 "IBM Plex Mono",monospace;color:#7FD4C1}'
-    + '.bs-close{margin-left:auto;background:none;border:0;color:#F2EDE3;font-size:1.5rem;line-height:1;cursor:pointer;padding:.1rem .3rem}'
+    + '.bs-tools{margin-left:auto;display:flex;align-items:center;gap:.35rem}'
+    + '.bs-close{background:none;border:0;color:#F2EDE3;font-size:1.5rem;line-height:1;cursor:pointer;padding:.1rem .3rem}'
+    + '.bs-spk{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;width:38px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}'
+    + '.bs-spk svg{width:18px;height:18px}.bs-spk[aria-pressed="true"]{background:#7FD4C1;color:#07474C}'
+    + '.bs-icon{flex:0 0 auto;width:40px;height:44px;border:0;background:none;color:#07474C;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}'
+    + '.bs-icon svg{width:22px;height:22px}.bs-icon:hover{background:rgba(7,71,76,.08)}.bs-icon:focus-visible{outline:2px solid #07474C}'
+    + '.bs-mic.on{background:#FF6B5A;color:#fff;animation:bspulse 1.2s infinite}'
+    + '@keyframes bspulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,90,.5)}50%{box-shadow:0 0 0 8px rgba(255,107,90,0)}}'
+    + '.bs-shot{display:block;max-width:180px;max-height:180px;border-radius:10px;margin-bottom:.45rem;object-fit:cover}'
+    + '.bs-opts{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}'
+    + '.bs-opt{background:#FFFEFA;border:1.5px solid #07474C;color:#07474C;border-radius:999px;padding:.45rem .85rem;min-height:36px;font:500 .8rem/1.15 Inter,system-ui,sans-serif;cursor:pointer;text-align:left}'
+    + '.bs-opt.main{background:#07474C;color:#F2EDE3}.bs-opt:hover{border-color:#0B5F66}.bs-opt[disabled]{opacity:.4;cursor:default}'
     + '.bs-doc i{color:#FF6B5A}'
     + '.bs-doc{padding:.6rem .75rem}'
     + '.bs-think{color:#4A6467;font-style:italic}'
@@ -1102,7 +1120,7 @@
     + '.bs-add{flex:0 0 auto;background:#07474C;color:#F2EDE3;border:0;border-radius:999px;padding:.5rem .85rem;min-height:38px;font:500 .8rem/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}'
     + '.bs-add:hover{background:#0B5F66}.bs-add:focus-visible{outline:2px solid #FF6B5A;outline-offset:2px}'
     + '.bs-add[disabled]{background:#E1F1EB;color:#07474C;cursor:default}'
-    + '.bs-lang{margin-left:auto;margin-right:.4rem;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;min-width:44px;height:30px;font:600 .74rem/1 IBM Plex Mono,ui-monospace,monospace;letter-spacing:.06em;cursor:pointer}'
+    + '.bs-lang{margin:0;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;min-width:44px;height:30px;font:600 .74rem/1 IBM Plex Mono,ui-monospace,monospace;letter-spacing:.06em;cursor:pointer}'
     + '.bs-lang:hover{background:rgba(255,255,255,.28)}'
     + '.bs-wa{display:inline-block;margin-top:.5rem;margin-right:.35rem;background:#1FAF54;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:.55rem 1rem;font:500 .84rem/1.2 Inter,system-ui,sans-serif;cursor:pointer}'
     + '.bs-wa.bs-dark{background:#07474C}'
@@ -1112,8 +1130,9 @@
     + '.bs-on .bs-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:.55rem;-webkit-overflow-scrolling:touch}'
     + '.bs-on .bs-chips button{flex:0 0 auto;white-space:nowrap;min-height:32px;padding:.35rem .7rem}'
     + '.bs-form{display:flex;gap:.4rem;padding:.7rem .9rem;border-top:1px solid rgba(3,42,46,.1);flex:0 0 auto}'
-    + '.bs-form input{flex:1;border:1px solid rgba(3,42,46,.16);border-radius:999px;padding:.6rem .9rem;font:400 .9rem Inter,system-ui,sans-serif;min-height:44px;min-width:0}'
-    + '.bs-form button{background:#07474C;color:#F2EDE3;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1rem;flex:0 0 auto}'
+    + '.bs-form{align-items:center;gap:.3rem}'
+    + '.bs-form input[type=text]{flex:1;border:1px solid rgba(3,42,46,.16);border-radius:999px;padding:.6rem .9rem;font:400 .9rem Inter,system-ui,sans-serif;min-height:44px;min-width:0}'
+    + '.bs-form button[type=submit]{background:#07474C;color:#F2EDE3;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1rem;flex:0 0 auto}'
     + '.bs-hide{position:fixed;right:10px;bottom:126px;z-index:132;width:24px;height:24px;border-radius:50%;'
     + 'border:1.5px solid rgba(3,42,46,.18);background:#FFFEFA;color:#0B2E31;cursor:pointer;padding:0;'
     + 'font:600 14px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;'
@@ -1129,8 +1148,17 @@
     +   '.bs-panel{left:12px;right:12px;width:auto;max-height:86vh;max-height:86dvh}'
     +   'body.cart-open .bs-fab{bottom:96px}body.cart-open .bs-hide{bottom:134px}}'
     + '@media(max-width:480px){body.cart-open .bs-fab{bottom:88px}body.cart-open .bs-hide{bottom:126px}}'
-    + '@media(prefers-reduced-motion:reduce){.bs-fab.wave{animation:none}.bs-fab,.bs-hide{transition:none}.bs-tip{transition:none}.bs-panel{transition:none;transform:none}.bs-dots i{animation:none;opacity:.6}}';
+    + '@media(max-width:380px){.bs-form{padding:.6rem .6rem}.bs-icon{width:36px}}'
+    + '@media(prefers-reduced-motion:reduce){.bs-fab.wave{animation:none}.bs-fab,.bs-hide{transition:none}.bs-tip{transition:none}.bs-panel{transition:none;transform:none}.bs-dots i{animation:none;opacity:.6}.bs-mic.on{animation:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICON_CAM = SVG + '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+  var ICON_MIC = SVG + '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg>';
+  var ICON_SPK = SVG + '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+  var ICON_MUTE = SVG + '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>';
+  var HAS_SR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  var HAS_TTS = ('speechSynthesis' in window) && typeof window.SpeechSynthesisUtterance === 'function';
 
   var fab = document.createElement('button');
   fab.className = 'bs-fab';
@@ -1145,12 +1173,19 @@
   panel.innerHTML =
     '<div class="bs-head"><img src="' + BASE + 'images/babu-avatar-2.svg" alt=""><span><b>Babu Samaki</b>'
     + '<span>' + (KIDS ? 'Ocean Explorers' : 'MombasaFish · Shimoni') + '</span></span>'
+    + '<div class="bs-tools">'
+    + (HAS_TTS ? '<button class="bs-spk" type="button" aria-pressed="false" aria-label="Read answers aloud">' + ICON_MUTE + '</button>' : '')
     + '<button class="bs-lang" id="bsLang" type="button">' + (LANG === 'sw' ? 'EN' : 'SW') + '</button>'
-    + '<button class="bs-close" aria-label="Close">&times;</button></div>'
+    + '<button class="bs-close" aria-label="Close">&times;</button></div></div>'
     + '<div class="bs-log" id="bsLog" aria-live="polite"></div>'
     + '<div class="bs-chips" id="bsChips"></div>'
-    + '<form class="bs-form"><input type="text" aria-label="Ask a question" placeholder="'
-    + (KIDS ? 'Ask about the sea…' : 'Ask about fish…') + '" autocomplete="off"><button type="submit" aria-label="Send">→</button></form>';
+    + '<form class="bs-form">'
+    + (KIDS ? '' : '<button type="button" class="bs-icon bs-cam" aria-label="Send Babu a photo" title="Send a photo">' + ICON_CAM + '</button>'
+             + '<input type="file" class="bs-file" accept="image/*" hidden>')
+    + '<input type="text" aria-label="Ask a question" placeholder="'
+    + (KIDS ? 'Ask about the sea…' : 'Ask about fish…') + '" autocomplete="off">'
+    + (HAS_SR ? '<button type="button" class="bs-icon bs-mic" aria-pressed="false" aria-label="Speak to Babu" title="Speak">' + ICON_MIC + '</button>' : '')
+    + '<button type="submit" aria-label="Send">→</button></form>';
 
   var hideBtn = document.createElement('button');
   hideBtn.className = 'bs-hide';
@@ -1166,7 +1201,11 @@
   var log = panel.querySelector('#bsLog'),
       chips = panel.querySelector('#bsChips'),
       form = panel.querySelector('form'),
-      input = panel.querySelector('input');
+      input = panel.querySelector('.bs-form input[type=text]'),
+      camBtn = panel.querySelector('.bs-cam'),
+      fileIn = panel.querySelector('.bs-file'),
+      micBtn = panel.querySelector('.bs-mic'),
+      spkBtn = panel.querySelector('.bs-spk');
 
 
   /* ---------- anonymous record of what people ask, and what they tap ----------
@@ -1213,7 +1252,7 @@
   /* what has been said, for the model: the last few turns, codes and phone numbers taken out */
   var HIST = [];
   function remember(r, t) {
-    t = String(t || '').trim();
+    t = scrub(String(t || '')).trim();
     if (!t) return;
     HIST.push({ r: r, t: t.slice(0, 600) });
     if (HIST.length > 12) HIST.shift();
@@ -1225,13 +1264,18 @@
     else log.scrollTop = log.scrollHeight;
   }
 
-  function say(text, cls, extra, outcome) {
+  function say(text, cls, extra, outcome, nohist) {
+    /* a question answered in the middle of an order: offer the way back to it */
+    if (cls === 'b' && !nohist && ORD && ORD.remind) {
+      ORD.remind = false;
+      extra = (extra || '') + opts([[T('Continue my order →', 'Endelea na oda →'), T('Continue my order', 'Endelea na oda'), true]]);
+    }
     var d = document.createElement('div');
     d.className = 'bs-msg ' + cls;
     d.textContent = text;
     if (extra) { var e = document.createElement('div'); e.innerHTML = extra; d.appendChild(e); }
     log.appendChild(d);
-    if (cls === 'b') { scrollTo(d); remember('b', text); }
+    if (cls === 'b') { scrollTo(d); if (!nohist) remember('b', text); speak(text); }
     else log.scrollTop = log.scrollHeight;
     if (cls === 'b' && PENDING) { logQ(PENDING, outcome || outcomeOf(extra)); PENDING = null; }
     return d;
@@ -1247,8 +1291,9 @@
   }
   function basketLink() {
     var t = cartTotal();
-    return '<a class="bs-wa bs-dark bs-go" href="' + BASE + 'catalogue.html#cart">'
-      + T('See my basket', 'Ona kikapu changu') + (t ? ' · KES ' + money(t) : '') + ' →</a>';
+    return '<span class="bs-go"><a class="bs-wa bs-dark" href="' + BASE + 'catalogue.html#cart">'
+      + T('See my basket', 'Ona kikapu changu') + (t ? ' · KES ' + money(t) : '') + '</a>'
+      + (KIDS ? '' : '<button class="bs-wa bs-ord" type="button">' + T('Order here →', 'Agiza hapa →') + '</button>') + '</span>';
   }
   function trackPageBtn(no, code) {
     return '<a class="bs-wa bs-dark" href="' + BASE + 'track.html'
@@ -1290,7 +1335,7 @@
   }
 
   /* resolves to the function's reply ({a, products, intent} or {handoff, intent}), or null if unreachable */
-  function askRemote(q, hist) {
+  function askRemote(q, hist, more) {
     if (!ASK_URL || ASK_TRIES >= 25) return Promise.resolve(null);
     ASK_TRIES++;
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -1300,7 +1345,8 @@
       headers: { 'Content-Type': 'application/json' },
       /* phone numbers, emails and codes stay on the page: the model gets the question without them */
       body: JSON.stringify({ q: scrub(q).slice(0, 400), lang: langOf(q), history: hist || [],
-                             page: path.slice(0, 80), product: pageSlug() || '', kids: KIDS }),
+                             page: path.slice(0, 80), product: pageSlug() || '', kids: KIDS,
+                             image: more && more.image ? more.image : undefined }),
       signal: ctrl ? ctrl.signal : undefined
     })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -1308,23 +1354,47 @@
       .catch(function () { clearTimeout(timer); return null; });
   }
 
-  function viaModel(q, hist, onFail) {
-    thinking(true);
-    askRemote(q, hist).then(function (j) {
+  function viaModel(q, hist, onFail, more) {
+    more = more || {};
+    thinking(true, more.label);
+    askRemote(q, hist, more).then(function (j) {
       thinking(false);
-      if (j && j.a && !j.handoff) { modelSay(q, j); return; }
+      if (j && j.intent === 'checkout' && !KIDS) {
+        if (j.a && !j.handoff) modelSay(q, j, more.outcome);
+        else PENDING = null;
+        var Lc = langOf(q);
+        later(function () { startOrder(Lc, q); }, 500);
+        return;
+      }
+      if (j && j.a && !j.handoff) { modelSay(q, j, more.outcome); return; }
       if (j && j.intent === 'human') { humanSay(q); return; }
       if (j && j.intent === 'order') { askForOrder(langOf(q)); return; }
       onFail();
     });
   }
 
-  function modelSay(q, j) {
+  function modelSay(q, j, outcome) {
     /* "2 kg of nguru?" — the Add button on nguru's card adds the 2 kg they asked about */
     var qq = UNIT_QTY.test(q) ? parseQty(q) : 0, pq = qq ? findProduct(q) : null;
     var prods = (j.products || []).filter(function (s) { return bySlug(s); });
+    /* a recipe or a meal plan comes with what to buy for it: the card quantities follow it, and one tap adds it all */
+    var set = KIDS ? [] : (j.basket || []).map(function (b) { var p = bySlug(b.slug); return p ? { p: p, n: toBatch(p, +b.qty || 1) } : null; })
+      .filter(Boolean);
+    var setQty = {};
+    set.forEach(function (x) { setQty[x.p.slug] = x.n; if (prods.indexOf(x.p.slug) < 0 && prods.length < 4) prods.push(x.p.slug); });
     var target = !qq ? '' : (pq && prods.indexOf(pq.slug) > -1) ? pq.slug : (prods.length === 1 ? prods[0] : '');
-    var extra = prods.map(function (s) { return cardHTML(s, s === target ? qq : 0); }).join('');
+    var extra = prods.map(function (s) { return cardHTML(s, s === target ? qq : (setQty[s] || 0)); }).join('');
+    if (set.length > 1) {
+      var sum = set.reduce(function (t, x) { return t + x.p.price * x.n; }, 0);
+      extra += '<button class="bs-wa bs-dark bs-addset" type="button" data-set="'
+        + esc(JSON.stringify(set.map(function (x) { return [x.p.slug, x.n]; }))) + '">'
+        + T('Add all of it to my basket · KES ', 'Weka vyote kikapuni · KES ') + money(sum) + '</button>';
+    }
+    (j.sources || []).slice(0, 2).forEach(function (s) {
+      if (!s || !s.u || !/^[a-z0-9\/._-]+\.html$/i.test(s.u)) return;
+      extra += '<a class="bs-card bs-doc" href="' + BASE + esc(s.u) + '"><span><b>' + esc(s.t || s.u) + '</b><i>'
+        + T('Read it on our site →', 'Soma kwenye tovuti →') + '</i></span></a>';
+    });
     if (isBoxQ(q) && BOXES && BOXES.length) extra += BOXES.map(boxCardHTML).join('');
     if (j.intent === 'order') {
       TRACK.await = true; TRACK.at = Date.now();
@@ -1333,7 +1403,7 @@
       extra += waBtn(q, T('Talk to the team on WhatsApp →', 'Zungumza na wafanyakazi WhatsApp →'));
     }
     if (prods.length) LAST = bySlug(prods[0]);
-    say(String(j.a), 'b', extra, 'model');
+    say(String(j.a), 'b', extra, outcome || 'model');
   }
 
   function humanSay(q) {
@@ -1347,6 +1417,449 @@
     say(T('That one I cannot tell you. It is outside what I know.\n\nBut I have kept your question. Tap below and it goes to the shop exactly as you asked it — you do not have to type it again. They are quick.',
           'Hilo siwezi kukwambia. Liko nje ya ninayoyajua.\n\nLakini nimelihifadhi swali lako. Bonyeza hapa chini nalo litakwenda dukani kama ulivyouliza — huhitaji kuandika tena. Wao ni wepesi.'),
       'b', waBtn(q, T('Send my question on WhatsApp →', 'Peleka swali langu WhatsApp →')), 'giveup');
+  }
+
+
+  /* ============ he takes the order himself ============
+     The same order the Shop page's form places (mfm_place_order, the same item lines, so the Dispatch app,
+     the order value and the items list read it the same way). Name and phone are never logged, kept in
+     the chat memory or sent to the model. */
+  var ORD = null;
+  var ORDER_NOW_RE = /\b(want|like|ready|wish|need) to (place an |make an |place my |make my )?order\b|^\s*(can|could|may|how do|how can) i (place an |make an )?order\b|\b(place|make|complete|finish|submit|send)\s+(my |the |an |this |our )?order\b|\bcheck ?out\b|\border (it|them|this|now|here)\b|\bi('?m| am) ready to order\b|\btake my order\b|\bi('ll| will) take (it|them|all)\b|\bbuy (it|them|this) now\b|nataka kuagiza|ninataka kuagiza|niagizie|agiza (sasa|hapa)|weka oda|tuma oda|nataka kuweka oda|maliza oda|chukua oda yangu/i;
+  var CANCEL_RE = /^\s*(cancel|stop|quit|never ?mind|forget it|acha|achana nayo|sitaki|basi tu)\b/i;
+  var YES_RE = /^\s*(yes|yeah|yep|ok|okay|sure|confirm|place( it| my order)?|go ahead|send( it)?|ndiyo|ndio|sawa|haya|tuma|weka|agiza|thibitisha)\b/i;
+  var NO_RE = /^\s*(no|nope|hapana|la)\b/i;
+  var SKIP_RE = /^\s*(skip|ruka|none|no|hakuna|sina|-|n\/a)\s*[.!]?\s*$/i;
+  var AGAIN_RE = /start again|start over|change|anza upya|badilisha/i;
+  var RESUME_RE = /^\s*(continue( my order)?|back to my order|endelea( na oda)?)\s*[→.!]*\s*$/i;
+  var PHONE_RE = /(\+?254|\b0)[\s-]*([17](?:[\s-]*\d){8})(?!\d)/;
+  var OUTSIDE_RE = /\b(uganda|tanzania|rwanda|burundi|somalia|ethiopia|south sudan|sudan|congo|dubai|uae|qatar|saudi|oman|london|usa|america|canada|europe|abroad|outside kenya|nje ya kenya)\b/i;
+  /* the Shop page's cleaning choices, word for word; the second is what he shows in Swahili */
+  var PREPS = [
+    ['Cleaned & gutted', 'Safisha, toa matumbo', /clean|gut|safisha|matumbo|normal|kawaida/i],
+    ['Whole, uncleaned', 'Mzima, bila kusafisha', /whole|uncleaned|mzima|bila kusafisha/i],
+    ['Filleted', 'Minofu (fillet)', /fillet|minofu/i],
+    ['Cut into steaks', 'Vipande (steaks)', /steak|vipande|slice/i],
+    ['Peeled & deveined (prawns)', 'Kamba wamenywe', /peel|devein|menya|menywe/i],
+    ["Mixed — I'll explain on WhatsApp", 'Mchanganyiko, nitaeleza WhatsApp', /mix|explain|whatsapp|mchanganyiko|nitaeleza/i]
+  ];
+  var COUNTY_VALUE = { 'elgeyo marakwet': 'Elgeyo-Marakwet', 'muranga': "Murang'a", 'taita taveta': 'Taita-Taveta', 'tharaka nithi': 'Tharaka-Nithi' };
+  function countyValue(c) { return COUNTY_VALUE[c] || cap(c); }
+
+  function opts(list) {
+    return '<div class="bs-opts">' + list.map(function (o) {
+      return '<button class="bs-opt' + (o[2] ? ' main' : '') + '" type="button" data-v="' + esc(o[1] || o[0]) + '">' + esc(o[0]) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  /* the basket as the Shop page would send it */
+  function basketNow() {
+    var d = readCart(), q = d.q || {}, items = [], total = 0, weight = 0, cooler = false, prawns = false, fresh = false;
+    Object.keys(q).forEach(function (name) {
+      var n = +q[name];
+      if (!(n > 0)) return;
+      var s = SHELF && SHELF[name], p = CAT.filter(function (x) { return x.name === name; })[0];
+      var price = s ? s.price : (p ? p.price : 0);
+      if (!price) return;                      /* no longer on the Shop page: the form would leave it out too */
+      var unit = s ? s.unit : (p ? p.unit : 'kg');
+      var cost = price * n;
+      items.push({ name: name, n: n, unit: unit, cost: cost });
+      total += cost;
+      if (s && s.box) cooler = true;
+      else weight += unit === 'kg' ? n : n * ((s && s.weight) || 0);
+      if (/^Prawns /.test(name)) prawns = true;
+      if ((p && /Whole Fish|Fillets|Shellfish|Prawns/.test(p.cat)) || (!p && s && !s.box && s.weight)) fresh = true;
+    });
+    return {
+      items: items, total: total, weight: Math.round(weight * 10) / 10, cooler: cooler, prawns: prawns, fresh: fresh,
+      lines: items.map(function (i) { return i.name + ' — ' + i.n + (i.unit === 'kg' ? ' kg' : ' pc') + ' — KES ' + i.cost.toLocaleString('en-KE'); })
+    };
+  }
+  function basketText(b) {
+    return b.lines.map(function (l) { return '· ' + l; }).join('\n') + '\n' + TL(ORD ? ORD.L : LANG, 'Items: KES ', 'Bidhaa: KES ') + money(b.total);
+  }
+  /* the smallest cooler that holds it, or enough of the biggest */
+  function coolerFor(w) {
+    if (!COOLERS.length || !(w > 0)) return null;
+    for (var i = 0; i < COOLERS.length; i++) if (COOLERS[i].kg >= w && COOLERS[i].name) return { c: COOLERS[i], n: 1 };
+    var big = COOLERS[COOLERS.length - 1];
+    return big.name ? { c: big, n: Math.ceil(w / big.kg) } : null;
+  }
+
+  /* "I'm Ali, 0712 345 678, Nyali" — whatever details come in one message */
+  var NOT_NAME = /^(ready|here|from|in|at|on|going|looking|ordering|interested|not|a|an|the|so|very|just|also|fine|good|ok|okay|sawa|tayari|hapa)\b/i;
+  function absorb(t) {
+    var got = false, rest = String(t);
+    var nm = /\b(?:my name is|name'?s|i am|i'm|this is|naitwa|jina langu ni|mimi ni)\s+([A-Za-z\u00C0-\u024F' -]{2,40})/i.exec(rest);
+    if (nm) {
+      var name = nm[1].replace(/\s+(from|in|at|and|na|wa|kutoka|of)\b.*$/i, '').trim();
+      if (name.length >= 2 && !NOT_NAME.test(name) && !placeOf(name)) {
+        if (!ORD.name) { ORD.name = name.slice(0, 60); got = true; }
+        rest = rest.replace(nm[0], ' ');
+      }
+    }
+    var m = PHONE_RE.exec(rest);
+    if (m) {
+      var ph = (m[1] + m[2]).replace(/[\s-]/g, '');
+      if (!ORD.phone && /^(\+?254|0)[17][0-9]{8}$/.test(ph)) { ORD.phone = ph; got = true; }
+      rest = rest.replace(m[0], ' ');
+    }
+    if (!ORD.county && !OUTSIDE_RE.test(rest)) {
+      var c = placeOf(rest);
+      if (c) {
+        ORD.county = countyValue(c);
+        got = true;
+        /* "Nyali", "South C, Nairobi": the place itself, kept for the rider or the bus stage */
+        var pl = rest.replace(/^[\s,.;:-]*(i('?m| am)( in| at)?|it('?s| is)( in| at)?|to|in|at|deliver(y)? to|send (it )?to|kwenda|nipo|niko|ni|from|kutoka)\s+/i, '')
+          .replace(/^[\s,.;:!-]+|[\s,.;:!-]+$/g, '').trim();
+        var n = norm(pl).trim();
+        if (ORD.place === undefined && n && n !== c && n.split(' ').length <= 5 && !/\d{5,}/.test(pl)) ORD.place = pl.slice(0, 60);
+      }
+    }
+    return got;
+  }
+  function looksLikeName(t) {
+    var s = t.replace(PHONE_RE, ' ').replace(/[.,!]+$/, '').trim();
+    return /^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ' .-]{1,59}$/.test(s) && s.split(/\s+/).length <= 5 && !YES_RE.test(s) && !NO_RE.test(s) ? s : '';
+  }
+
+  function startOrder(L, seed) {
+    if (KIDS || ORD) return;
+    loadBoxes().then(function () {
+      var b = basketNow();
+      if (!b.items.length) {
+        say(TL(L, 'Your basket is empty, mwanangu. Tell me what you want, or tap Add on anything I show you, then tap "Order here".',
+                  'Kikapu chako ni tupu, mwanangu. Niambie unachotaka, au bonyeza Weka kwenye chochote ninachokuonyesha, kisha bonyeza "Agiza hapa".'),
+          'b', '', null, true);
+        return;
+      }
+      ORD = { step: '', L: L, at: Date.now() };
+      logQ('[order]', 'order_start');
+      if (seed) absorb(seed);
+      say(TL(L, 'I will take it right here. In your basket:', 'Nitaichukua hapa hapa. Kwenye kikapu chako:') + '\n\n' + basketText(b), 'b',
+        '<a class="bs-wa bs-dark" href="' + BASE + 'catalogue.html#cart">' + TL(L, 'Change the basket', 'Badilisha kikapu') + '</a>', null, true);
+      later(nextStep, 350);
+    });
+  }
+
+  function nextStep() {
+    if (!ORD) return;
+    var L = ORD.L, b = basketNow(), first = ORD.name ? ORD.name.split(/\s+/)[0] : '';
+    if (!b.items.length) { ORD = null; say(TL(L, 'Your basket is empty now, so I have stopped.', 'Kikapu chako sasa ni tupu, kwa hivyo nimeacha.'), 'b', '', null, true); return; }
+    var ask = function (step, text, extra) { ORD.step = step; say(text, 'b', (extra || '') + opts([[TL(L, 'Cancel', 'Acha'), TL(L, 'Cancel', 'Acha')]]), null, true); };
+    if (!ORD.name) return ask('name', TL(L, 'Who is the order for? Your name, please.', 'Oda ni ya nani? Jina lako tafadhali.'));
+    if (!ORD.phone) return ask('phone', TL(L, 'Thank you, ' + first + '. Your M-Pesa phone number? The team calls or WhatsApps you on it.',
+                                             'Asante, ' + first + '. Namba yako ya simu ya M-Pesa? Wafanyakazi watakupigia au kukutumia WhatsApp.'));
+    if (!ORD.county) return ask('county', TL(L, 'Where is it going? Your county or town.', 'Inaenda wapi? Kaunti au mji wako.'),
+      opts([['Mombasa'], ['Nairobi'], ['Kilifi'], ['Kwale'], ['Nakuru'], ['Kisumu']]));
+    var msa = /mombasa/i.test(ORD.county);
+    if (ORD.place === undefined) return ask('place', msa
+        ? TL(L, 'Which estate or street in Mombasa? The rider needs it.', 'Mtaa gani au barabara gani Mombasa? Mpelekaji anahitaji kujua.')
+        : TL(L, 'Which town, estate or bus stage in ' + ORD.county + '?', 'Mji, mtaa au stage gani ' + ORD.county + '?'),
+      opts([[TL(L, 'Skip', 'Ruka'), TL(L, 'Skip', 'Ruka')]]));
+    if (!msa && !b.cooler && b.weight > 0 && ORD.cooler === undefined) {
+      var cf = coolerFor(b.weight);
+      if (cf) {
+        ORD.offer = cf;
+        var what = (cf.n > 1 ? cf.n + ' × ' : '') + cf.c.kg + ' kg', whatSw = (cf.n > 1 ? cf.n + ' vya kilo ' : 'cha kilo ') + cf.c.kg;
+        return ask('cooler', TL(L, 'It is going to ' + ORD.county + ', so it travels on ice in a cooler box. Your ' + b.weight + ' kg fits the ' + what + ' cooler — KES ' + money(cf.c.kes * cf.n) + '. Shall I add it?',
+                                  'Inaenda ' + ORD.county + ', kwa hivyo husafiri kwenye barafu ndani ya kikapu cha baridi. Kilo zako ' + b.weight + ' zinatosha kikapu ' + whatSw + ' — KES ' + money(cf.c.kes * cf.n) + '. Nikiweke?'),
+          opts([[TL(L, 'Yes, add the cooler', 'Ndiyo, weka kikapu'), '', true], [TL(L, 'No, I have my own', 'Hapana, ninacho changu')]]));
+      }
+    }
+    if (b.fresh && ORD.prep === undefined) {
+      var list = PREPS.filter(function (p, i) { return i !== 4 || b.prawns; })
+        .map(function (p) { return [L === 'sw' ? p[1] : p[0]]; });
+      return ask('prep', TL(L, 'How should we clean it?', 'Tuisafishe vipi?'), opts(list));
+    }
+    ORD.step = 'confirm';
+    var lines = basketNow();
+    say(TL(L, 'Here is your order:', 'Hii ndiyo oda yako:') + '\n\n' + basketText(lines) + '\n\n'
+      + TL(L, 'For: ', 'Ya: ') + ORD.name + ', ' + ORD.phone + '\n'
+      + TL(L, 'To: ', 'Kwenda: ') + (ORD.place ? ORD.place + (norm(ORD.place).indexOf(norm(ORD.county).trim()) > -1 ? '' : ', ' + ORD.county) : ORD.county) + '\n'
+      + (ORD.prep ? TL(L, 'Cleaning: ', 'Usafishaji: ') + (L === 'sw' ? (PREPS.filter(function (p) { return p[0] === ORD.prep; })[0] || [0, ORD.prep])[1] : ORD.prep) + '\n' : '')
+      + (ORD.cooler === 'no' ? TL(L, 'Cooler box: your own\n', 'Kikapu cha baridi: chako mwenyewe\n') : '')
+      + '\n' + TL(L, 'Nothing is paid now. The team confirms what landed and the full total (fish, cooler box, transport) on WhatsApp, then you pay by M-Pesa. Shall I place it?',
+                     'Hakuna malipo sasa. Wafanyakazi watathibitisha kilichofika na jumla kamili (samaki, kikapu cha baridi, usafiri) kwenye WhatsApp, kisha unalipa kwa M-Pesa. Niiweke?'),
+      'b', opts([[TL(L, 'Place my order', 'Weka oda yangu'), '', true], [TL(L, 'Start again', 'Anza upya')], [TL(L, 'Cancel', 'Acha')]]), null, true);
+  }
+
+  /* the customer's next message while an order is open; false = not an answer, route it as a question */
+  function orderStep(q) {
+    if (!ORD) return false;
+    if (Date.now() - ORD.at > 30 * 60000) { ORD = null; return false; }
+    var L = ORD.L, t = q.trim();
+    if (CANCEL_RE.test(t)) {
+      ORD = null;
+      logQ('[order]', 'order_cancel');
+      later(function () { say(TL(L, 'Alright, I have stopped. Your basket is still there whenever you want it.', 'Sawa, nimeacha. Kikapu chako bado kipo ukikitaka.'), 'b', '', null, true); });
+      return true;
+    }
+    if (RESUME_RE.test(t)) { later(nextStep); return true; }
+    if (ORD.step === 'placing') return true;
+    if (/\?\s*$/.test(t)) return false;          /* a question in the middle: answered, and the order waits */
+    ORD.at = Date.now();
+    var again = function (en, sw) { later(function () { say(TL(L, en, sw), 'b', opts([[TL(L, 'Cancel', 'Acha'), TL(L, 'Cancel', 'Acha')]]), null, true); }); return true; };
+    switch (ORD.step) {
+      case 'name':
+        absorb(t);
+        if (!ORD.name) { var nm = looksLikeName(t); if (nm) ORD.name = nm.slice(0, 60); }
+        if (!ORD.name) return again('Just your name, please, the one the team should use.', 'Jina lako tu tafadhali, lile wafanyakazi watumie.');
+        break;
+      case 'phone':
+        absorb(t);
+        if (!ORD.phone) return again('That does not look like a Kenyan number. Use 07xx xxx xxx or 01xx xxx xxx.', 'Hiyo haionekani kama namba ya Kenya. Tumia 07xx xxx xxx au 01xx xxx xxx.');
+        break;
+      case 'county':
+        if (OUTSIDE_RE.test(t)) {
+          ORD = null;
+          later(function () {
+            say(TL(L, 'Outside Kenya the team arranges it themselves. Tap below and they will take it from there.', 'Nje ya Kenya, wafanyakazi wanapanga wenyewe. Bonyeza hapa chini, wataendelea nawe.'), 'b',
+              waBtn('', TL(L, 'Talk to the team on WhatsApp →', 'Zungumza na wafanyakazi WhatsApp →'), 'Hello MombasaFish, I would like to order for delivery outside Kenya.'), null, true);
+          });
+          return true;
+        }
+        absorb(t);
+        if (!ORD.county) return again('Which county is that in? For example Mombasa, Nairobi, Kilifi or Nakuru.', 'Hiyo iko kaunti gani? Kwa mfano Mombasa, Nairobi, Kilifi au Nakuru.');
+        break;
+      case 'place':
+        ORD.place = SKIP_RE.test(t) ? '' : t.replace(PHONE_RE, '').trim().slice(0, 60);
+        break;
+      case 'cooler':
+        if (YES_RE.test(t)) {
+          var cf = ORD.offer;
+          if (cf && cf.c.name) addToCart({ cart: cf.c.name }, cf.n);
+          ORD.cooler = 'yes';
+        } else if (NO_RE.test(t) || /own|mine|changu|yangu|ninacho|nina/i.test(t)) {
+          ORD.cooler = 'no';
+        } else return again('Shall I add the cooler box? Yes or no.', 'Niweke kikapu cha baridi? Ndiyo au hapana.');
+        break;
+      case 'prep':
+        var pick = PREPS.filter(function (p) { return p[2].test(t); })[0];
+        if (!pick && SKIP_RE.test(t)) pick = PREPS[0];
+        if (!pick) return again('Pick one: cleaned and gutted, whole, filleted, steaks' + ' — or mixed, and you explain on WhatsApp.', 'Chagua moja: kusafishwa, mzima, minofu, vipande — au mchanganyiko, ueleze WhatsApp.');
+        ORD.prep = pick[0];
+        break;
+      case 'confirm':
+        if (AGAIN_RE.test(t)) { ORD = { step: '', L: L, at: Date.now() }; later(nextStep); return true; }
+        if (YES_RE.test(t)) { placeOrder(); return true; }
+        if (NO_RE.test(t)) { ORD = null; later(function () { say(TL(L, 'Alright, nothing is placed. Your basket is still there.', 'Sawa, hakuna kilichowekwa. Kikapu chako bado kipo.'), 'b', '', null, true); }); return true; }
+        return again('Shall I place it? Tap "Place my order", or "Start again" to change something.', 'Niiweke? Bonyeza "Weka oda yangu", au "Anza upya" kubadilisha.');
+      default:
+        return false;
+    }
+    later(nextStep);
+    return true;
+  }
+
+  function placeOrder() {
+    var L = ORD.L, b = basketNow();
+    if (!b.items.length) { ORD = null; say(TL(L, 'Your basket is empty now, so there is nothing to place.', 'Kikapu chako ni tupu sasa, hakuna cha kuweka.'), 'b', '', null, true); return; }
+    ORD.step = 'placing';
+    var src = '', land = '';
+    try { src = sessionStorage.getItem('mf_src') || ''; land = sessionStorage.getItem('mf_land') || ''; } catch (e) { }
+    var note = (src ? 'via: ' + src + (land && !/\/catalogue/.test(land) ? ' · landed: ' + land : '') + ' · ' : '')
+      + 'asked Babu · Babu chat order' + (ORD.cooler === 'no' ? '  |  No cooler box: the customer has their own' : '');
+    var items = b.lines.join('; ') + ' | Items total: KES ' + b.total.toLocaleString('en-KE')
+      + (ORD.prep ? ' | Prep: ' + ORD.prep : '') + ' | Placed on website, in Babu chat';
+    var team = waBtn('', TL(L, 'Order on WhatsApp instead →', 'Agiza kwa WhatsApp badala yake →'),
+      'Hello MombasaFish! I would like to order:\n\n' + b.lines.map(function (l) { return '• ' + l; }).join('\n') + '\n\nItems total: KES ' + b.total.toLocaleString('en-KE'));
+    thinking(true, TL(L, 'Placing your order', 'Ninaweka oda yako'));
+    rpc('mfm_place_order', {
+      p_name: ORD.name, p_phone: ORD.phone, p_county: ORD.county, p_items: items,
+      p_delivery_type: /mombasa/i.test(ORD.county) ? 'mombasa' : 'upcountry',
+      p_destination: ORD.place || ORD.county, p_notes: note.slice(0, 500)
+    })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        thinking(false);
+        var row = res.ok ? (Array.isArray(res.j) ? res.j[0] : res.j) : null;
+        if (!row || !row.order_number) {
+          ORD.step = 'confirm';
+          logQ('[order]', 'order_failed');
+          var why = res.j && res.j.message ? String(res.j.message) : '';
+          say((why && why.length < 200 ? why + '\n\n' : TL(L, 'The order did not go through. ', 'Oda haikupita. '))
+            + TL(L, 'Try again in a moment, or send it on WhatsApp so it is not lost.', 'Jaribu tena baada ya muda mfupi, au itume WhatsApp isipotee.'),
+            'b', opts([[TL(L, 'Try again', 'Jaribu tena'), TL(L, 'Place my order', 'Weka oda yangu'), true]]) + team, null, true);
+          return;
+        }
+        var first = ORD.name.split(/\s+/)[0], no = row.order_number, code = row.tracking_code;
+        ORD = null;
+        try { localStorage.removeItem(STORE); } catch (e) { }
+        try { window.dispatchEvent(new CustomEvent('mf:cart')); } catch (e) { }
+        logQ('[order]', 'order_placed');
+        try { if (typeof window.gtag === 'function') window.gtag('event', 'purchase', { transaction_id: no, currency: 'KES', value: b.total }); } catch (e) { }
+        var wa = 'Hello MombasaFish! Order ' + no + '\n\n' + b.lines.map(function (l) { return '• ' + l; }).join('\n')
+          + '\n\nItems total: KES ' + b.total.toLocaleString('en-KE') + '\n\nThis order is already saved on the website.';
+        say(TL(L, 'Done, ' + first + '. Your order number is ' + no + ' and the tracking code is ' + code + '. Keep both, a screenshot is fine: you need them to track it.\n\nNothing has been charged. The team will message you on WhatsApp with what landed and your full total — fish, cooler box and transport. Pay by M-Pesa (Till 4515459, Hemed Yakub Hanzuan) only after that.',
+                  'Tayari, ' + first + '. Namba ya oda yako ni ' + no + ' na msimbo wa kufuatilia ni ' + code + '. Hifadhi vyote viwili, picha ya skrini inatosha: unavihitaji kufuatilia.\n\nHakuna pesa iliyotozwa. Wafanyakazi watakutumia WhatsApp kilichofika na jumla kamili — samaki, kikapu cha baridi na usafiri. Lipa kwa M-Pesa (Till 4515459, Hemed Yakub Hanzuan) baada ya hapo tu.'),
+          'b', trackPageBtn(no, code) + waBtn('', TL(L, 'Send it to us on WhatsApp too →', 'Tutumie pia WhatsApp →'), wa), null, true);
+      })
+      .catch(function () {
+        thinking(false);
+        if (ORD) ORD.step = 'confirm';
+        logQ('[order]', 'order_failed');
+        say(TL(L, 'No connection just now. Try again in a moment, or send it on WhatsApp so it is not lost.', 'Hakuna mtandao sasa hivi. Jaribu tena baada ya muda mfupi, au itume WhatsApp isipotee.'),
+          'b', opts([[TL(L, 'Try again', 'Jaribu tena'), TL(L, 'Place my order', 'Weka oda yangu'), true]]) + team, null, true);
+      });
+  }
+
+  /* ============ his eyes: a photo goes to the model ============ */
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        try {
+          var s = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          var data = c.toDataURL('image/jpeg', 0.82);
+          resolve({ url: url, data: data.slice(data.indexOf(',') + 1) });
+        } catch (e) { reject(e); }
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+  function askPhoto(file) {
+    if (BUSY) return;
+    var typed = input.value.trim();
+    var q = typed || T('What is this, and does it look fresh?', 'Huyu ni nini, na anaonekana mbichi?');
+    shrink(file).then(function (im) {
+      var hist = HIST.slice(-8);
+      mark();
+      panel.classList.add('bs-on');
+      stopSpeaking();
+      var d = say(q, 'u');
+      var pic = document.createElement('img');
+      pic.className = 'bs-shot'; pic.alt = ''; pic.src = im.url;
+      d.insertBefore(pic, d.firstChild);
+      input.value = '';
+      PENDING = '[photo] ' + scrub(q);
+      remember('u', '[photo] ' + scrub(q));
+      logTap('tap_photo', 'photo');
+      viaModel(q, hist, function () {
+        say(T('I could not look at the photo just now. Send it to the team on WhatsApp and they will tell you.', 'Sijaweza kuitazama picha sasa hivi. Itume kwa wafanyakazi WhatsApp, watakuambia.'),
+          'b', waBtn('', T('Send it on WhatsApp →', 'Itume WhatsApp →'), 'Hello MombasaFish, I have a photo to show you: ' + q), 'giveup');
+      }, { image: { mime: 'image/jpeg', data: im.data }, label: T('Let me look', 'Ngoja nitazame'), outcome: 'photo' });
+    }).catch(function () {
+      say(T('I could not open that picture. Try another one, or send it on WhatsApp.', 'Sijaweza kufungua picha hiyo. Jaribu nyingine, au itume WhatsApp.'), 'b', '', null, true);
+    });
+  }
+
+  /* ============ his ears and voice ============
+     Speech recognition and the voices are the phone's own (no recording leaves the browser through us). */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var TTS = ('speechSynthesis' in window) && typeof window.SpeechSynthesisUtterance === 'function';
+  var SPEAK = false, SPEAK_PREF = null;
+  try { SPEAK_PREF = localStorage.getItem('mf_babu_speak'); SPEAK = TTS && SPEAK_PREF === '1'; } catch (e) { }
+  var VOICES = [];
+  function loadVoices() { try { VOICES = window.speechSynthesis.getVoices() || []; } catch (e) { VOICES = []; } }
+  if (TTS) { loadVoices(); try { window.speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { } }
+  function voiceFor(lang) {
+    var pref = lang === 'sw' ? ['sw-ke', 'sw-tz', 'sw'] : ['en-ke', 'en-gb', 'en-za', 'en-ng', 'en-in', 'en-au', 'en-us', 'en'];
+    for (var i = 0; i < pref.length; i++) {
+      for (var j = 0; j < VOICES.length; j++) {
+        if (String(VOICES[j].lang).replace('_', '-').toLowerCase().indexOf(pref[i]) === 0) return VOICES[j];
+      }
+    }
+    return null;
+  }
+  function speakable(t, sw) {
+    return String(t).replace(/https?:\/\/\S+/g, ' ')
+      .replace(/\bKES\s?([\d,]+)/g, sw ? 'shilingi $1' : '$1 shillings')
+      .replace(/(\d)\s?kg\b/g, sw ? '$1 kilo' : '$1 kilos')
+      .replace(/[→•·—|]/g, ', ').replace(/\s+/g, ' ').trim();
+  }
+  /* which language is a whole answer in? (Babu says "mwanangu" in English too, so count the small words) */
+  var SW_SMALL = ' ni na kwa ya wa za la cha vya kama hii huyu hiyo sana pia kwenye yako wako kuna hakuna lakini au ili kisha samaki bei kupika nazi tafadhali asante karibu wewe mimi sisi kuwa kutoka hadi zaidi kidogo vizuri leo kesho sasa oda yangu tu bado hapa vipi gani nini mpike mbichi ';
+  var EN_SMALL = ' the and is are of to in for it you your with that this an be at on we our will can if or not but they them have has ';
+  function isSwahiliText(t) {
+    var sw = 0, en = 0;
+    norm(t).trim().split(' ').forEach(function (w) {
+      if (SW_SMALL.indexOf(' ' + w + ' ') > -1) sw++;
+      else if (EN_SMALL.indexOf(' ' + w + ' ') > -1) en++;
+    });
+    return sw > en;
+  }
+  function speak(text) {
+    if (!TTS || !SPEAK || !text) return;
+    var sw = isSwahiliText(text), v = voiceFor(sw ? 'sw' : 'en');
+    if (sw && !v) return;                        /* no Swahili voice on this phone: better silent than wrong */
+    try { window.speechSynthesis.cancel(); } catch (e) { }
+    var parts = speakable(text, sw).match(/[^.!?]+[.!?]*/g) || [], chunks = [], cur = '';
+    parts.forEach(function (p) { if (cur && (cur + p).length > 180) { chunks.push(cur); cur = p; } else cur += p; });
+    if (cur.trim()) chunks.push(cur);
+    chunks.slice(0, 14).forEach(function (c) {
+      var u = new window.SpeechSynthesisUtterance(c.trim());
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+      u.rate = 0.97; u.pitch = 0.85;
+      try { window.speechSynthesis.speak(u); } catch (e) { }
+    });
+  }
+  function stopSpeaking() { if (TTS) { try { window.speechSynthesis.cancel(); } catch (e) { } } }
+  /* some phones only let a page speak after a tap: say nothing, once, inside the tap */
+  function unlockTTS() { if (!TTS) return; try { var u = new window.SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis.speak(u); } catch (e) { } }
+
+  var rec = null, listening = false;
+  function listen() {
+    if (!SR) return;
+    if (listening) { try { rec.stop(); } catch (e) { } return; }
+    if (BUSY) return;
+    stopSpeaking();
+    unlockTTS();
+    var heard = '';
+    try { rec = new SR(); } catch (e) { return; }
+    rec.lang = LANG === 'sw' ? 'sw-KE' : 'en-KE';
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.continuous = false;
+    rec.onresult = function (e) {
+      var interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) heard += e.results[i][0].transcript; else interim += e.results[i][0].transcript;
+      }
+      input.value = (heard + ' ' + interim).trim();
+    };
+    rec.onerror = function (e) {
+      var err = e && e.error;
+      if (err === 'not-allowed' || err === 'service-not-allowed') {
+        say(T('I need the microphone to hear you. Allow it for this site in your browser, or type instead.', 'Nahitaji kipaza sauti kukusikia. Kiruhusu kwa tovuti hii kwenye kivinjari chako, au uandike.'), 'b', '', null, true);
+      } else if (err === 'no-speech') {
+        say(T('I did not hear anything. Tap the microphone and speak after the beep.', 'Sikusikia chochote. Bonyeza kipaza sauti uzungumze.'), 'b', '', null, true);
+      }
+    };
+    rec.onend = function () {
+      listening = false;
+      micBtn.classList.remove('on');
+      micBtn.setAttribute('aria-pressed', 'false');
+      input.placeholder = placeholder();
+      var v = (heard || input.value).trim();
+      if (v) {
+        logTap('tap_mic', 'voice');
+        if (!SPEAK && SPEAK_PREF !== '0') setSpeak(true, false);   /* spoken to, he answers aloud, unless told not to */
+        answer(v);
+      }
+    };
+    try {
+      rec.start();
+      listening = true;
+      micBtn.classList.add('on');
+      micBtn.setAttribute('aria-pressed', 'true');
+      input.value = '';
+      input.placeholder = T('Listening…', 'Ninasikiliza…');
+    } catch (e) { listening = false; }
+  }
+  function setSpeak(on, persist) {
+    SPEAK = !!on && TTS;
+    if (spkBtn) {
+      spkBtn.setAttribute('aria-pressed', SPEAK ? 'true' : 'false');
+      spkBtn.setAttribute('aria-label', SPEAK ? T('Stop reading answers aloud', 'Acha kusoma majibu kwa sauti') : T('Read answers aloud', 'Soma majibu kwa sauti'));
+      spkBtn.innerHTML = SPEAK ? ICON_SPK : ICON_MUTE;
+    }
+    if (persist) { SPEAK_PREF = SPEAK ? '1' : '0'; try { localStorage.setItem('mf_babu_speak', SPEAK_PREF); } catch (e) { } }
+    if (!SPEAK) stopSpeaking(); else unlockTTS();
   }
 
   /* ============ "where is my order?" — he looks it up himself ============
@@ -1663,15 +2176,29 @@
     q = String(q || '').trim().slice(0, 400);
     if (!q || BUSY) return;
     var hist = HIST.slice(-8);
-    PENDING = scrub(q);
+    PENDING = null;
     mark();
     panel.classList.add('bs-on');
+    stopSpeaking();
     say(q, 'u');
-    remember('u', scrub(q));
     input.value = '';
+
+    /* 0. an order is being taken: this is most likely the next detail (kept out of logs and memory) */
+    if (ORD && orderStep(q)) { remember('u', '[order details]'); return; }
+    if (ORD) ORD.remind = true;
+    PENDING = scrub(q);
+    remember('u', scrub(q));
 
     /* 1. his own order: looked up, never guessed */
     if (trackFlow(q)) return;
+
+    /* 1b. "I want to order" — he takes it right here ("I want to order 2 kg nguru" first goes in the basket) */
+    if (!KIDS && ORDER_NOW_RE.test(q) && !findProduct(q)) {
+      PENDING = null;
+      var Lo = langOf(q);
+      later(function () { startOrder(Lo, q); });
+      return;
+    }
 
     /* 2. manners: greetings, thanks, who he is — instant */
     var stripped = q.replace(GREETINGS_ONLY, '').trim();
@@ -1708,7 +2235,8 @@
     if (ci) { later(function () { reply(q, ci, { triedModel: true }); }, 260); return; }
 
     /* 4. the chips are questions he was built for: the rulebook answers them at once */
-    if (chip && !KIDS) { rules(q, { hist: hist }); return; }
+    /* (on a recipe page "How much for six people?" is about that recipe: the model reads the page) */
+    if (chip && !KIDS && !/recipes/.test(path)) { rules(q, { hist: hist }); return; }
 
     /* 5. everything else: think about it properly, and fall back on the rulebook */
     if (isBoxQ(q)) loadBoxes();
@@ -1790,6 +2318,21 @@
     say(T('English it is. Ask me anything.', 'Haya — tuzungumze Kiswahili. Niulize lolote.'), 'b');
   });
 
+  if (camBtn && fileIn) {
+    camBtn.addEventListener('click', function () { if (!BUSY) fileIn.click(); });
+    fileIn.addEventListener('change', function () {
+      var f = fileIn.files && fileIn.files[0];
+      fileIn.value = '';
+      if (f && /^image\//.test(f.type || 'image/')) askPhoto(f);
+    });
+  }
+  if (micBtn) micBtn.addEventListener('click', listen);
+  if (spkBtn) {
+    setSpeak(SPEAK, false);
+    spkBtn.addEventListener('click', function () { setSpeak(!SPEAK, true); if (SPEAK) logTap('tap_speak', 'read aloud'); });
+  }
+  input.addEventListener('input', function () { if (input.value) stopSpeaking(); });
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (BUSY) return;                     /* one question at a time: the answer is on its way */
@@ -1806,6 +2349,36 @@
   log.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    var opt = t.closest('.bs-opt');
+    if (opt) {
+      e.preventDefault();
+      if (opt.disabled || BUSY) return;
+      var box = opt.closest('.bs-opts');
+      if (box) box.querySelectorAll('.bs-opt').forEach(function (b) { b.disabled = true; });
+      answer(opt.getAttribute('data-v') || opt.textContent);
+      return;
+    }
+    var ord = t.closest('.bs-ord');
+    if (ord) {
+      e.preventDefault();
+      logTap('tap_order', 'order here');
+      answer(T('Order now', 'Agiza sasa'));
+      return;
+    }
+    var aset = t.closest('.bs-addset');
+    if (aset) {
+      e.preventDefault();
+      if (aset.disabled) return;
+      var list = [];
+      try { list = JSON.parse(aset.getAttribute('data-set') || '[]'); } catch (x) { list = []; }
+      list.forEach(function (it) { var p = bySlug(it[0]); if (p) addToCart(p, +it[1] || 1); });
+      aset.disabled = true;
+      aset.textContent = T('Added ✓', 'Imewekwa ✓');
+      logTap('add_cart', 'set: ' + list.map(function (it) { return it[0]; }).join(' '));
+      var m0 = aset.closest('.bs-msg'), g0 = m0 && m0.querySelector('.bs-go');
+      if (g0) g0.outerHTML = basketLink(); else aset.insertAdjacentHTML('afterend', basketLink());
+      return;
+    }
     var add = t.closest('.bs-add');
     if (add) {
       e.preventDefault();
@@ -1873,6 +2446,8 @@
   var PREV_OVERFLOW = '', closeT = null;
   function close() {
     if (!panel.classList.contains('open')) return;
+    stopSpeaking();
+    if (listening && rec) { try { rec.abort(); } catch (e) { } }
     panel.classList.remove('in');
     document.body.style.overflow = PREV_OVERFLOW;
     clearTimeout(closeT);
