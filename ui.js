@@ -28,7 +28,10 @@
 
   var foot=document.createElement('p');
   foot.className='navfoot';
-  foot.innerHTML='<a href="https://wa.me/254787668888">WhatsApp 0787 668 888</a> · <a href="policies.html">Policies</a><br>Quality · Delivery · Freshness · Traceable to the Source';
+  /* ui.js lives at the site root, so build the link from its own address:
+     works on /, /blog/, /fish/, /recipes/ and any deeper page */
+  var cs=document.currentScript, root=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/';
+  foot.innerHTML='<a href="https://wa.me/254787668888">WhatsApp 0787 668 888</a> · <a href="'+root+'policies.html">Policies</a><br>Quality · Delivery · Freshness · Traceable to the Source';
   wrap.appendChild(foot);
   document.body.appendChild(wrap);
 
