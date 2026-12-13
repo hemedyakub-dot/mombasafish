@@ -1,6 +1,11 @@
 /* ============================================================
    BABU SAMAKI — MombasaFish assistant
-   Rules-based. No API, no key, no cost, no hallucination.
+   Typed questions go to the model first: the babu-ask edge function
+   (Gemini, server-side, grounded in this site's price list, delivery
+   rates and policies, and given the last few turns of the chat).
+   The rulebook below still answers instantly where exactness matters
+   or nothing needs thinking — greetings, the chips, the basket, budgets,
+   order look-ups — and takes over whenever the model is slow or down.
    Reads fish-index.json so prices are always the site's prices.
    ============================================================ */
 (function () {
@@ -69,8 +74,8 @@
   function greetText() {
     if (KIDS) return T('Karibu, mwanangu. I am Babu Samaki. Ask me about the sea.',
                        'Karibu, mwanangu. Mimi ni Babu Samaki. Niulize kuhusu bahari.');
-    return T('Karibu. I am Babu Samaki. Ask me about fish — what to buy, how to cook it, how much you need.',
-             'Karibu. Mimi ni Babu Samaki. Niulize kuhusu samaki — wa kununua, wa kupika, na kiasi unachohitaji.');
+    return T('Karibu. I am Babu Samaki. Ask me anything — which fish suits your table, how to cook it, what it costs and what delivery costs, or where your order has reached.',
+             'Karibu. Mimi ni Babu Samaki. Niulize lolote — samaki gani anafaa meza yako, jinsi ya kumpika, bei yake na ya usafiri, au oda yako imefika wapi.');
   }
   var GREET = greetText();   /* reassigned when the language switch is used */
 
@@ -81,8 +86,8 @@
       ['Nimpike vipi?', 'Ana miiba?', 'Nile na nini?', 'Kuna rahisi zaidi?']);
     if (/recipes/.test(path)) return T(['Can I use another fish?', 'How much for six people?', 'Where do I buy this?', 'How do I store it?'],
       ['Naweza kutumia samaki mwingine?', 'Kiasi gani kwa watu sita?', 'Ninunue wapi?', 'Nihifadhi vipi?']);
-    return T(['Which fish has fewest bones?', 'Best for a first-time cook?', 'What is good value?', 'What do I need for biryani?'],
-      ['Samaki gani ana miiba michache?', 'Wa mpishi wa mara ya kwanza?', 'Bei nafuu ni ipi?', 'Nahitaji nini kwa biryani?']);
+    return T(['Which fish has fewest bones?', 'What is good value?', 'How much is delivery?', 'Where is my order?'],
+      ['Samaki gani ana miiba michache?', 'Bei nafuu ni ipi?', 'Usafiri ni bei gani?', 'Oda yangu iko wapi?']);
   }
   var CHIPS = chipSet();
 
@@ -103,7 +108,8 @@
     'bei gani','ni gani','samaki gani','ngapi','vipi','unaweza','unauza','mnauza','nipike',
     'ninunue','nifanye','naweza','tuma','nisaidie','hujambo','shikamoo','mnauzaje',
     'habari za','habari ya','habari yako','asante','shukrani','kwaheri','marahaba','jambo',
-    'mambo','niaje','usiku mwema','samahani','pole sana','tutaonana','nakushukuru'];
+    'mambo','niaje','usiku mwema','samahani','pole sana','tutaonana','nakushukuru',
+    'weka','niwekee','ongeza','niongezee','niletee','nitumie','iko wapi','imefika','haijafika','nimelipa'];
   var SW_WEAK = ['samaki','kilo','bei','gani','wapi','nini','watoto','mtoto','mjamzito','mzima',
     'mbichi','miiba','mafuta','kupika','pika','kuchoma','choma','kaanga','kukaanga','mchuzi',
     'hifadhi','kuhifadhi','friji','barafu','asante','habari','karibu','sawa','ndiyo','hapana',
@@ -787,7 +793,7 @@
   /* ---------- the ready-made boxes, read from the shop page ----------
      Hard-coding these went stale the day a price moved. He now reads
      catalogue.html, so adding or repricing a box needs no change here. */
-  var BOXES = null, BOXES_LOADING = null;
+  var BOXES = null, BOXES_LOADING = null, COOLERS = [];
   function loadBoxes() {
     if (BOXES) return Promise.resolve();
     if (BOXES_LOADING) return BOXES_LOADING;
@@ -798,6 +804,12 @@
         if (!html) return;
         var doc;
         try { doc = new DOMParser().parseFromString(html, 'text/html'); } catch (e) { return; }
+        /* the cooler boxes, for delivery answers: size in kg and price */
+        COOLERS = [];
+        doc.querySelectorAll('.card[data-box]').forEach(function (c) {
+          COOLERS.push({ kg: +c.getAttribute('data-box'), kes: +c.getAttribute('data-price') });
+        });
+        COOLERS.sort(function (a, z) { return a.kg - z.kg; });
         doc.querySelectorAll('.bcard').forEach(function (c) {
           var h = c.querySelector('h3'), now = c.querySelector('.now'), save = c.querySelector('.save');
           if (!h || !now) return;
@@ -807,12 +819,17 @@
           c.querySelectorAll('.blist li').forEach(function (li) {
             items.push(li.textContent.replace(/\s+/g, ' ').trim());
           });
+          /* the box's own cart line, so he can put the whole box in the basket */
+          var cc = c.querySelector('.card[data-name]'), im = c.querySelector('.bimgs img');
           BOXES.push({
             name: h.textContent.replace(/\s+/g, ' ').trim(),
             now: now.textContent.replace(/[^0-9,]/g, ''),
             save: save ? save.textContent.replace(/[^0-9,]/g, '') : '',
             meta: meta, items: items,
-            sw: (c.querySelector('.bsw') || {}).textContent || ''
+            sw: (c.querySelector('.bsw') || {}).textContent || '',
+            cart: cc ? cc.getAttribute('data-name') : '',
+            price: cc ? +cc.getAttribute('data-price') : 0,
+            img: im ? im.getAttribute('src') : ''
           });
         });
         BOXES.sort(function (a, z) {
@@ -823,6 +840,9 @@
   }
 
   var BOX_RE = /\bbox(es)?\b|ready.?made|bundle|combo|kisanduku|visanduku|sanduku|pakiti/i;
+  /* "do I need a cooler box?" is about ice, not about the ready-made boxes */
+  var COOLER_RE = /cooler|cool ?box|ice ?box|\bfoam\b|\beps\b|barafu|insulat|kibaridi/i;
+  function isBoxQ(q) { return BOX_RE.test(q) && !COOLER_RE.test(q); }
 
   function boxAnswer(L) {
     if (!BOXES || !BOXES.length) return null;
@@ -836,8 +856,7 @@
     var tail = (L === 'sw')
       ? '\n\nNiambie unapika kwa watu wangapi, nami nitakuambia kipi kinakufaa.'
       : '\n\nTell me how many people you are cooking for and I will tell you which one fits.';
-    return { a: lead + '\n\n' + lines + tail,
-             doc: { href: 'catalogue.html#boxes', title: 'See all the boxes' } };
+    return { a: lead + '\n\n' + lines + tail, boxes: true };
   }
 
   /* ---------- subject: what "it" refers to ---------- */
@@ -857,7 +876,9 @@
 
   /* ---------- deep answers, read from the product's own page ---------- */
   var PAGES = {};
-  var SECTIONS = [
+  /* was also called SECTIONS, which silently replaced the site sections
+     declared above: the "read the rest of his own house" fallback never loaded */
+  var FISH_SECTIONS = [
     { re: /cook|pika|kupika|prepare|recipe for it|how do i/i, h: 'How to cook it' },
     { re: /store|storage|keep|fridge|freeze|hifadhi|how long/i, h: 'Storage & shelf life' },
     { re: /nutrition|health|calorie|protein|omega|afya|good for/i, h: 'Nutrition & health' }
@@ -889,7 +910,7 @@
     var p = subject(q);
     if (!p) return null;
     var want = null;
-    for (var i = 0; i < SECTIONS.length; i++) { if (SECTIONS[i].re.test(q)) { want = SECTIONS[i].h; break; } }
+    for (var i = 0; i < FISH_SECTIONS.length; i++) { if (FISH_SECTIONS[i].re.test(q)) { want = FISH_SECTIONS[i].h; break; } }
     if (!want) return null;
     return { slug: p.slug, product: p, heading: want };
   }
@@ -902,11 +923,14 @@
 
   function parseQty(q) {
     var s = norm(q);
-    var d = s.match(/(\d+(?:\.\d+)?)\s*(kg|kilo|kilos|kilogram|kgs)?/);
+    /* digits from the raw text: norm() turns "2.5" into "2 5" */
+    var d = String(q).toLowerCase().match(/(\d+(?:\.\d+)?)\s*(kg|kilo|kilos|kilogram|kgs)?/);
     if (d) return parseFloat(d[1]);
     for (var w in NUMW) { if (s.indexOf(' ' + w + ' ') > -1) return NUMW[w]; }
     return null;
   }
+  /* a quantity with its unit: "2 kg", "kilo 3", "kilo mbili", "two kilos" */
+  var UNIT_QTY = /\d+(?:\.\d+)?\s*(kg|kgs|kilo|kilos|kilogram)\b|\b(kilo|kg)\s*(ya\s+|za\s+)?\d|\bkilo\s+(moja|mbili|tatu|nne|tano|sita|saba|nane|tisa|kumi)\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|a|half a)\s+(kg|kgs|kilo|kilos)\b/i;
 
   /* words too generic to identify a product on their own */
   var GENERIC = { fish:1, samaki:1, steak:1, steaks:1, dried:1,
@@ -930,22 +954,40 @@
   }
 
   function readCart() { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { return {}; } }
+  /* every priced line in the basket, boxes included (they are not in fish-index) */
+  function priceOf(name) {
+    var p = CAT.filter(function (x) { return x.name === name; })[0];
+    if (p) return p.price;
+    var b = (BOXES || []).filter(function (x) { return x.cart === name; })[0];
+    return b ? b.price : 0;
+  }
   function cartTotal() {
     var d = readCart(), t = 0;
     if (d.q) for (var k in d.q) {
-      var p = CAT.filter(function (x) { return x.name === k; })[0];
-      if (p) t += p.price * d.q[k];
+      var pr = priceOf(k);
+      if (!pr && d.q[k] > 0) return null;     /* a line he cannot price yet: no total rather than a wrong one */
+      t += pr * d.q[k];
     }
     return t;
   }
+  /* fresh prawns are packed in 2 kg batches: the shop page rounds up the same way */
+  function batchOf(p) { return p && p.cat === 'Prawns' ? 2 : 0; }
+  function toBatch(p, v) { var b = batchOf(p); return (b && v > 0) ? Math.ceil(v / b - 1e-9) * b : v; }
   function addToCart(p, qty) {
+    var name = p.name || p.cart;
     var d = readCart(); d.q = d.q || {};
-    d.q[p.name] = (d.q[p.name] || 0) + qty;
+    d.q[name] = toBatch(p, Math.round(((d.q[name] || 0) + qty) * 10) / 10);
     try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) { }
-    return d.q[p.name];
+    /* the Shop page keeps its own copy of the basket in memory: tell it to re-read */
+    try { window.dispatchEvent(new CustomEvent('mf:cart')); } catch (e) { }
+    mark();
+    return d.q[name];
   }
 
-  var WANTS_ADD = /\b(add|put|i want|i'll take|ill take|give me|order)\b|nataka|niletee|weka|nipe|ninataka/i;
+  /* He only fills the basket on a plain instruction: "add 2 kg nguru", "weka kilo mbili za changu",
+     "nataka kilo 3 za jodari". "I want nguru for ten people?" is a question, not an order of 10 kg. */
+  var ADD_VERB = /\b(add|put)\b|\bweka\b|\bniwekee\b|\bongeza\b|\bniongezee\b/i;
+  var WANTS_ADD = /\b(i want|i'll take|ill take|give me|send me|bring me)\b|nataka|niletee|nipe|ninataka|nitumie/i;
   var WANTS_PRICE = /how much|what.{0,6}cost|price of|bei gani|bei ya|ni pesa ngapi/i;
 
   function cartIntent(q) {
@@ -953,52 +995,87 @@
     if (!p) return null;
     var qty = parseQty(q);
     var unit = p.unit === 'kg' ? ' kg' : '';
+    var plain = !/\?/.test(q) && norm(q).trim().split(' ').length <= 9;
+    var sw = langOf(q) === 'sw';
 
-    if (WANTS_ADD.test(q)) {
-      if (!qty) qty = 1;
+    if (plain && (ADD_VERB.test(q) || (WANTS_ADD.test(q) && qty && UNIT_QTY.test(q)))) {
+      if (!qty) qty = batchOf(p) || 1;
+      qty = toBatch(p, qty);
       var now = addToCart(p, qty);
       var line = money(p.price * qty);
-      var tot = money(cartTotal());
+      var tot = cartTotal();
       return {
-        a: 'Done. ' + qty + unit + ' of ' + p.title + ' — KES ' + line + '.\n\n'
-          + 'You now have ' + now + unit + ' of it. Your cart comes to KES ' + tot
-          + ' for the seafood. The box and the transport we work out when you check out.',
-        f: [p.slug], cart: true
+        a: sw
+          ? 'Nimeweka. ' + (unit ? 'Kilo ' + qty : qty) + ' ya ' + p.title + ' — KES ' + line + '.\n\n'
+            + 'Sasa una ' + now + unit + '.' + (tot ? ' Kikapu chako ni KES ' + money(tot) + ' kwa samaki.' : '')
+            + ' Kikapu cha barafu na usafiri tunavipanga ukimaliza oda.'
+          : 'Done. ' + qty + unit + ' of ' + p.title + ' — KES ' + line + '.\n\n'
+            + 'You now have ' + now + unit + ' of it.' + (tot ? ' Your basket comes to KES ' + money(tot) + ' for the seafood.' : '')
+            + ' The cooler box and the transport are worked out when you place the order.',
+        f: [p.slug], cart: true, added: true
       };
     }
     if (WANTS_PRICE.test(q) && qty) {
+      qty = toBatch(p, qty);
+      var qa = {}; qa[p.slug] = qty;
       return {
-        a: qty + unit + ' of ' + p.title + ' is KES ' + money(p.price * qty)
-          + '.\n\nThat is ' + money(p.price) + ' the ' + (p.unit === 'kg' ? 'kilo' : 'piece')
-          + '. Shall I put it in your cart? Say "add ' + qty + unit + ' ' + p.title.toLowerCase() + '".',
-        f: [p.slug]
+        a: sw
+          ? (unit ? 'Kilo ' + qty : qty) + ' ya ' + p.title + ' ni KES ' + money(p.price * qty)
+            + '.\n\nHiyo ni ' + money(p.price) + ' kwa ' + (unit ? 'kilo' : 'kipande') + '. Bonyeza Weka nami nitaiweka kwenye kikapu chako.'
+          : qty + unit + ' of ' + p.title + ' is KES ' + money(p.price * qty)
+            + '.\n\nThat is ' + money(p.price) + ' the ' + (p.unit === 'kg' ? 'kilo' : 'piece')
+            + '. Tap Add and it goes in your basket.',
+        f: [p.slug], qty: qa
       };
     }
     return null;
   }
 
-  function cardHTML(slug) {
-    var p = CAT.filter(function (x) { return x.slug === slug; })[0];
-    if (!p) return '';
-    return '<a class="bs-card" href="' + BASE + 'fish/' + p.slug + '.html">' +
-      '<img src="' + BASE + 'images/' + p.img + '" alt="" loading="lazy" width="80" height="80">' +
-      '<span><b>' + p.title + '</b><i>KES ' + money(p.price) + ' / ' + p.unit + '</i></span></a>';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function qtyLabel(p, n) {
+    if (p.unit === 'kg') return n + ' kg';
+    return n > 1 ? String(n) : '';
   }
 
-  function waLink(q) {
-    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(
-      'Hello MombasaFish — I asked Babu Samaki: ' + q);
+  /* a product he mentions: the picture and price open its page, the button puts it in the basket */
+  function cardHTML(slug, n, done) {
+    var p = bySlug(slug);
+    if (!p) return '';
+    var link = '<a class="bs-cl" href="' + BASE + 'fish/' + p.slug + '.html" data-slug="' + p.slug + '">' +
+      '<img src="' + BASE + 'images/' + esc(p.img) + '" alt="" loading="lazy" width="80" height="80">' +
+      '<span><b>' + esc(p.name || p.title) + '</b><i>KES ' + money(p.price) + ' / ' + p.unit + '</i></span></a>';
+    if (KIDS) return '';                       /* nothing is for sale on the children's pages */
+    n = toBatch(p, n || batchOf(p) || 1);
+    var lab = qtyLabel(p, n);
+    if (done) return '<div class="bs-card">' + link + '<button class="bs-add" type="button" disabled>' + T('In basket ✓', 'Kikapuni ✓') + '</button></div>';
+    return '<div class="bs-card">' + link + '<button class="bs-add" type="button" data-slug="' + p.slug + '" data-n="' + n + '"'
+      + ' aria-label="' + esc(T('Add ', 'Weka ') + (lab ? lab + ' ' : '') + (p.name || p.title) + T(' to my basket', ' kwenye kikapu')) + '">'
+      + T('Add', 'Weka') + (lab ? ' ' + lab : '') + '</button></div>';
+  }
+  function boxCardHTML(b) {
+    if (!b.cart || KIDS) return '';
+    var meta = b.meta.slice(0, 2).join(' · ');
+    return '<div class="bs-card"><a class="bs-cl" href="' + BASE + 'catalogue.html#boxes" data-slug="box">'
+      + (b.img ? '<img src="' + BASE + esc(b.img) + '" alt="" loading="lazy" width="80" height="80">' : '')
+      + '<span><b>' + esc(b.name) + '</b><i>KES ' + esc(b.now) + (meta ? ' · ' + esc(meta) : '') + '</i></span></a>'
+      + '<button class="bs-add" type="button" data-box="' + esc(b.cart) + '" data-n="1" aria-label="'
+      + esc(T('Add ', 'Weka ') + b.name + T(' to my basket', ' kwenye kikapu')) + '">' + T('Add', 'Weka') + '</button></div>';
   }
 
   /* ---------- build ---------- */
-  var css = '.bs-fab{position:fixed;top:calc(50% - 30px);z-index:130;width:60px;height:60px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#07474C;box-shadow:0 8px 24px rgba(3,42,46,.32);overflow:hidden}'
+  /* Where he sits. He used to wait at mid-height, on top of the page people were reading.
+     Now he keeps to a corner: above the WhatsApp button on a computer (they stack, bottom right),
+     bottom left on a phone (WhatsApp has the right). On the Shop page he steps up with WhatsApp
+     when the basket bar appears, and goes away while the basket is open. */
+  var css = '.bs-fab{position:fixed;right:18px;bottom:86px;z-index:130;width:56px;height:56px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#07474C;box-shadow:0 6px 18px rgba(3,42,46,.3);overflow:hidden;transition:bottom .22s ease,opacity .18s ease}'
     + '.bs-fab img{width:100%;height:100%;display:block}'
+    + '.bs-fab:focus-visible{outline:3px solid #07474C;outline-offset:3px}'
     + '.bs-fab.wave{animation:bswave .6s ease-in-out 1}'
     + '@keyframes bswave{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}60%{transform:rotate(7deg)}}'
-    + '.bs-tip{position:fixed;top:calc(50% - 104px);z-index:130;background:#FFFEFA;border:1px solid rgba(3,42,46,.14);border-radius:14px;padding:.6rem .85rem;font:400 .82rem/1.45 Inter,system-ui,sans-serif;color:#0B2E31;max-width:14rem;box-shadow:0 8px 22px rgba(3,42,46,.16);opacity:0;transition:opacity .3s}'
+    + '.bs-tip{position:fixed;right:18px;bottom:152px;z-index:130;background:#FFFEFA;border:1px solid rgba(3,42,46,.14);border-radius:14px;padding:.6rem 1.6rem .6rem .85rem;font:400 .82rem/1.45 Inter,system-ui,sans-serif;color:#0B2E31;max-width:15rem;box-shadow:0 8px 22px rgba(3,42,46,.16);opacity:0;transition:opacity .3s;cursor:pointer}'
     + '.bs-tip.in{opacity:1}'
-    + '.bs-x{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(3,42,46,.14);background:#FFFEFA;color:#4A6467;font-size:.8rem;line-height:1;cursor:pointer}'
-    + '.bs-panel{position:fixed;bottom:18px;z-index:131;width:min(380px,calc(100vw - 24px));max-height:min(70vh,560px);max-height:min(70dvh,560px);overscroll-behavior:contain;background:#FAF6EE;border:1px solid rgba(3,42,46,.14);border-radius:20px;box-shadow:0 20px 50px rgba(3,42,46,.3);display:none;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .2s ease,transform .24s cubic-bezier(.2,.8,.3,1)}'
+    + '.bs-x{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(3,42,46,.14);background:#FFFEFA;color:#4A6467;font-size:.8rem;line-height:1;cursor:pointer}'
+    + '.bs-panel{position:fixed;right:18px;bottom:18px;z-index:131;width:min(380px,calc(100vw - 24px));max-height:min(72vh,580px);max-height:min(72dvh,580px);overscroll-behavior:contain;background:#FAF6EE;border:1px solid rgba(3,42,46,.14);border-radius:20px;box-shadow:0 20px 50px rgba(3,42,46,.3);display:none;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .2s ease,transform .24s cubic-bezier(.2,.8,.3,1)}'
     + '.bs-panel.open{display:flex}.bs-panel.in{opacity:1;transform:none}'
     + '.bs-head{display:flex;align-items:center;gap:.6rem;padding:.75rem .9rem;background:#07474C;color:#F2EDE3;flex:0 0 auto}'
     + '.bs-head img{width:38px;height:38px;border-radius:50%;flex:0 0 auto}'
@@ -1007,40 +1084,59 @@
     + '.bs-close{margin-left:auto;background:none;border:0;color:#F2EDE3;font-size:1.5rem;line-height:1;cursor:pointer;padding:.1rem .3rem}'
     + '.bs-doc i{color:#FF6B5A}'
     + '.bs-doc{padding:.6rem .75rem}'
-    + '.bs-think{opacity:.6;font-style:italic}'
+    + '.bs-think{color:#4A6467;font-style:italic}'
+    + '.bs-dots{display:inline-flex;gap:4px;margin-left:.45rem;vertical-align:middle}'
+    + '.bs-dots i{width:6px;height:6px;border-radius:50%;background:#07474C;opacity:.25;animation:bsdot 1.1s infinite}'
+    + '.bs-dots i:nth-child(2){animation-delay:.18s}.bs-dots i:nth-child(3){animation-delay:.36s}'
+    + '@keyframes bsdot{0%,80%,100%{opacity:.25}40%{opacity:1}}'
     + '.bs-scene{width:100%;height:auto;border-radius:12px;display:block;flex:0 0 auto}'
-    + '.bs-log{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:.9rem;display:flex;flex-direction:column;gap:.7rem}'
+    + '.bs-log{position:relative;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:.9rem;display:flex;flex-direction:column;gap:.7rem}'
     + '.bs-msg{font:400 .9rem/1.62 Inter,system-ui,sans-serif;white-space:pre-line;max-width:92%}'
     + '.bs-msg.b{background:#FFFEFA;border:1px solid rgba(3,42,46,.1);border-radius:4px 16px 16px 16px;padding:.7rem .85rem;color:#0B2E31;align-self:flex-start}'
     + '.bs-msg.u{background:#07474C;color:#F2EDE3;border-radius:16px 16px 4px 16px;padding:.6rem .85rem;align-self:flex-end}'
-    + '.bs-card{display:flex;align-items:center;gap:.6rem;background:#FFFEFA;border:1px solid rgba(3,42,46,.12);border-radius:12px;padding:.45rem;text-decoration:none;margin-top:.35rem}'
+    + '.bs-card{display:flex;align-items:center;gap:.5rem;background:#FFFEFA;border:1px solid rgba(3,42,46,.12);border-radius:12px;padding:.45rem;margin-top:.4rem;text-decoration:none}'
+    + '.bs-cl{display:flex;align-items:center;gap:.6rem;flex:1 1 auto;min-width:0;text-decoration:none}'
     + '.bs-card img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:0 0 auto}'
     + '.bs-card b{display:block;font:500 .84rem/1.25 Inter,system-ui,sans-serif;color:#032A2E}'
     + '.bs-card i{font:400 .74rem/1.4 "IBM Plex Mono",monospace;color:#4A6467;font-style:normal}'
+    + '.bs-add{flex:0 0 auto;background:#07474C;color:#F2EDE3;border:0;border-radius:999px;padding:.5rem .85rem;min-height:38px;font:500 .8rem/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}'
+    + '.bs-add:hover{background:#0B5F66}.bs-add:focus-visible{outline:2px solid #FF6B5A;outline-offset:2px}'
+    + '.bs-add[disabled]{background:#E1F1EB;color:#07474C;cursor:default}'
     + '.bs-lang{margin-left:auto;margin-right:.4rem;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;min-width:44px;height:30px;font:600 .74rem/1 IBM Plex Mono,ui-monospace,monospace;letter-spacing:.06em;cursor:pointer}'
     + '.bs-lang:hover{background:rgba(255,255,255,.28)}'
-    + '.bs-wa{display:inline-block;margin-top:.5rem;background:#1FAF54;color:#fff;text-decoration:none;border-radius:999px;padding:.55rem 1rem;font:500 .84rem/1 Inter,system-ui,sans-serif}'
+    + '.bs-wa{display:inline-block;margin-top:.5rem;margin-right:.35rem;background:#1FAF54;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:.55rem 1rem;font:500 .84rem/1.2 Inter,system-ui,sans-serif;cursor:pointer}'
+    + '.bs-wa.bs-dark{background:#07474C}'
     + '.bs-chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 .9rem .7rem}'
     + '.bs-chips button{background:#FFFEFA;border:1px solid rgba(3,42,46,.16);border-radius:999px;padding:.45rem .8rem;min-height:36px;font:400 .8rem/1 Inter,system-ui,sans-serif;color:#07474C;cursor:pointer}'
     + '.bs-chips button:hover{border-color:#7FD4C1}'
+    + '.bs-on .bs-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:.55rem;-webkit-overflow-scrolling:touch}'
+    + '.bs-on .bs-chips button{flex:0 0 auto;white-space:nowrap;min-height:32px;padding:.35rem .7rem}'
     + '.bs-form{display:flex;gap:.4rem;padding:.7rem .9rem;border-top:1px solid rgba(3,42,46,.1);flex:0 0 auto}'
-    + '.bs-form input{flex:1;border:1px solid rgba(3,42,46,.16);border-radius:999px;padding:.6rem .9rem;font:400 .9rem Inter,system-ui,sans-serif;min-height:44px}'
-    + '.bs-form button{background:#07474C;color:#F2EDE3;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1rem}'
-    + '.bs-hide{position:fixed;top:calc(50% - 40px);z-index:132;width:26px;height:26px;border-radius:50%;'
+    + '.bs-form input{flex:1;border:1px solid rgba(3,42,46,.16);border-radius:999px;padding:.6rem .9rem;font:400 .9rem Inter,system-ui,sans-serif;min-height:44px;min-width:0}'
+    + '.bs-form button{background:#07474C;color:#F2EDE3;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1rem;flex:0 0 auto}'
+    + '.bs-hide{position:fixed;right:10px;bottom:126px;z-index:132;width:24px;height:24px;border-radius:50%;'
     + 'border:1.5px solid rgba(3,42,46,.18);background:#FFFEFA;color:#0B2E31;cursor:pointer;padding:0;'
-    + 'font:600 15px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;'
-    + 'box-shadow:0 3px 10px rgba(3,42,46,.25)}'
+    + 'font:600 14px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;'
+    + 'box-shadow:0 3px 10px rgba(3,42,46,.25);transition:bottom .22s ease,opacity .18s ease}'
     + '.bs-hide:hover,.bs-hide:focus-visible{background:#F2EDE3;outline:2px solid #07474C;outline-offset:1px}'
-    + '.bs-fab,.bs-tip,.bs-panel{right:18px}'
-    + '.bs-hide{right:12px}'
-    + '@media(max-width:760px){.bs-fab,.bs-tip,.bs-panel{right:auto;left:12px}.bs-panel{left:12px;right:12px;width:auto}.bs-hide{right:auto;left:56px}}'
-    + '@media(prefers-reduced-motion:reduce){.bs-fab.wave{animation:none}.bs-tip{transition:none}.bs-panel{transition:none;transform:none}}';
+    /* the Shop page basket bar: step up with the WhatsApp button, vanish while the basket is open */
+    + 'body.cart-open .bs-fab{bottom:164px}body.cart-open .bs-hide{bottom:204px}'
+    + 'body.cart-sheet .bs-fab,body.cart-sheet .bs-hide,body.cart-sheet .bs-tip{opacity:0;pointer-events:none}'
+    + '@media(max-width:760px){'
+    +   '.bs-fab{right:auto;left:12px;bottom:18px;width:52px;height:52px}'
+    +   '.bs-hide{right:auto;left:50px;bottom:56px}'
+    +   '.bs-tip{right:auto;left:12px;bottom:82px}'
+    +   '.bs-panel{left:12px;right:12px;width:auto;max-height:86vh;max-height:86dvh}'
+    +   'body.cart-open .bs-fab{bottom:96px}body.cart-open .bs-hide{bottom:134px}}'
+    + '@media(max-width:480px){body.cart-open .bs-fab{bottom:88px}body.cart-open .bs-hide{bottom:126px}}'
+    + '@media(prefers-reduced-motion:reduce){.bs-fab.wave{animation:none}.bs-fab,.bs-hide{transition:none}.bs-tip{transition:none}.bs-panel{transition:none;transform:none}.bs-dots i{animation:none;opacity:.6}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var fab = document.createElement('button');
   fab.className = 'bs-fab';
   fab.setAttribute('aria-label', 'Ask Babu Samaki');
-  fab.innerHTML = '<img src="' + BASE + 'images/babu-avatar-2.svg" alt="" width="60" height="60">';
+  fab.title = 'Ask Babu Samaki';
+  fab.innerHTML = '<img src="' + BASE + 'images/babu-avatar-2.svg" alt="" width="56" height="56">';
 
   var panel = document.createElement('div');
   panel.className = 'bs-panel';
@@ -1051,7 +1147,7 @@
     + '<span>' + (KIDS ? 'Ocean Explorers' : 'MombasaFish · Shimoni') + '</span></span>'
     + '<button class="bs-lang" id="bsLang" type="button">' + (LANG === 'sw' ? 'EN' : 'SW') + '</button>'
     + '<button class="bs-close" aria-label="Close">&times;</button></div>'
-    + '<div class="bs-log" id="bsLog"></div>'
+    + '<div class="bs-log" id="bsLog" aria-live="polite"></div>'
     + '<div class="bs-chips" id="bsChips"></div>'
     + '<form class="bs-form"><input type="text" aria-label="Ask a question" placeholder="'
     + (KIDS ? 'Ask about the sea…' : 'Ask about fish…') + '" autocomplete="off"><button type="submit" aria-label="Send">→</button></form>';
@@ -1073,14 +1169,21 @@
       input = panel.querySelector('input');
 
 
-  /* ---------- anonymous record of what people ask ----------
+  /* ---------- anonymous record of what people ask, and what they tap ----------
      The question only. No IP, no name, no cookie, no identifier.
-     Phone numbers and emails are stripped again server-side.
+     Phone numbers, emails and tracking codes are stripped here and again server-side.
      Fire-and-forget: if it fails, Babu carries on as if nothing happened. */
   var LOG_SB  = 'https://tcpqbrchpxpshmqprbkv.supabase.co';
   var LOG_KEY = 'sb_publishable_7YLqP3JMq8AFZQl4XF--bw_itOMj1gA';
   var PENDING = null;
 
+  function rpc(fn, body, keep) {
+    return fetch(LOG_SB + '/rest/v1/rpc/' + fn, {
+      method: 'POST', keepalive: !!keep,
+      headers: { 'Content-Type': 'application/json', 'apikey': LOG_KEY, 'Authorization': 'Bearer ' + LOG_KEY },
+      body: JSON.stringify(body || {})
+    });
+  }
   function logQ(q, outcome) {
     try {
       var clean = String(q || '')
@@ -1089,277 +1192,561 @@
         .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g, '[email]')
         .slice(0, 200);
       if (!clean.trim()) return;
-      fetch(LOG_SB + '/rest/v1/rpc/mfm_log_babu', {
-        method: 'POST', keepalive: true,
-        headers: { 'Content-Type': 'application/json', 'apikey': LOG_KEY, 'Authorization': 'Bearer ' + LOG_KEY },
-        body: JSON.stringify({ p_q: clean, p_lang: LANG, p_outcome: outcome, p_page: location.pathname })
-      }).catch(function () {});
+      rpc('mfm_log_babu', { p_q: clean, p_lang: LANG, p_outcome: outcome, p_page: location.pathname }, true).catch(function () {});
     } catch (e) { }
   }
+  /* what people did with his answer: opened a product, added it, went to WhatsApp, the basket, the tracker */
+  function logTap(kind, what) { mark(); logQ(String(what || '-').slice(0, 80), kind); }
+  /* this visit talked to Babu. The Shop page adds "asked Babu" to the order note,
+     so an order can be traced back to him. */
+  function mark() { try { sessionStorage.setItem('mf_babu', '1'); } catch (e) { } }
 
-  function outcomeOf(extra, text) {
+  function outcomeOf(extra) {
     var e = extra || '';
-    /* distinguish the three very different things that all carry a wa.me link:
-       a real give-up, an answer from the model, and a good rulebook answer that
-       simply offers the team as well */
-    if (/wa\.me/.test(e)) {
-      if (/Send my question|Peleka swali/.test(e)) return 'giveup';
-      if (/Check with the team|Thibitisha na/.test(e)) return 'model';
-      return 'handoff';
-    }
-    if (/catalogue\.html#cart/.test(extra || '')) return 'cart';
-    if (/bs-doc/.test(extra || '')) return 'doc';
-    if (/bs-card/.test(extra || '')) return 'product';
+    if (/wa\.me/.test(e)) return 'handoff';
+    if (/catalogue\.html#cart/.test(e)) return 'cart';
+    if (/bs-doc/.test(e)) return 'doc';
+    if (/bs-card/.test(e)) return 'product';
     return 'answered';
   }
 
-  function say(text, cls, extra) {
+  /* what has been said, for the model: the last few turns, codes and phone numbers taken out */
+  var HIST = [];
+  function remember(r, t) {
+    t = String(t || '').trim();
+    if (!t) return;
+    HIST.push({ r: r, t: t.slice(0, 600) });
+    if (HIST.length > 12) HIST.shift();
+  }
+
+  function scrollTo(d) {
+    /* a long answer is read from its first line, not its last */
+    if (d.offsetHeight > log.clientHeight - 24) log.scrollTop = Math.max(0, d.offsetTop - 10);
+    else log.scrollTop = log.scrollHeight;
+  }
+
+  function say(text, cls, extra, outcome) {
     var d = document.createElement('div');
     d.className = 'bs-msg ' + cls;
     d.textContent = text;
     if (extra) { var e = document.createElement('div'); e.innerHTML = extra; d.appendChild(e); }
     log.appendChild(d);
-    log.scrollTop = log.scrollHeight;
-    if (cls === 'b' && PENDING) { logQ(PENDING, outcomeOf(extra, text)); PENDING = null; }
+    if (cls === 'b') { scrollTo(d); remember('b', text); }
+    else log.scrollTop = log.scrollHeight;
+    if (cls === 'b' && PENDING) { logQ(PENDING, outcome || outcomeOf(extra)); PENDING = null; }
+    return d;
+  }
+  function later(fn, ms) { setTimeout(fn, ms || 240); }
+
+  function waLink(q, text) {
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(
+      text || ('Hello MombasaFish — I asked Babu Samaki: ' + q));
+  }
+  function waBtn(q, label, text) {
+    return '<a class="bs-wa" href="' + waLink(q, text) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+  }
+  function basketLink() {
+    var t = cartTotal();
+    return '<a class="bs-wa bs-dark bs-go" href="' + BASE + 'catalogue.html#cart">'
+      + T('See my basket', 'Ona kikapu changu') + (t ? ' · KES ' + money(t) : '') + ' →</a>';
+  }
+  function trackPageBtn(no, code) {
+    return '<a class="bs-wa bs-dark" href="' + BASE + 'track.html'
+      + (no && code ? '#o=' + encodeURIComponent(no) + '&c=' + encodeURIComponent(code) : '') + '">'
+      + T('Open the full tracker →', 'Fungua ukurasa wa kufuatilia →') + '</a>';
   }
 
+  /* ---------- the thinking ---------- */
+  var BUSY = false, thinkT = null;
+  function thinking(on, label) {
+    var old = document.getElementById('bsThink');
+    if (old) old.remove();
+    clearTimeout(thinkT);
+    BUSY = !!on;
+    if (!on) return;
+    var d = document.createElement('div');
+    d.className = 'bs-msg b bs-think';
+    d.id = 'bsThink';
+    var span = document.createElement('span');
+    span.textContent = label || T('Let me think', 'Hebu nifikirie');
+    d.appendChild(span);
+    d.insertAdjacentHTML('beforeend', '<span class="bs-dots" aria-hidden="true"><i></i><i></i><i></i></span>');
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    thinkT = setTimeout(function () { span.textContent = T('Nearly there', 'Karibu namaliza'); }, 7000);
+  }
 
-  /* ---------- last resort: ask the model (grounded, server-side) ----------
-     Empty ASK_URL = feature off; Babu behaves exactly as before.            */
+  /* ---------- the model: grounded, server-side, given the conversation so far ---------- */
   var ASK_URL = 'https://tcpqbrchpxpshmqprbkv.supabase.co/functions/v1/babu-ask';
-  var ASK_TRIES = 0;
+  var ASK_TRIES = 0, WARMED = false;
 
-  function askRemote(q) {
-    if (!ASK_URL || ASK_TRIES >= 6) return Promise.resolve(null);
+  /* wake the function and its price list while the visitor is still reading the greeting */
+  function warm() {
+    if (WARMED || !ASK_URL) return;
+    WARMED = true;
+    try {
+      fetch(ASK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"warm":true}' }).catch(function () {});
+    } catch (e) { }
+  }
+
+  /* resolves to the function's reply ({a, products, intent} or {handoff, intent}), or null if unreachable */
+  function askRemote(q, hist) {
+    if (!ASK_URL || ASK_TRIES >= 25) return Promise.resolve(null);
     ASK_TRIES++;
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
     return fetch(ASK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: String(q).slice(0, 400), lang: LANG }),
+      body: JSON.stringify({ q: String(q).slice(0, 400), lang: langOf(q), history: hist || [],
+                             page: path.slice(0, 80), product: pageSlug() || '', kids: KIDS }),
       signal: ctrl ? ctrl.signal : undefined
     })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        clearTimeout(timer);
-        if (!j || !j.a || j.handoff) return null;
-        return String(j.a).slice(0, 1400);
-      })
+      .then(function (j) { clearTimeout(timer); return j || null; })
       .catch(function () { clearTimeout(timer); return null; });
   }
 
-  function thinking(on) {
-    var log = document.getElementById('bsLog');
-    if (!log) return;
-    var old = document.getElementById('bsThink');
-    if (old) old.remove();
-    if (!on) return;
-    var d = document.createElement('div');
-    d.className = 'bs-msg b bs-think';
-    d.id = 'bsThink';
-    d.textContent = T('Let me think about that\u2026', 'Hebu nifikirie hilo\u2026');
-    log.appendChild(d);
-    log.scrollTop = log.scrollHeight;
+  function viaModel(q, hist, onFail) {
+    thinking(true);
+    askRemote(q, hist).then(function (j) {
+      thinking(false);
+      if (j && j.a && !j.handoff) { modelSay(q, j); return; }
+      if (j && j.intent === 'human') { humanSay(q); return; }
+      if (j && j.intent === 'order') { askForOrder(langOf(q)); return; }
+      onFail();
+    });
   }
 
-  function reply(q, m) {
-    if (!m) {
-      var giveUp = function () {
-        thinking(false);
-        say(T('That one I cannot tell you. It is outside what I know.\n\nBut I have kept your question. Tap below and it goes to the shop exactly as you asked it \u2014 you do not have to type it again. They are quick.',
-              'Hilo siwezi kukwambia. Liko nje ya ninayoyajua.\n\nLakini nimelihifadhi swali lako. Bonyeza hapa chini nalo litakwenda dukani kama ulivyouliza \u2014 huhitaji kuandika tena. Wao ni wepesi.'),
-          'b', '<a class="bs-wa" href="' + waLink(q) + '">' + T('Send my question on WhatsApp →', 'Peleka swali langu WhatsApp →') + '</a>');
-      };
-      if (!ASK_URL) { giveUp(); return; }
-      thinking(true);
-      askRemote(q).then(function (a) {
-        if (!a) { giveUp(); return; }
-        thinking(false);
-        say(a, 'b', '<a class="bs-wa" href="' + waLink(q) + '">' +
-          T('Check with the team on WhatsApp →', 'Thibitisha na wafanyakazi WhatsApp →') + '</a>');
+  function modelSay(q, j) {
+    /* "2 kg of nguru?" — the Add button on nguru's card adds the 2 kg they asked about */
+    var qq = UNIT_QTY.test(q) ? parseQty(q) : 0, pq = qq ? findProduct(q) : null;
+    var prods = (j.products || []).filter(function (s) { return bySlug(s); });
+    var target = !qq ? '' : (pq && prods.indexOf(pq.slug) > -1) ? pq.slug : (prods.length === 1 ? prods[0] : '');
+    var extra = prods.map(function (s) { return cardHTML(s, s === target ? qq : 0); }).join('');
+    if (isBoxQ(q) && BOXES && BOXES.length) extra += BOXES.map(boxCardHTML).join('');
+    if (j.intent === 'order') {
+      TRACK.await = true; TRACK.at = Date.now();
+      extra += trackPageBtn();
+    } else if (j.intent === 'human') {
+      extra += waBtn(q, T('Talk to the team on WhatsApp →', 'Zungumza na wafanyakazi WhatsApp →'));
+    }
+    if (prods.length) LAST = bySlug(prods[0]);
+    say(String(j.a), 'b', extra, 'model');
+  }
+
+  function humanSay(q) {
+    say(T('That one is for the team, not for me — they can settle it properly.\n\nTap below and your question goes to them on WhatsApp exactly as you wrote it.',
+          'Hilo ni la wafanyakazi, si langu — wao ndio wanaoweza kulimaliza vizuri.\n\nBonyeza hapa chini nalo litawafikia WhatsApp kama ulivyoandika.'),
+      'b', waBtn(q, T('Send it to the team →', 'Watumie wafanyakazi →')), 'handoff');
+  }
+
+  function giveUp(q) {
+    thinking(false);
+    say(T('That one I cannot tell you. It is outside what I know.\n\nBut I have kept your question. Tap below and it goes to the shop exactly as you asked it — you do not have to type it again. They are quick.',
+          'Hilo siwezi kukwambia. Liko nje ya ninayoyajua.\n\nLakini nimelihifadhi swali lako. Bonyeza hapa chini nalo litakwenda dukani kama ulivyouliza — huhitaji kuandika tena. Wao ni wepesi.'),
+      'b', waBtn(q, T('Send my question on WhatsApp →', 'Peleka swali langu WhatsApp →')), 'giveup');
+  }
+
+  /* ============ "where is my order?" — he looks it up himself ============
+     The same check the tracking page makes (track_order: order number AND tracking code,
+     rate-limited per visitor). The code is never logged, remembered or sent to the model. */
+  var MONTHS = 'jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec';
+  var ORDNO_SRC = '\\b([a-z]{3})(\\s*[-–]\\s*|\\s*)(' + MONTHS + ')(\\s*[-–]?\\s*)(\\d{1,4})\\b';
+  var NOT_TOWN = { for: 1, the: 1, and: 1, end: 1, mid: 1, via: 1, any: 1, our: 1, its: 1, was: 1, sat: 1, sun: 1,
+    mon: 1, tue: 1, wed: 1, thu: 1, fri: 1, kwa: 1, hii: 1, due: 1, all: 1, til: 1, too: 1, ago: 1, are: 1, how: 1 };
+  var ORDER_RE = /\bwhere('?s| is) (my|our|the) (order|parcel|delivery|package|fish|prawns|shipment)\b|\btrack(ing)? (my|our|the|an|this) (order|parcel|delivery|package)\b|\b(status of|update on) (my|our|the) (order|delivery|parcel)\b|\border status\b|\bhas (it|my order|the order|my parcel|my fish) (been )?(sent|dispatched|left|shipped|delivered)\b|\bwhen will (my|our|the) (order|fish|parcel|delivery) (arrive|come|reach|get here|be delivered)\b|\b(not|never) (yet )?(arrived|reached me|been delivered)\b|\bhaven'?t (received|got) (my|our|the|it)\b|\b(i|we) (have |had )?(already )?paid\b.{0,40}\b(not|still|yet|no)\b|\bpaid but\b|oda yangu (iko|imefika|bado|haija)|imefika wapi|iko wapi oda|haijafika|bado haijafika|mzigo wangu|parcel yangu|nimelipa (lakini|ila|bado)|nimeshalipa (lakini|ila|bado)/i;
+  var TRACK = { order: '', code: '', await: false, at: 0 };
+  function TL(L, en, sw) { return L === 'sw' ? sw : en; }
+
+  function findOrder(q) {
+    var re = new RegExp(ORDNO_SRC, 'gi'), m;
+    while ((m = re.exec(String(q)))) {
+      if (NOT_TOWN[m[1].toLowerCase()]) continue;
+      var n = m[5]; while (n.length < 3) n = '0' + n;
+      return { text: m[0], no: m[1].toUpperCase() + '-' + m[3].toUpperCase() + ' ' + n,
+               sure: /[-–]/.test(m[2]) || m[5].length === 3 };
+    }
+    return null;
+  }
+  function findCode(q, skip) {
+    var s = skip ? String(q).replace(skip, ' ') : String(q);
+    var toks = s.split(/[\s,.;:!?()"'“”]+/).filter(Boolean);
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (!/^[A-Za-z0-9]{9}$/.test(t) && !/^[A-Za-z0-9]{3}-[A-Za-z0-9]{5}$/.test(t)) continue;
+      if (!/[A-Za-z]/.test(t)) continue;                          /* nine digits is a number, not a code */
+      if (/\d/.test(t) || t === t.toUpperCase() || (TRACK.await && toks.length <= 2)) return t.toUpperCase();
+    }
+    return '';
+  }
+  /* what is kept of a message about an order: never the code */
+  function scrub(q) {
+    return String(q)
+      .replace(new RegExp(ORDNO_SRC, 'gi'), '[order number]')
+      .replace(/(\+?254|0)[17][0-9]{8}/g, '[phone]')
+      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/g, '[email]')
+      .replace(/\b(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{7,10}\b|\b[A-Za-z0-9]{3}-[A-Za-z0-9]{5}\b|\b[A-Z]{9}\b/g, '[code]');
+  }
+
+  function askForOrder(L) {
+    TRACK.await = true; TRACK.at = Date.now();
+    say(TL(L, 'Let me look for you. Send me the order number and the tracking code — both are on your WhatsApp receipt.\n\nThe order number is three letters, the month and a number, like XXX-DEC 123. The code is nine letters and numbers.',
+              'Ngoja nikuangalie. Nitumie namba ya oda na msimbo wa kufuatilia — vyote viko kwenye risiti yako ya WhatsApp.\n\nNamba ya oda ni herufi tatu, mwezi na namba, kama XXX-DEC 123. Msimbo ni herufi na namba tisa.'),
+      'b', waBtn('', TL(L, 'No receipt? Ask the team →', 'Huna risiti? Uliza wafanyakazi →'),
+                 TL(L, 'Hello MombasaFish — I would like to know where my order is.', 'Habari MombasaFish — naomba kujua oda yangu imefika wapi.')), 'track_ask');
+  }
+
+  function trackFlow(q) {
+    if (KIDS) return false;
+    if (TRACK.at && Date.now() - TRACK.at > 15 * 60000) TRACK = { order: '', code: '', await: false, at: 0 };
+    var L = langOf(q);
+    var o = findOrder(q), asking = ORDER_RE.test(q);
+    var code = findCode(q, o ? o.text : null);
+    var lone = norm(q).trim().split(' ').length === 1;
+    if (o && !(o.sure || asking || code || TRACK.await)) o = null;
+    if (o && code) { lookup(o.no, code, L); return true; }
+    if (o) {
+      if (TRACK.code) { lookup(o.no, TRACK.code, L); return true; }
+      TRACK.order = o.no; TRACK.await = true; TRACK.at = Date.now();
+      later(function () {
+        say(TL(L, 'I have the order number, ' + o.no + '. Now the tracking code — nine letters and numbers, on the same WhatsApp receipt.',
+                  'Nimeipata namba ya oda, ' + o.no + '. Sasa nipe msimbo wa kufuatilia — herufi na namba tisa, kwenye risiti hiyohiyo ya WhatsApp.'), 'b', '', 'track_ask');
       });
+      return true;
+    }
+    if (code && (TRACK.await || asking || TRACK.order || (lone && /\d/.test(code)))) {
+      if (TRACK.order) { lookup(TRACK.order, code, L); return true; }
+      TRACK.code = code; TRACK.await = true; TRACK.at = Date.now();
+      later(function () {
+        say(TL(L, 'I have the tracking code. Now the order number — three letters, the month and a number, like XXX-DEC 123.',
+                  'Nimepata msimbo. Sasa nipe namba ya oda — herufi tatu, mwezi na namba, kama XXX-DEC 123.'), 'b', '', 'track_ask');
+      });
+      return true;
+    }
+    if (asking) { later(function () { askForOrder(L); }); return true; }
+    TRACK.await = false;
+    return false;
+  }
+
+  function when(t, withTime) {
+    try {
+      var o = { timeZone: 'Africa/Nairobi', day: 'numeric', month: 'short' };
+      if (withTime) { o.hour = '2-digit'; o.minute = '2-digit'; }
+      return new Date(t).toLocaleString('en-GB', o);
+    } catch (e) { return ''; }
+  }
+
+  function stageText(o, L) {
+    var sw = L === 'sw', s = +o.stage, body;
+    var first = String(o.customer_name || '').trim().split(/\s+/)[0] || '';
+    if (first.length > 20) first = '';
+    var head = TL(L, 'Found it' + (first ? ', ' + first : '') + '. Order ' + o.order_number + ': ',
+                     'Nimeipata' + (first ? ', ' + first : '') + '. Oda ' + o.order_number + ': ');
+    if (s === -1) {
+      body = TL(L, 'it was cancelled. If you have a question about it, the team will explain.',
+                   'ilighairiwa. Kama una swali kuihusu, wafanyakazi watakueleza.');
+    } else if (s <= 1 && o.awaiting_payment) {
+      body = TL(L, 'it is received and waiting for payment. Once the team has sent you the total, pay by M-Pesa Buy Goods Till 4515459 (Hemed Yakub Hanzuan). Packing starts when the payment is in.',
+                   'imepokelewa na inasubiri malipo. Wafanyakazi wakishakutumia jumla, lipa kwa M-Pesa Buy Goods Till 4515459 (Hemed Yakub Hanzuan). Tunaanza kufunga malipo yakifika.');
+    } else if (s <= 1) {
+      body = TL(L, 'it is received and the team is on it. Next it is packed on ice.',
+                   'imepokelewa, na wafanyakazi wanaishughulikia. Inayofuata ni kufungwa kwenye barafu.');
+    } else if (s === 2) {
+      body = TL(L, 'it is being packed on ice right now. Next it goes out to you.',
+                   'inafungwa kwenye barafu sasa hivi. Inayofuata ni kutumwa kwako.');
+    } else if (s === 3) {
+      body = TL(L, 'it is on the way', 'iko njiani') + (o.dispatched_at ? TL(L, ' — it left ', ' — ilitoka ') + when(o.dispatched_at, true) : '') + '.';
+      if (o.delivery_type) body += TL(L, ' Coming by: ', ' Inakuja kwa: ') + o.delivery_type + '.';
+      if (o.rider_name || o.rider_phone) body += TL(L, '\n\nRider: ', '\n\nMpelekaji: ') + [o.rider_name, o.rider_phone].filter(Boolean).join(', ') + '.';
+      if (o.eta_note) body += '\n\n' + o.eta_note;
+    } else {
+      body = o.confirmed_at
+        ? TL(L, 'it has been delivered. You confirmed it on ' + when(o.confirmed_at) + '. Thank you.',
+                'imefika. Ulithibitisha kuipokea ' + when(o.confirmed_at) + '. Asante.')
+        : TL(L, 'it has been delivered. If it is with you, confirm it on the tracking page.',
+                'imefika. Kama iko mikononi mwako, thibitisha kwenye ukurasa wa kufuatilia.');
+    }
+    return head + body;
+  }
+
+  function lookup(no, code, L) {
+    TRACK = { order: '', code: '', await: false, at: 0 };
+    var team = waBtn('', TL(L, 'Ask the team on WhatsApp →', 'Uliza wafanyakazi WhatsApp →'),
+                     TL(L, 'Hello MombasaFish — please check my order ' + no + '.', 'Habari MombasaFish — naomba mniangalilie oda ' + no + '.'));
+    thinking(true, TL(L, 'Looking for ' + no, 'Natafuta ' + no));
+    rpc('track_order', { p_order: no, p_code: code })
+      .then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, j: j }; });
+      })
+      .then(function (res) {
+        thinking(false);
+        var o = res.ok && Array.isArray(res.j) ? res.j[0] : null;
+        if (o) {
+          say(stageText(o, L), 'b', trackPageBtn(o.order_number, code) + (+o.stage === -1 ? team : ''), 'track_found');
+          return;
+        }
+        var busy = !res.ok && res.j && /too many/i.test(String(res.j.message || ''));
+        say(busy
+            ? TL(L, 'Too many tries for now. Wait fifteen minutes, or ask the team — they will look it up for you.',
+                    'Majaribio ni mengi mno kwa sasa. Subiri dakika kumi na tano, au uliza wafanyakazi — watakuangalilia.')
+            : TL(L, 'I could not find order ' + no + ' with that code. Check both on your WhatsApp receipt — the code is nine letters and numbers, and the letter O and the number 0 look alike.',
+                    'Sijaipata oda ' + no + ' kwa msimbo huo. Angalia vyote viwili kwenye risiti yako ya WhatsApp — msimbo ni herufi na namba tisa, na herufi O na namba 0 hufanana.'),
+          'b', team, 'track_missing');
+      })
+      .catch(function () {
+        thinking(false);
+        say(TL(L, 'I could not reach the order book just now. Try again in a minute, or ask the team.',
+                  'Sijafika kwenye daftari la oda sasa hivi. Jaribu tena baada ya dakika moja, au uliza wafanyakazi.'), 'b', team, 'track_missing');
+      });
+  }
+
+  /* ============ delivery: exact prices from the list on record ============
+     Used when the model cannot answer, and for the delivery chip. */
+  var DELIV_RE = /\b(deliver\w*|send (it |them |the fish )?to|ship(ping)?|courier|transport|parcel|g4s|dreamline|naekana)\b|usafiri|mnaleta|mtaleta|mnatuma|kutuma|kufikisha|mnafikisha|mnasafirisha/i;
+  var COUNTIES = ('nairobi|mombasa|kwale|kilifi|tana river|lamu|taita taveta|garissa|wajir|mandera|marsabit|isiolo|meru|tharaka nithi|embu|kitui|machakos|makueni|nyandarua|nyeri|kirinyaga|muranga|kiambu|turkana|west pokot|samburu|trans nzoia|uasin gishu|elgeyo marakwet|nandi|baringo|laikipia|nakuru|narok|kajiado|kericho|bomet|kakamega|vihiga|bungoma|busia|siaya|kisumu|homa bay|migori|kisii|nyamira').split('|');
+  var TOWNS = { eldoret: 'uasin gishu', thika: 'kiambu', ruiru: 'kiambu', kikuyu: 'kiambu', juja: 'kiambu', limuru: 'kiambu', ruaka: 'kiambu',
+    ngong: 'kajiado', kitengela: 'kajiado', rongai: 'kajiado', kiserian: 'kajiado', 'athi river': 'machakos', mlolongo: 'machakos', syokimau: 'machakos',
+    naivasha: 'nakuru', gilgil: 'nakuru', nanyuki: 'laikipia', nyahururu: 'laikipia', malindi: 'kilifi', watamu: 'kilifi', mtwapa: 'kilifi',
+    mariakani: 'kilifi', diani: 'kwale', ukunda: 'kwale', msambweni: 'kwale', shimoni: 'kwale', kitale: 'trans nzoia', voi: 'taita taveta',
+    karatina: 'nyeri', kerugoya: 'kirinyaga', wote: 'makueni', kibwezi: 'makueni', emali: 'makueni', nyali: 'mombasa', bamburi: 'mombasa',
+    kisauni: 'mombasa', likoni: 'mombasa', changamwe: 'mombasa', tudor: 'mombasa', shanzu: 'mombasa', mikindani: 'mombasa',
+    westlands: 'nairobi', karen: 'nairobi', kilimani: 'nairobi', lavington: 'nairobi', kileleshwa: 'nairobi', parklands: 'nairobi',
+    runda: 'nairobi', kasarani: 'nairobi', embakasi: 'nairobi', langata: 'nairobi', donholm: 'nairobi', umoja: 'nairobi', roysambu: 'nairobi' };
+  function placeOf(q) {
+    var s = norm(String(q).replace(/['’]/g, ''));
+    for (var t in TOWNS) if (s.indexOf(' ' + t + ' ') > -1) return TOWNS[t];
+    for (var i = 0; i < COUNTIES.length; i++) if (s.indexOf(' ' + COUNTIES[i] + ' ') > -1) return COUNTIES[i];
+    return '';
+  }
+  function cap(s) { return String(s).replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }); }
+  var RATES = null;
+  function loadRates() {
+    if (RATES) return Promise.resolve(RATES);
+    return rpc('mfm_babu_delivery_rates', {})
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (j) { RATES = Array.isArray(j) ? j : []; return RATES; })
+      .catch(function () { return []; });
+  }
+  function deliveryAnswer(q, L) {
+    var place = placeOf(q);
+    return Promise.all([loadRates(), loadBoxes()]).then(function (res) {
+      var rates = res[0] || [];
+      var cool = COOLERS.map(function (c) { return c.kg + ' kg KES ' + money(c.kes); }).join(', ');
+      var coolLine = TL(L, '\n\nThe fish travels on ice in a cooler box, charged at cost' + (cool ? ': ' + cool + '.' : '.'),
+                           '\n\nSamaki husafiri kwenye barafu ndani ya kikapu cha baridi, kwa bei ya gharama' + (cool ? ': ' + cool + '.' : '.'));
+      var tail = TL(L, '\n\nThe team confirms the total before you pay. We never promise the day — the sea decides what lands.',
+                       '\n\nWafanyakazi wanathibitisha jumla kabla hujalipa. Hatuahidi siku — bahari ndiyo huamua kinachofika.');
+      if (place === 'mombasa') return { text: TL(L,
+        'Within Mombasa a rider brings it, usually the same day. The rider’s fee depends on the area, and the team confirms it with your total before you pay. You can also collect at the shop.',
+        'Ndani ya Mombasa analeta mpelekaji, kwa kawaida siku hiyohiyo. Bei yake inategemea eneo, na wafanyakazi wanaithibitisha pamoja na jumla kabla hujalipa. Unaweza pia kuchukua dukani.'), extra: '' };
+      var mine = rates.filter(function (r) { return r.county && norm(r.county).trim() === place; });
+      if (place && mine.length) {
+        var opts = mine.map(function (r) { return r.courier + ' KES ' + money(r.kes); }).join(TL(L, ', or ', ', au '));
+        return { text: TL(L, 'To ' + cap(place) + ': ', 'Kwenda ' + cap(place) + ': ') + opts + '.' + coolLine + tail, extra: '' };
+      }
+      if (place) return { text: TL(L,
+        'We send to ' + cap(place) + ' by bus parcel or courier, packed on ice. There is no fixed price on my list for ' + cap(place) + ', so the team quotes it with your total before you pay.',
+        'Tunatuma ' + cap(place) + ' kwa basi au courier, samaki wakiwa kwenye barafu. Sina bei ya ' + cap(place) + ' kwenye orodha yangu, kwa hivyo wafanyakazi wataitaja pamoja na jumla kabla hujalipa.') + coolLine,
+        extra: waBtn(q, TL(L, 'Ask the team for a quote →', 'Omba bei kwa wafanyakazi →')) };
+      var list = rates.filter(function (r) { return r.county; })
+        .map(function (r) { return cap(r.county) + ': ' + r.courier + ' KES ' + money(r.kes); }).join('\n');
+      return { text: TL(L, 'Mombasa: by rider, usually the same day; the fee is confirmed with your total.',
+                           'Mombasa: kwa mpelekaji, kwa kawaida siku hiyohiyo; bei yake inathibitishwa pamoja na jumla.')
+          + (list ? '\n\n' + TL(L, 'Delivery prices on my list:\n', 'Bei za usafiri nilizonazo:\n') + list : '')
+          + coolLine + '\n\n' + TL(L, 'Anywhere else, the team quotes it. Tell me your town.', 'Kwingineko, wafanyakazi wanataja bei. Niambie mji wako.'),
+        extra: '' };
+    });
+  }
+
+  /* ---------- the rulebook: chips first, and everything when the model cannot answer ---------- */
+  function reply(q, m, ctx) {
+    ctx = ctx || {};
+    if (!m) {
+      if (!ctx.triedModel && ASK_URL) { viaModel(q, ctx.hist || [], function () { giveUp(q); }); return; }
+      giveUp(q);
       return;
     }
+    var cards = function () {
+      return (m.f || []).map(function (s) { return cardHTML(s, m.qty && m.qty[s], m.added); }).join('');
+    };
     var extra = '';
     if (m.cart) {
-      extra = '<a class="bs-wa" style="background:#07474C" href="' + BASE + 'catalogue.html#cart">' + T('See my cart →', 'Ona kikapu changu →') + '</a>';
-      extra += (m.f || []).map(cardHTML).join('');
+      extra = cards() + basketLink();
     } else if (m.doc) {
       extra = '<a class="bs-card bs-doc" href="' + BASE + m.doc.href + '">'
-        + '<span><b>' + m.doc.title + '</b><i>Read it →</i></span></a>';
+        + '<span><b>' + esc(m.doc.title) + '</b><i>' + T('Read it →', 'Soma →') + '</i></span></a>';
+    } else if (m.boxes) {
+      extra = (BOXES || []).map(boxCardHTML).join('')
+        + '<a class="bs-wa bs-dark" href="' + BASE + 'catalogue.html#boxes">' + T('See all the boxes →', 'Ona visanduku vyote →') + '</a>';
     } else {
-      extra = (m.f || []).map(cardHTML).join('');
-      if (m.wa) extra += '<a class="bs-wa" href="' + waLink(q) + '">' + T('Ask the team on WhatsApp →', 'Uliza wafanyakazi kwenye WhatsApp →') + '</a>';
+      extra = cards();
+      if (m.wa) extra += waBtn(q, T('Ask the team on WhatsApp →', 'Uliza wafanyakazi kwenye WhatsApp →'));
     }
-    if (m.f && m.f.length && CAT.length) {
-      var lp = CAT.filter(function (x) { return x.slug === m.f[0]; })[0];
-      if (lp) LAST = lp;
-    }
+    if (m.f && m.f.length && CAT.length) { var lp = bySlug(m.f[0]); if (lp) LAST = lp; }
     var text = (langOf(q) === 'sw' && m.sw) ? m.sw : m.a;
-    say(text, 'b', extra);
+    say(text, 'b', extra, m.cart ? 'cart' : null);
   }
 
   var WANTS_DOC = /\brecipe|\brecipes|mapishi|\bstory|\barticle|\bblog|read about|wrote about/i;
 
-  function answer(q) {
-    PENDING = q;
+  function rules(q, ctx) {
+    var L = langOf(q);
+    /* the monsoon */
+    if (SEASON_RE.test(q)) { later(function () { say(seasonAnswer(L), 'b', ''); }); return; }
+    /* substitution — what to take instead */
+    if (SUB_RE.test(q)) {
+      var sp = findProduct(q) || LAST;
+      var sa = sp ? subAnswer(sp, q, L) : null;
+      if (sa) { later(function () { say(sa.text, 'b', sa.f.map(function (s) { return cardHTML(s); }).join('')); }, 300); return; }
+    }
+    /* how to tell a fresh fish */
+    if (FRESH_RE.test(q)) { later(function () { say(freshAnswer(L), 'b', ''); }); return; }
+    /* the cooking went wrong */
+    if (TROUBLE_RE.test(q)) {
+      var ta = troubleAnswer(q, L);
+      if (ta) { later(function () { say(ta, 'b', ''); }, 300); return; }
+    }
+    /* a question about feeding an animal is not a fish question at all */
+    if (/\b(dog|dogs|puppy|cat|cats|kitten|pet|mbwa|paka)\b/i.test(q)) {
+      loadSections().then(function () { later(function () { reply(q, matchSection(q), ctx); }, 120); });
+      return;
+    }
+    /* nothing is wasted */
+    if (WASTE_RE.test(q) && !NOT_WASTE.test(q)) { later(function () { say(wasteAnswer(L), 'b', ''); }); return; }
+    /* delivery: the prices on record, never a guess */
+    if (DELIV_RE.test(q) && !KIDS) {
+      deliveryAnswer(q, L).then(function (d) { later(function () { say(d.text, 'b', d.extra, 'delivery'); }, 120); });
+      return;
+    }
+    var di = deepIntent(q);
+    if (di) {
+      loadFishPage(di.slug).then(function (sec) {
+        var body = sec[di.heading];
+        later(function () {
+          if (body) reply(q, { a: di.product.title + ' — ' + di.heading.toLowerCase() + '.\n\n' + body, f: [di.slug] }, ctx);
+          else reply(q, match(q), ctx);
+        }, 120);
+      });
+      return;
+    }
+    if (WANTS_DOC.test(q)) {
+      loadDocs().then(function () { var d = matchDocs(q); later(function () { reply(q, d || match(q), ctx); }, 120); });
+      return;
+    }
+    if (isBoxQ(q)) {
+      loadBoxes().then(function () { var ba = boxAnswer(L); later(function () { reply(q, ba || match(q), ctx); }, 160); });
+      return;
+    }
+    var m = match(q);
+    if (m) { later(function () { reply(q, m, ctx); }, 260); return; }
+    loadDocs().then(function () {
+      var d = matchDocs(q);
+      if (d) { later(function () { reply(q, d, ctx); }, 120); return; }
+      /* before giving up, read the rest of his own house */
+      loadSections().then(function () { later(function () { reply(q, matchSection(q), ctx); }, 120); });
+    });
+  }
+
+  function answer(q, chip) {
+    q = String(q || '').trim().slice(0, 400);
+    if (!q || BUSY) return;
+    var hist = HIST.slice(-8);
+    PENDING = scrub(q);
+    mark();
+    panel.classList.add('bs-on');
     say(q, 'u');
+    remember('u', scrub(q));
     input.value = '';
+
+    /* 1. his own order: looked up, never guessed */
+    if (trackFlow(q)) return;
+
+    /* 2. manners: greetings, thanks, who he is — instant */
     var stripped = q.replace(GREETINGS_ONLY, '').trim();
     /* "hi there", "hello babu", "habari mzee" — the tail is address,
        not a question. Treat the whole thing as a plain greeting. */
     if (stripped && /^(there|babu|samaki|mzee|sir|madam|bwana|friend|my friend|again|to you|everyone)[\s!.?]*$/i.test(stripped)) stripped = '';
-    var greeted = stripped && stripped.length < q.trim().length;
-
+    var greeted = stripped && stripped.length < q.length;
     var tm = talkMatch(q);
     if (tm && (!greeted || !stripped)) {
-      setTimeout(function () {
+      if (tm.id === 'order') { later(function () { askForOrder(langOf(q)); }); return; }
+      later(function () {
         var extra = '';
         var LS = langOf(q) === 'sw';
-        if (tm.wa)    extra = '<a class="bs-wa" href="' + waLink(q) + '">' + (LS ? 'Zungumza na wafanyakazi kwenye WhatsApp →' : 'Talk to the team on WhatsApp →') + '</a>';
-        if (tm.track) extra = '<a class="bs-wa" style="background:#07474C" href="' + BASE + 'track.html">' + (LS ? 'Fuatilia oda yangu →' : 'Track my order →') + '</a>';
-        if (tm.link)  extra = '<a class="bs-wa" style="background:#07474C" href="' + BASE + tm.link + '">' + tm.linkLabel + '</a>';
-        say((langOf(q) === 'sw' && tm.sw) ? tm.sw() : tm.reply(), 'b', extra);
-      }, 240);
+        if (tm.wa)   extra = waBtn(q, LS ? 'Zungumza na wafanyakazi kwenye WhatsApp →' : 'Talk to the team on WhatsApp →');
+        if (tm.link) extra = '<a class="bs-wa bs-dark" href="' + BASE + tm.link + '">' + tm.linkLabel + '</a>';
+        say((LS && tm.sw) ? tm.sw() : tm.reply(), 'b', extra);
+      });
       return;
     }
     if (greeted && stripped) q = stripped;   // "hello, which fish has no bones" -> answer the fish
 
     var L = langOf(q);
 
-    /* budget basket */
+    /* 3. the basket: exact things, done exactly */
     var B = parseBudget(q);
-    if (B && !findProduct(q)) {
-      var bk = budgetBasket(B, L);
-      if (!bk) {
-        var cheapest = CAT.filter(function (p) { return p.unit === 'kg'; })
-                          .sort(function (a, c) { return a.price - c.price; })[0];
-        setTimeout(function () {
-          say(L === 'sw'
-            ? 'KES ' + B.toLocaleString() + ' haitoshi kilo moja, mwanangu. Rahisi kuliko wote ni '
-              + (cheapest.sub || cheapest.title) + ' kwa ' + cheapest.price + ' kilo.\n\nNusu kilo inawezekana ukiuliza. Au weka akiba kidogo ufike ' + cheapest.price + '.'
-            : 'KES ' + B.toLocaleString() + ' will not cover a kilo, mwanangu. The cheapest we have is '
-              + (cheapest.sub || cheapest.title) + ' at ' + cheapest.price + ' the kilo.\n\nHalf a kilo we can discuss. Or wait until you have ' + cheapest.price + '.', 'b', '');
-        }, 280);
-        return;
-      }
-      if (bk) {
-        setTimeout(function () {
-          var head = L === 'sw'
-            ? 'Kwa KES ' + B.toLocaleString() + ', hivi ndivyo ningechukua:'
-            : 'For KES ' + B.toLocaleString() + ', this is what I would take:';
-          var body = bk.rows.map(function (r) {
-            return '· ' + r.line + ' — ' + r.kg + ' kg — KES ' + r.cost.toLocaleString();
-          }).join('\n');
-          var foot = (L === 'sw' ? '\n\nJumla: KES ' : '\n\nTotal: KES ') + bk.spent.toLocaleString()
-            + (bk.left >= 100
-                ? (L === 'sw' ? '. Zimebaki ' + Math.round(bk.left) + '.' : '. That leaves ' + Math.round(bk.left) + '.')
-                : '.');
-          var why = L === 'sw'
-            ? '\n\nNimechanganya ili upate aina mbalimbali, si kitu kimoja kwa wingi.'
-            : '\n\nI have mixed it so you get variety, not one thing in bulk.';
-          say(head + '\n\n' + body + foot + why, 'b',
-            '<button class="bs-wa bs-addall" type="button">'
-            + (L === 'sw' ? 'Weka vyote kwenye kikapu →' : 'Add all to my basket →') + '</button>');
-          var btn = log.querySelector('.bs-addall:last-of-type') ||
-                    log.querySelectorAll('.bs-addall')[log.querySelectorAll('.bs-addall').length - 1];
-          if (btn) btn.addEventListener('click', function () {
-            bk.pick.forEach(function (it) { addToCart(it.p, it.kg); });
-            btn.textContent = L === 'sw' ? 'Imewekwa ✓' : 'Added ✓';
-            btn.disabled = true;
-            say(L === 'sw' ? 'Nimeweka. Nenda kwenye kikapu ukimaliza.' : 'Done. Go to the basket when you are ready.',
-              'b', '<a class="bs-wa" style="background:#07474C" href="' + BASE + 'catalogue.html#cart">'
-              + (L === 'sw' ? 'Ona kikapu changu →' : 'See my basket →') + '</a>');
-          });
-        }, 300);
-        return;
-      }
-    }
-
-    /* cart adviser */
+    if (B && !findProduct(q)) { budgetReply(B, L); return; }
     if (CART_RE.test(q)) {
-      setTimeout(function () {
-        say(cartAdvice(L), 'b', '<a class="bs-wa" style="background:#07474C" href="' + BASE
-          + 'catalogue.html#cart">' + (L === 'sw' ? 'Ona kikapu changu →' : 'See my basket →') + '</a>');
+      loadBoxes().then(function () {
+        later(function () { say(cartAdvice(L), 'b', basketLink(), 'cart'); }, 200);
+      });
+      return;
+    }
+    var ci = cartIntent(q);
+    if (ci) { later(function () { reply(q, ci, { triedModel: true }); }, 260); return; }
+
+    /* 4. the chips are questions he was built for: the rulebook answers them at once */
+    if (chip && !KIDS) { rules(q, { hist: hist }); return; }
+
+    /* 5. everything else: think about it properly, and fall back on the rulebook */
+    if (isBoxQ(q)) loadBoxes();
+    if (ASK_URL) { viaModel(q, hist, function () { rules(q, { hist: hist, triedModel: true }); }); return; }
+    rules(q, { hist: hist, triedModel: true });
+  }
+
+  /* "nina 2000, nipe nini?" — a mixed basket for the money, one tap to add it all */
+  function budgetReply(B, L) {
+    var bk = budgetBasket(B, L);
+    if (!bk) {
+      var cheapest = CAT.filter(function (p) { return p.unit === 'kg'; })
+                        .sort(function (a, c) { return a.price - c.price; })[0];
+      if (!cheapest) { rules('budget', { triedModel: true }); return; }
+      later(function () {
+        say(L === 'sw'
+          ? 'KES ' + B.toLocaleString() + ' haitoshi kilo moja, mwanangu. Rahisi kuliko wote ni '
+            + (cheapest.sub || cheapest.title) + ' kwa ' + cheapest.price + ' kilo.\n\nNusu kilo inawezekana ukiuliza. Au weka akiba kidogo ufike ' + cheapest.price + '.'
+          : 'KES ' + B.toLocaleString() + ' will not cover a kilo, mwanangu. The cheapest we have is '
+            + (cheapest.sub || cheapest.title) + ' at ' + cheapest.price + ' the kilo.\n\nHalf a kilo we can discuss. Or wait until you have ' + cheapest.price + '.', 'b', '');
       }, 280);
       return;
     }
-
-    /* the monsoon */
-    if (SEASON_RE.test(q)) {
-      setTimeout(function () { say(seasonAnswer(L), 'b', ''); }, 280);
-      return;
-    }
-
-    /* substitution — what to take instead */
-    if (SUB_RE.test(q)) {
-      var sp = findProduct(q) || LAST;
-      if (sp) {
-        var sa = subAnswer(sp, q, L);
-        if (sa) {
-          setTimeout(function () { say(sa.text, 'b', sa.f.map(cardHTML).join('')); }, 300);
-          return;
-        }
-      }
-    }
-
-    /* how to tell a fresh fish */
-    if (FRESH_RE.test(q)) { setTimeout(function () { say(freshAnswer(L), 'b', ''); }, 280); return; }
-
-    /* the cooking went wrong */
-    if (TROUBLE_RE.test(q)) {
-      var ta = troubleAnswer(q, L);
-      if (ta) { setTimeout(function () { say(ta, 'b', ''); }, 300); return; }
-    }
-
-    /* a question about feeding an animal is not a fish question at all */
-    if (/\b(dog|dogs|puppy|cat|cats|kitten|pet|mbwa|paka)\b/i.test(q)) {
-      setTimeout(function () { reply(q, matchSection(q)); }, 120); return;
-    }
-
-    /* nothing is wasted */
-    if (WASTE_RE.test(q) && !NOT_WASTE.test(q)) { setTimeout(function () { say(wasteAnswer(L), 'b', ''); }, 280); return; }
-
-    var ci = cartIntent(q);
-    if (ci) { setTimeout(function () { reply(q, ci); }, 260); return; }
-
-    var di = deepIntent(q);
-    if (di) {
-      loadFishPage(di.slug).then(function (sec) {
-        var body = sec[di.heading];
-        setTimeout(function () {
-          if (body) reply(q, { a: di.product.title + ' — ' + di.heading.toLowerCase() + '.\n\n' + body, f: [di.slug] });
-          else reply(q, match(q));
-        }, 120);
+    later(function () {
+      var head = L === 'sw'
+        ? 'Kwa KES ' + B.toLocaleString() + ', hivi ndivyo ningechukua:'
+        : 'For KES ' + B.toLocaleString() + ', this is what I would take:';
+      var body = bk.rows.map(function (r) {
+        return '· ' + r.line + ' — ' + r.kg + ' kg — KES ' + r.cost.toLocaleString();
+      }).join('\n');
+      var foot = (L === 'sw' ? '\n\nJumla: KES ' : '\n\nTotal: KES ') + bk.spent.toLocaleString()
+        + (bk.left >= 100
+            ? (L === 'sw' ? '. Zimebaki ' + Math.round(bk.left) + '.' : '. That leaves ' + Math.round(bk.left) + '.')
+            : '.');
+      var why = L === 'sw'
+        ? '\n\nNimechanganya ili upate aina mbalimbali, si kitu kimoja kwa wingi.'
+        : '\n\nI have mixed it so you get variety, not one thing in bulk.';
+      var msg = say(head + '\n\n' + body + foot + why, 'b',
+        '<button class="bs-wa bs-dark bs-addall" type="button">'
+        + (L === 'sw' ? 'Weka vyote kwenye kikapu →' : 'Add all to my basket →') + '</button>', 'product');
+      var btn = msg.querySelector('.bs-addall');
+      if (btn) btn.addEventListener('click', function () {
+        bk.pick.forEach(function (it) { addToCart(it.p, it.kg); });
+        logTap('add_cart', 'budget basket');
+        btn.textContent = L === 'sw' ? 'Imewekwa ✓' : 'Added ✓';
+        btn.disabled = true;
+        btn.insertAdjacentHTML('afterend', basketLink());
       });
-      return;
-    }
-    if (WANTS_DOC.test(q)) {
-      loadDocs().then(function () {
-        var d = matchDocs(q);
-        setTimeout(function () { reply(q, d || match(q)); }, 120);
-      });
-      return;
-    }
-    if (BOX_RE.test(q)) {
-      loadBoxes().then(function () {
-        var ba = boxAnswer(L);
-        setTimeout(function () { reply(q, ba || match(q)); }, 160);
-      });
-      return;
-    }
-
-    var m = match(q);
-    if (m) { setTimeout(function () { reply(q, m); }, 260); return; }
-    loadDocs().then(function () {
-      var d = matchDocs(q);
-      if (d) { setTimeout(function () { reply(q, d); }, 120); return; }
-      /* before giving up, read the rest of his own house */
-      loadSections().then(function () {
-        setTimeout(function () { reply(q, matchSection(q)); }, 120);
-      });
-    });
+    }, 300);
   }
 
   function paintChips() {
@@ -1367,7 +1754,7 @@
     chipSet().forEach(function (c) {
       var el = document.createElement('button');
       el.type = 'button'; el.textContent = c;
-      el.addEventListener('click', function () { answer(c); });
+      el.addEventListener('click', function () { answer(c, true); });
       chips.appendChild(el);
     });
   }
@@ -1376,13 +1763,17 @@
   /* the EN / SW switch */
   var langBtn = panel.querySelector('#bsLang');
   langBtn.setAttribute('aria-label', LANG === 'sw' ? 'Switch to English' : 'Badilisha kwa Kiswahili');
+  function placeholder() {
+    return T(KIDS ? 'Ask about the sea…' : 'Ask about fish, prices, your order…',
+             KIDS ? 'Uliza kuhusu bahari…' : 'Uliza kuhusu samaki, bei, oda yako…');
+  }
+  input.placeholder = placeholder();
   langBtn.addEventListener('click', function () {
     LANG = (LANG === 'sw') ? 'en' : 'sw';
     try { localStorage.setItem('mf_babu_lang', LANG); } catch (e) {}
     langBtn.textContent = (LANG === 'sw') ? 'EN' : 'SW';
     langBtn.setAttribute('aria-label', LANG === 'sw' ? 'Switch to English' : 'Badilisha kwa Kiswahili');
-    input.placeholder = T(KIDS ? 'Ask about the sea…' : 'Ask about fish…',
-                          KIDS ? 'Uliza kuhusu bahari…' : 'Uliza kuhusu samaki…');
+    input.placeholder = placeholder();
     paintChips();
     GREET = greetText();
     say(T('English it is. Ask me anything.', 'Haya — tuzungumze Kiswahili. Niulize lolote.'), 'b');
@@ -1390,14 +1781,64 @@
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
+    if (BUSY) return;                     /* one question at a time: the answer is on its way */
     var v = input.value.trim();
     if (v) answer(v);
+  });
+
+  /* ---------- what people do with his answers ---------- */
+  function onShop() { return /catalogue/.test(path) && !!document.getElementById('oview'); }
+  function openBasket() {
+    var v = document.getElementById('oview');
+    if (v && document.body.classList.contains('cart-open')) v.click();
+  }
+  log.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var add = t.closest('.bs-add');
+    if (add) {
+      e.preventDefault();
+      if (add.disabled) return;
+      var n = parseFloat(add.getAttribute('data-n')) || 1, p = null, what = '';
+      if (add.getAttribute('data-box')) {
+        var b = (BOXES || []).filter(function (x) { return x.cart === add.getAttribute('data-box'); })[0];
+        if (b) { p = { cart: b.cart }; what = 'box: ' + b.name; }
+      } else {
+        p = bySlug(add.getAttribute('data-slug'));
+        what = add.getAttribute('data-slug');
+      }
+      if (!p) return;
+      addToCart(p, n);
+      add.disabled = true;
+      add.textContent = T('Added ✓', 'Imewekwa ✓');
+      logTap('add_cart', what);
+      var msg = add.closest('.bs-msg'), go = msg && msg.querySelector('.bs-go');
+      if (go) go.outerHTML = basketLink();
+      else if (msg && msg.lastChild) msg.lastChild.insertAdjacentHTML('beforeend', basketLink());
+      return;
+    }
+    var a = t.closest('a');
+    if (!a || !log.contains(a)) return;
+    var href = a.getAttribute('href') || '';
+    if (/wa\.me/.test(href)) logTap('tap_whatsapp', 'whatsapp');
+    else if (/catalogue\.html#cart/.test(href)) {
+      logTap('tap_cart', 'basket');
+      if (onShop()) { e.preventDefault(); close(); setTimeout(openBasket, 240); }
+    }
+    else if (/track\.html/.test(href)) logTap('tap_track', 'tracker');
+    else if (a.classList.contains('bs-doc')) logTap('tap_doc', href.replace(/^.*\//, '').slice(0, 60));
+    else if (a.classList.contains('bs-cl')) {
+      logTap('tap_product', a.getAttribute('data-slug') || href.replace(/^.*\//, ''));
+      if (onShop() && /#/.test(href)) close();
+    }
+    else if (/#boxes/.test(href)) { logTap('tap_product', 'boxes'); if (onShop()) close(); }
   });
 
   var opened = false;
   function open() {
     hideBtn.style.display = 'none';
     logQ('-', 'opened');
+    warm();
     panel.classList.add('open');
     requestAnimationFrame(function () { panel.classList.add('in'); });
     if (window.matchMedia('(max-width:760px)').matches) {
@@ -1415,10 +1856,12 @@
       log.appendChild(ban);
       say(GREET, 'b');
     }
-    setTimeout(function () { input.focus(); }, 80);
+    /* on a phone the keyboard would cover the greeting and the chips: let them tap the box themselves */
+    if (!window.matchMedia('(pointer: coarse)').matches) setTimeout(function () { input.focus({ preventScroll: true }); }, 80);
   }
   var PREV_OVERFLOW = '', closeT = null;
   function close() {
+    if (!panel.classList.contains('open')) return;
     panel.classList.remove('in');
     document.body.style.overflow = PREV_OVERFLOW;
     clearTimeout(closeT);
@@ -1444,24 +1887,29 @@
     if (e.key === 'Escape' && panel.classList.contains('open')) close();
   });
 
-  /* ---------- arrival: one wave, one tooltip, never again ---------- */
+  /* ---------- arrival: one wave and one note, on the pages where people read about fish ----------
+     Not on the Shop page or the home page: people there are busy enough, and hid him 488 times. */
   var tip = null;
   function invite() {
+    if (isOff() || panel.classList.contains('open')) return;
+    if (!/fishguide|\/fish\/|\/ocean|recipes/.test(path)) return;
     if (!STILL) { fab.classList.add('wave'); setTimeout(function () { fab.classList.remove('wave'); }, 700); }
-    if (sessionStorage.getItem('bs_seen')) return;
-    if (!/catalogue|fishguide|\/fish\/|\/ocean/.test(path)) return;
+    try { if (sessionStorage.getItem('bs_seen')) return; sessionStorage.setItem('bs_seen', '1'); } catch (e) { return; }
+    var msg = KIDS ? T('Karibu. Ask me about the sea.', 'Karibu. Niulize kuhusu bahari.')
+      : /\/fish\//.test(path) ? T('Karibu. Ask me about this fish, or how much you need.', 'Karibu. Niulize kuhusu samaki huyu, au kiasi unachohitaji.')
+      : /recipes/.test(path) ? T('Karibu. Ask me what to buy for this, and how much.', 'Karibu. Niulize ununue nini kwa hili, na kiasi gani.')
+      : T('Karibu. Ask me which fish suits your table.', 'Karibu. Niulize samaki gani anafaa meza yako.');
     tip = document.createElement('div');
     tip.className = 'bs-tip';
-    tip.innerHTML = (KIDS ? 'Karibu. Ask me about the sea.' : 'Karibu. Ask me about fish.')
-      + '<button class="bs-x" aria-label="Dismiss">&times;</button>';
+    tip.setAttribute('role', 'status');
+    tip.innerHTML = esc(msg) + '<button class="bs-x" type="button" aria-label="Dismiss">&times;</button>';
     document.body.appendChild(tip);
-    requestAnimationFrame(function () { tip.classList.add('in'); });
+    requestAnimationFrame(function () { if (tip) tip.classList.add('in'); });
     tip.querySelector('.bs-x').addEventListener('click', function (e) {
-      e.stopPropagation(); tip.remove(); tip = null; sessionStorage.setItem('bs_seen', '1');
+      e.stopPropagation(); if (tip) { tip.remove(); tip = null; }
     });
     tip.addEventListener('click', open);
     setTimeout(function () { if (tip) { tip.classList.remove('in'); setTimeout(function () { if (tip) tip.remove(), tip = null; }, 320); } }, 7000);
-    sessionStorage.setItem('bs_seen', '1');
   }
 
   var fired = false;

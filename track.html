@@ -158,6 +158,22 @@
     });
   });
 
+  /* Babu Samaki links here with the order filled in: track.html#o=MSA-DEC%20256&c=ABCDE1234.
+     The code rides in the #fragment, which never reaches a server or the analytics,
+     and it is wiped from the address bar before the look-up runs. */
+  (function(){
+    var h=location.hash.replace(/^#/,'');
+    if(!/(^|&)o=/.test(h)||!/(^|&)c=/.test(h)) return;
+    var p={};
+    h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){try{p[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));}catch(e){}}});
+    if(!p.o||!p.c) return;
+    document.getElementById('ord').value=String(p.o).slice(0,40);
+    document.getElementById('code').value=String(p.c).slice(0,40);
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    if(form.requestSubmit) form.requestSubmit();
+    else form.dispatchEvent(new Event('submit',{cancelable:true}));
+  })();
+
   /* deposit paid, balance on delivery: a bar that fills as they pay */
   function paintPayment(p,o){
     var old=document.getElementById('r-pay');if(old)old.remove();

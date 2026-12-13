@@ -1224,10 +1224,24 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   ['cprep','ccounty'].forEach(function(id){
     var el=document.getElementById(id); if(el)el.addEventListener('change',save);
   });
-  document.getElementById('oview').addEventListener('click',function(){
+  function openCart(){
     renderPanel();panel.classList.add('open');document.body.classList.add('cart-sheet');
     mfg('view_cart',window.mfGaCart());
-  });
+  }
+  document.getElementById('oview').addEventListener('click',openCart);
+  /* Babu Samaki (babu.js) can put things in the basket from his chat. He writes the same stored
+     basket and says so with 'mf:cart'; another tab says so with 'storage'. Re-read it, or the
+     next save() here would quietly overwrite what he added. */
+  function resync(){
+    cards.forEach(function(c){c.qty=0;c.querySelector('.n').textContent=label(c);c.classList.remove('sel');});
+    restore(); refresh();
+  }
+  window.addEventListener('mf:cart',resync);
+  window.addEventListener('storage',function(e){ if(e.key===STORE) resync(); });
+  /* links to catalogue.html#cart (Babu's "See my basket") open the basket straight away */
+  function cartFromHash(){ if(location.hash==='#cart'&&selected().length) openCart(); }
+  window.addEventListener('hashchange',cartFromHash);
+  cartFromHash();
   document.getElementById('cclose').addEventListener('click',function(){
     panel.classList.remove('open');document.body.classList.remove('cart-sheet');
   });
@@ -1294,9 +1308,11 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
     return {lines:out, total:t};
   }
   function orderNote(note){
-    var src='', land='';
-    try{ src=sessionStorage.getItem('mf_src')||''; land=sessionStorage.getItem('mf_land')||''; }catch(e){}
+    var src='', land='', babu=false;
+    try{ src=sessionStorage.getItem('mf_src')||''; land=sessionStorage.getItem('mf_land')||''; babu=sessionStorage.getItem('mf_babu')==='1'; }catch(e){}
     var tag=src?('via: '+src+(land&&land!=='/catalogue'&&land!=='/catalogue.html'?' · landed: '+land:'')):'';
+    /* this visit asked Babu Samaki something or used one of his answers (set by babu.js) */
+    if(babu) tag=tag?tag+' · asked Babu':'asked Babu';
     var out=[note,tag].filter(Boolean).join('  |  ');
     return out?out.slice(0,500):null;
   }
@@ -1373,7 +1389,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
 <script src="search.js" defer></script>
 <script src="ui.js?v=20261213" defer></script>
 <script src="promo.js" defer></script>
-<script src="babu.js" defer></script>
+<script src="babu.js?v=20261213b" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
