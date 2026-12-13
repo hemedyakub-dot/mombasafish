@@ -159,7 +159,7 @@ def build(p):
         '  </div>',
         '  <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Quality · Delivery · Freshness · Traceable to the Source<br>© 2026 MombasaFish</p>',
         '</footer>','',
-        '<script src="../ui.js" defer></script>','<script src="../product.js" defer></script>',
+        '<script src="../ui.js?v=20261213" defer></script>','<script src="../product.js" defer></script>',
         '<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}\'></script><!-- End Cloudflare Web Analytics -->',
         '</body>','</html>']
     return "\n".join(x for x in h if x is not None)

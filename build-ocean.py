@@ -39,7 +39,7 @@ def foot(up=""):
      '    <div><h2>Contact</h2><a href="https://wa.me/254787668888">WhatsApp: 0787 668 888</a><a href="mailto:mombasafish@gmail.com">mombasafish@gmail.com</a></div>',
      '  </div>',
      '  <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Ocean Explorers is free to use, in class or at home.<br>© 2026 MombasaFish</p>',
-     '</footer>','','<script src="%sui.js" defer></script>'%up,
+     '</footer>','','<script src="%sui.js?v=20261213" defer></script>'%up,
      '<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}\'></script><!-- End Cloudflare Web Analytics -->',
      '</body>','</html>']
 

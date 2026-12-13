@@ -35,6 +35,102 @@
   wrap.appendChild(foot);
   document.body.appendChild(wrap);
 
+  /* 2b. Rolling menu: the links sit on a drum that turns as you scroll.
+     The link in the middle is full size inside the lens; the others tilt
+     away and fade. Swipe, scroll the mouse wheel, use the arrow keys, or
+     tap any link to go there. The menu opens on the page you are on. */
+  var still=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var wheel=document.createElement('div'); wheel.className='mfwheel';
+  var lens=document.createElement('div'); lens.className='mflens'; lens.setAttribute('aria-hidden','true');
+  wrap.insertBefore(wheel,nav); wheel.appendChild(lens); wheel.appendChild(nav);
+  var wst=document.createElement('style'); wst.id='mfwheel-css';
+  wst.textContent=
+     '#mainnav .mfwheel{position:relative;width:100%;max-width:26rem;height:min(62vh,31rem);height:min(62dvh,31rem);'
+    +'opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}'
+    +'#mainnav.open .mfwheel{opacity:1;transform:none}'
+    +'#mainnav .mfwheel .nav{position:relative;height:100%;max-width:none;margin:0;gap:0;overflow-y:auto;'
+    +'overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;padding:var(--mfedge,40%) 1.25rem;'
+    +'-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 27%,#000 73%,transparent 100%);'
+    +'mask-image:linear-gradient(180deg,transparent 0,#000 27%,#000 73%,transparent 100%)}'
+    +'#mainnav .mfwheel .nav::-webkit-scrollbar{display:none}'
+    +'#mainnav .mfwheel .nav a{flex:0 0 auto;scroll-snap-align:center;background:none;transition:color .2s;transition-delay:0s;'
+    +'opacity:calc(1 - var(--ad,0) * .72);'
+    +'transform:perspective(560px) rotateX(calc(var(--d,0) * -58deg)) scale(calc(1 - var(--ad,0) * .26));'
+    +'backface-visibility:hidden;will-change:transform,opacity}'
+    +'#mainnav .mfwheel .nav a:hover{color:var(--catch)}'
+    +'#mainnav .mfwheel .nav a.mfmid{color:#fff}'
+    +'#mainnav .mfwheel .nav a.on{color:var(--catch)}'
+    +'#mainnav .mfwheel .nav a:focus-visible{outline-offset:-4px}'
+    +'#mainnav .mflens{position:absolute;left:.6rem;right:.6rem;top:50%;height:var(--mfitem,3.3rem);transform:translateY(-50%);'
+    +'border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(242,237,227,.18);'
+    +'box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.18);pointer-events:none}'
+    +'@media (prefers-reduced-motion:reduce){#mainnav .mfwheel .nav a{transform:none}}'
+    /* the floating WhatsApp button and Babu sit above the menu: hide them while it is open */
+    +'html.mfmenu .mfwa,html.mfmenu .mfwl,html.mfmenu .bs-fab,html.mfmenu .bs-tip,html.mfmenu .bs-hide,html.mfmenu .bs-panel{visibility:hidden}';
+  document.head.appendChild(wst);
+
+  function links(){ return [].slice.call(nav.querySelectorAll('a')); }
+  var raf=0, anim=0, opening=false;
+  function measure(){
+    var f=nav.querySelector('a'); if(!f) return;
+    var ih=f.offsetHeight||52, h=nav.clientHeight||320;
+    nav.style.setProperty('--mfedge',Math.max(0,(h-ih)/2)+'px');
+    wheel.style.setProperty('--mfitem',ih+'px');
+  }
+  function paint(){                       /* tilt and fade each link by its distance from the middle */
+    raf=0;
+    var half=nav.clientHeight/2||1, mid=nav.scrollTop+half, all=links(), best=null, bd=9;
+    all.forEach(function(a){
+      var d=(a.offsetTop+a.offsetHeight/2-mid)/half;
+      d=Math.max(-1.15,Math.min(1.15,d));
+      var ad=Math.abs(d);
+      a.style.setProperty('--d',d.toFixed(3)); a.style.setProperty('--ad',ad.toFixed(3));
+      if(ad<bd){bd=ad;best=a;}
+    });
+    all.forEach(function(a){ a.classList.toggle('mfmid',a===best&&bd<.3); });
+  }
+  function later(){ if(!raf) raf=requestAnimationFrame(paint); }
+  function spot(a){ return a.offsetTop+a.offsetHeight/2-nav.clientHeight/2; }
+  function stop(){ if(anim){ cancelAnimationFrame(anim); anim=0; nav.style.scrollSnapType=''; } }
+  function roll(top,ms,done){            /* turn the drum to a position, easing out */
+    stop();
+    var from=nav.scrollTop, dist=top-from;
+    if(still||!ms||Math.abs(dist)<1){ nav.scrollTop=top; paint(); if(done) done(); return; }
+    nav.style.scrollSnapType='none';
+    var t0=0;
+    anim=requestAnimationFrame(function step(now){
+      if(!t0) t0=now;
+      var p=Math.min(1,(now-t0)/ms), e=1-Math.pow(1-p,3);
+      nav.scrollTop=from+dist*e;
+      if(p<1) anim=requestAnimationFrame(step);
+      else { anim=0; nav.style.scrollSnapType=''; if(done) done(); }
+    });
+  }
+  function wheelOpen(){                  /* open on this page's link, rolling in from two links away */
+    measure();
+    var all=links(), cur=nav.querySelector('a.on')||all[0];
+    if(!cur) return null;
+    var i=all.indexOf(cur), j=i+2<all.length?i+2:Math.max(0,i-2);
+    opening=true;
+    nav.scrollTop=spot(all[j]); paint();
+    roll(spot(cur),560,function(){ opening=false; });
+    return cur;
+  }
+  function wheelClose(){ stop(); opening=false; }
+  nav.addEventListener('scroll',later,{passive:true});
+  ['wheel','touchstart','pointerdown'].forEach(function(t){
+    nav.addEventListener(t,function(){ if(anim){ stop(); opening=false; } },{passive:true});
+  });
+  nav.addEventListener('focusin',function(e){ if(!opening&&e.target.tagName==='A') roll(spot(e.target),300); });
+  nav.addEventListener('keydown',function(e){
+    var all=links(), i=all.indexOf(document.activeElement); if(i<0) return;
+    var k=e.key, j=k==='ArrowDown'?i+1:k==='ArrowUp'?i-1:k==='Home'?0:k==='End'?all.length-1:null;
+    if(j===null) return;
+    e.preventDefault();
+    all[Math.max(0,Math.min(all.length-1,j))].focus({preventScroll:true});
+  });
+  window.addEventListener('resize',function(){ if(wrap.classList.contains('open')){ measure(); later(); } });
+
   /* 3. The wordmark becomes the toggle */
   logo.setAttribute('role','button');
   logo.setAttribute('aria-expanded','false');
@@ -54,11 +150,15 @@
     logo.setAttribute('aria-label',open?'Close menu':'Open menu');
     var w=logo.querySelector('.mword'); if(w) w.textContent=open?'Close':'Menu';
     document.body.style.overflow=open?'hidden':'';
+    document.documentElement.classList.toggle('mfmenu',open);
     if(open){
       lastFocus=document.activeElement;
-      var first=wrap.querySelector('.nav a');
-      if(first) setTimeout(function(){first.focus();},60);
-    }else if(lastFocus){ lastFocus.focus(); }
+      var cur=wheelOpen();
+      if(cur) setTimeout(function(){ cur.focus({preventScroll:true}); },60);
+    }else{
+      wheelClose();
+      if(lastFocus) lastFocus.focus();
+    }
   }
   logo.addEventListener('click',function(e){ e.preventDefault(); setOpen(!wrap.classList.contains('open')); });
   logo.addEventListener('keydown',function(e){

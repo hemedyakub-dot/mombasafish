@@ -149,7 +149,7 @@ p+=['  <p class="askmore">Not answered here? Message us on <a href="https://wa.m
  '  });});',
  '})();',
  '</script>',
- '<script src="search.js" defer></script>','<script src="ui.js" defer></script>',
+ '<script src="search.js" defer></script>','<script src="ui.js?v=20261213" defer></script>',
  '<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}\'></script><!-- End Cloudflare Web Analytics -->',
  '</body>','</html>']
 open("ask.html","w",encoding="utf-8").write("\n".join(p))
