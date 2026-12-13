@@ -1298,7 +1298,8 @@
     return fetch(ASK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ q: String(q).slice(0, 400), lang: langOf(q), history: hist || [],
+      /* phone numbers, emails and codes stay on the page: the model gets the question without them */
+      body: JSON.stringify({ q: scrub(q).slice(0, 400), lang: langOf(q), history: hist || [],
                              page: path.slice(0, 80), product: pageSlug() || '', kids: KIDS }),
       signal: ctrl ? ctrl.signal : undefined
     })
