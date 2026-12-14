@@ -323,7 +323,12 @@ body.hy.sticky-on .mfwa{bottom:84px}
     return fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': KEY, 'Authorization': 'Bearer ' + KEY }, body: JSON.stringify(body || {}) })
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error((j && (j.message || j.hint)) || 'Something went wrong.'); e.status = r.status; throw e; } return j; }); });
   }
-  function track(ev, p){ try { if (window.mfg) window.mfg(ev, p || {}); } catch(e){} }
+  /* Google Analytics shop events: the same sender as the catalogue page, which this page never loads.
+     GA is added by Netlify, not in this file: gtag() queues the event until GA has loaded, and does nothing
+     harmful if GA is switched off. No names or phone numbers are sent. */
+  function mfg(n,p){try{window.dataLayer=window.dataLayer||[];if(typeof window.gtag!=='function'){window.gtag=function(){window.dataLayer.push(arguments);};}window.gtag('event',n,p);}catch(e){}}
+  if (!window.mfg) window.mfg = mfg;
+  function track(ev, p){ try { window.mfg(ev, p || {}); } catch(e){} }
 
   // ---------------------------------------------------------- pricing (mirrors the database)
   function quote(){

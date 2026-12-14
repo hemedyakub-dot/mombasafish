@@ -371,6 +371,9 @@
   function kg(n){ return Number(n).toLocaleString('en-KE', {maximumFractionDigits: 2}) + ' kg'; }
   function photo(u){ return (u || '').replace(/^https:\/\/(www\.)?mombasafish\.com/, ''); }
   function byId(id){ for (var i = 0; i < products.length; i++) if (products[i].id === id) return products[i]; return null; }
+  /* Google Analytics events, the same sender as the shop pages. GA is added by Netlify, not in this file:
+     gtag() queues the event until GA has loaded, and does nothing harmful if GA is switched off. No names or phone numbers are sent. */
+  function mfg(n,p){try{window.dataLayer=window.dataLayer||[];if(typeof window.gtag!=='function'){window.gtag=function(){window.dataLayer.push(arguments);};}window.gtag('event',n,p);}catch(e){}}
 
   function rpc(fn, body){
     return fetch(SB + '/rest/v1/rpc/' + fn, {
@@ -390,6 +393,16 @@
     var best = null;
     (p.tiers || []).forEach(function(t){ if (q >= Number(t.min_kg) && (!best || Number(t.min_kg) >= Number(best.min_kg))) best = t; });
     return best ? Number(best.price_per_kg) : null;
+  }
+  // value of a request at listed prices, or null when any line is priced on quotation
+  function listedValue(list){
+    var total = 0;
+    for (var i = 0; i < list.length; i++) {
+      var p = byId(list[i].product_id), q = Number(list[i].kg), pr = p ? priceFor(p, q) : null;
+      if (pr == null) return null;
+      total += pr * q;
+    }
+    return Math.round(total);
   }
   function priceText(p){
     var t = p.tiers || [];
@@ -586,6 +599,9 @@
       $('whForm').hidden = true; $('whOk').hidden = false;
       $('whOk').scrollIntoView({block: 'start', behavior: 'smooth'});
       recentAdd(r.ref, r.token);
+      var ga = {method: 'wholesale_request', request_type: r.kind || payload.kind}, v = listedValue(good);
+      if (v != null) { ga.currency = 'KES'; ga.value = v; }
+      mfg('generate_lead', ga);
     }).catch(function(e){ fail(e.message); });
   }
 
@@ -646,6 +662,7 @@
   Promise.all([rpc('mfm_w_catalogue'), rpc('mfm_w_places_list')]).then(function(r){
     products = r[0] || []; places = r[1] || [];
     renderRange(); renderCounties(); renderLines();
+    mfg('view_item_list', {item_list_name: 'Wholesale'});
   }).catch(function(e){
     $('whRange').innerHTML = '<p class="wh-err">' + esc(e.message) + '</p>';
     fail(e.message);
