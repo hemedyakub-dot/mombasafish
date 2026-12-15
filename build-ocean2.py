@@ -25,7 +25,7 @@ def head(title,desc,url,img,ld=None,up="",on=""):
      '<link rel="icon" href="%simages/logo.jpg">'%up,'<link rel="stylesheet" href="%sstyle.css?v=20261213">'%up]
     for x in (ld or []): h.append('<script type="application/ld+json">%s</script>'%json.dumps(x,ensure_ascii=False))
     h+=['</head>','<body class="oe">',
-     '<div class="annc">Fresh catch daily · Order on WhatsApp <a href="https://wa.me/254787668888">0787 668 888</a> · Pay with M-Pesa</div>',
+     '<div class="annc">Fresh catch daily · Order on WhatsApp <a href="https://wa.me/254113286336">0113 286 336</a> · Pay with M-Pesa</div>',
      '<header class="hdr">',
      '  <a class="logo" href="%sindex.html"><img src="%simages/logo.jpg" alt="MombasaFish logo" width="34" height="34" style="width:34px;height:34px;border-radius:8px;object-fit:cover"><span class="wm">Mombasa<em>Fish</em></span></a>'%(up,up),
      '  <nav class="nav">']+['    <a href="%s%s"%s>%s</a>'%(up,u,' class="on"' if u==on else '',t) for u,t in NAV]+['  </nav>','</header>','']
@@ -34,10 +34,10 @@ def foot(up=""):
     return ['<footer>','  <div class="cols">',
      '    <div><h2>Ocean Explorers</h2><a href="%socean.html">Start here</a><a href="%socean/creatures.html">Marine creatures</a><a href="%socean/classroom.html">Ocean classroom</a><a href="%socean/quiz.html">Quiz &amp; certificate</a><a href="%socean/teachers.html">Parents &amp; teachers</a></div>'%(up,up,up,up,up),
      '    <div><h2>MombasaFish</h2><a href="%sindex.html">Home</a><a href="%scatalogue.html">Shop</a><a href="%sshimoni.html">Why Shimoni</a><a href="%spolicies.html">Policies &amp; privacy</a></div>'%(up,up,up,up),
-     '    <div><h2>Contact</h2><a href="https://wa.me/254787668888">WhatsApp: 0787 668 888</a><a href="mailto:mombasafish@gmail.com">mombasafish@gmail.com</a></div>',
+     '    <div><h2>Contact</h2><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="mailto:mombasafish@gmail.com">mombasafish@gmail.com</a></div>',
      '  </div>',
      '  <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Ocean Explorers is free to use, in class or at home.<br>© 2026 MombasaFish</p>',
-     '</footer>','','<script src="%sui.js?v=20261213" defer></script>'%up,
+     '</footer>','','<script src="%sui.js?v=20261215" defer></script>'%up,
      '<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}\'></script><!-- End Cloudflare Web Analytics -->',
      '</body>','</html>']
 
@@ -176,7 +176,7 @@ p+=['<div class="wrap">',
  '    <h2>How to use this with a class</h2>',
  '    <p><b>Print it.</b> Every page here prints cleanly in black and white. Use your browser\'s print function; the navigation and buttons drop away automatically.</p>',
  '    <p><b>No accounts, no data.</b> Pupils do not sign in. The quiz score and the certificate name stay in the browser and are gone when the tab closes. Nothing about a child reaches us or anyone else.</p>',
- '    <p><b>Corrections welcome.</b> If you are a teacher or a marine scientist and you find something wrong here, please tell us on <a href="https://wa.me/254787668888">WhatsApp</a> and we will fix it. Accuracy matters more to us than looking clever.</p>',
+ '    <p><b>Corrections welcome.</b> If you are a teacher or a marine scientist and you find something wrong here, please tell us on <a href="https://wa.me/254113286336">WhatsApp</a> and we will fix it. Accuracy matters more to us than looking clever.</p>',
  '  </div>','',
  '  <p style="margin-top:1.6rem"><a class="oebtn" href="../ocean.html">← Back to Ocean Explorers</a> <a class="oebtn hot" href="quiz.html">The quiz</a></p>',
  '</section>','</div>','']+foot("../")

@@ -84,7 +84,7 @@
 </style>
 </head>
 <body>
-<div class="annc">Wholesale · Questions? <a href="https://wa.me/254787668888">0787 668 888</a> · We reply the same day</div>
+<div class="annc">Wholesale · Questions? <a href="https://wa.me/254113286336">0113 286 336</a> · We reply the same day</div>
 <header class="hdr">
   <a class="logo" href="/"><img src="/images/logo.jpg" alt="MombasaFish logo" width="34" height="34" style="width:34px;height:34px;border-radius:8px;object-fit:cover"><span class="wm">Mombasa<em>Fish</em></span></a>
   <nav class="nav">
@@ -101,7 +101,7 @@
 </main>
 
 <footer>
-  <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Connecting the coast to every market<br>WhatsApp 0787 668 888 · mombasafish@gmail.com</p>
+  <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Connecting the coast to every market<br>WhatsApp 0113 286 336 · mombasafish@gmail.com</p>
 </footer>
 
 <script src="/kmap.js?v=1"></script>
@@ -110,7 +110,7 @@
   'use strict';
   var SB = 'https://tcpqbrchpxpshmqprbkv.supabase.co';
   var KEY = 'sb_publishable_7YLqP3JMq8AFZQl4XF--bw_itOMj1gA';
-  var WA = '254787668888', TILL = '4515459', TILL_NAME = 'Hemed Yakub Hanzuan';
+  var WA = '254113286336', TILL = '4515459', TILL_NAME = 'Hemed Yakub Hanzuan';
   var POLL_MS = 30000;
   var STEPS = ['Order received','Order confirmed','Production assigned','Processing and drying','Quality verification',
                'Weighed and packaged','Awaiting dispatch','Dispatched from Shimoni','In transit','Delivered'];
@@ -237,7 +237,7 @@
       if (o.payment_status !== 'paid') {
         h += '<div class="wt-pay"><p><b>How to pay</b></p><p>Lipa na M-Pesa · Buy Goods Till</p><p class="till">' + TILL + '</p>' +
           '<p>' + TILL_NAME + ' · Amount ' + kes(q.total_kes) + (o.payment_status === 'part_paid' ? ' (part already received)' : '') + '</p>' +
-          '<p class="wh-hint">Then send the M-Pesa message with your reference ' + esc(o.ref) + ' to WhatsApp 0787 668 888. Payment shows here once we confirm it.</p></div>';
+          '<p class="wh-hint">Then send the M-Pesa message with your reference ' + esc(o.ref) + ' to WhatsApp 0113 286 336. Payment shows here once we confirm it.</p></div>';
       }
     } else if (q.status === 'declined') {
       h += '<p><b>You declined this quotation.</b> Message us if you would like another.</p>';
@@ -378,6 +378,6 @@
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(); });
 })();
 </script>
-<script src="/ui.js?v=20261213" defer></script>
+<script src="/ui.js?v=20261215" defer></script>
 </body>
 </html>

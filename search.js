@@ -60,7 +60,7 @@
     if(q&&shown===0){
       if(!none){
         none=document.createElement('p'); none.id='srchnone'; none.className='srch-none';
-        none.innerHTML='No products match that search. Try a Swahili name like <b>jodari</b> or <b>pweza</b> — or <a href="https://wa.me/254787668888">ask us on WhatsApp</a>.';
+        none.innerHTML='No products match that search. Try a Swahili name like <b>jodari</b> or <b>pweza</b> — or <a href="https://wa.me/254113286336">ask us on WhatsApp</a>.';
         document.querySelector('.wrap section').appendChild(none);
       }
       none.style.display='block';

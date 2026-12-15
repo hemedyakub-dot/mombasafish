@@ -94,7 +94,7 @@ def build(p):
       '<link rel="stylesheet" href="../style.css?v=20261213">']
     for l in lds: h.append('<script type="application/ld+json">%s</script>'%json.dumps(l,ensure_ascii=False))
     h+=['</head>','<body>',
-      '<div class="annc">Fresh catch daily · Order on WhatsApp <a href="https://wa.me/254787668888">0787 668 888</a> · Pay with M-Pesa</div>',
+      '<div class="annc">Fresh catch daily · Order on WhatsApp <a href="https://wa.me/254113286336">0113 286 336</a> · Pay with M-Pesa</div>',
       '<header class="hdr">',
       '  <a class="logo" href="../index.html"><img src="../images/logo.jpg" alt="MombasaFish logo" width="34" height="34" fetchpriority="high" style="width:34px;height:34px;border-radius:8px;object-fit:cover"><span class="wm">Mombasa<em>Fish</em></span></a>',
       '  <nav class="nav">'] + ['    <a href="%s">%s</a>'%(u,t) for u,t in NAV] + ['  </nav>','</header>','',
@@ -154,12 +154,12 @@ def build(p):
         '</div>','',
         '<footer>','  <div class="cols">',
         '    <div><h4>Pages</h4><a href="../index.html">Home</a><a href="../catalogue.html">Shop</a><a href="../fishguide.html">Fish Guide</a><a href="../track.html">Track Order</a><a href="../blog.html">Blog</a></div>',
-        '    <div><h4>Contact</h4><a href="https://wa.me/254787668888">WhatsApp: 0787 668 888</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><a href="../policies.html">Policies &amp; privacy</a><p style="font-size:.82rem;margin-top:.4rem">Payment: M-Pesa</p></div>',
+        '    <div><h4>Contact</h4><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><a href="../policies.html">Policies &amp; privacy</a><p style="font-size:.82rem;margin-top:.4rem">Payment: M-Pesa</p></div>',
         '    <div><h4>Follow us</h4><div class="social"><a href="https://web.facebook.com/mombasafishmarket">Facebook</a><a href="https://instagram.com/mombasafishmarket">Instagram</a><a href="https://youtube.com/mombasafish">YouTube</a><a href="https://tiktok.com/@mombasafish">TikTok</a><a href="https://x.com/mombasa_fish">X</a></div></div>',
         '  </div>',
         '  <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Quality · Delivery · Freshness · Traceable to the Source<br>© 2026 MombasaFish</p>',
         '</footer>','',
-        '<script src="../ui.js?v=20261213" defer></script>','<script src="../product.js" defer></script>',
+        '<script src="../ui.js?v=20261215" defer></script>','<script src="../product.js" defer></script>',
         '<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}\'></script><!-- End Cloudflare Web Analytics -->',
         '</body>','</html>']
     return "\n".join(x for x in h if x is not None)

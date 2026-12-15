@@ -106,7 +106,7 @@ p=['<!DOCTYPE html>','<html lang="en">','<head>','<meta charset="UTF-8">', '<sty
  '<script type="application/ld+json">%s</script>'%json.dumps(faq,ensure_ascii=False),
  '<script type="application/ld+json">%s</script>'%json.dumps(crumb,ensure_ascii=False),
  '</head>','<body>',
- '<div class="annc">Fresh catch daily · Order on WhatsApp <a href="https://wa.me/254787668888">0787 668 888</a> · Pay with M-Pesa</div>',
+ '<div class="annc">Fresh catch daily · Order on WhatsApp <a href="https://wa.me/254113286336">0113 286 336</a> · Pay with M-Pesa</div>',
  '<header class="hdr">',
  '  <a class="logo" href="index.html"><img src="images/logo.jpg" alt="MombasaFish logo" width="34" height="34" style="width:34px;height:34px;border-radius:8px;object-fit:cover"><span class="wm">Mombasa<em>Fish</em></span></a>',
  '  <nav class="nav">']+['    <a href="%s"%s>%s</a>'%(u,' class="on"' if u=="ask.html" else '',t) for u,t in NAV]+[
@@ -128,11 +128,11 @@ for q in Q:
     for f in q['fish']:
         p.append('      <a class="rcard" href="fish/%s.html"><img src="images/%s" alt="" loading="lazy" width="400" height="400"><span class="rn">%s</span><span class="rp">See this →</span></a>'%(f,IMG.get(f,"changu.jpg"),e(NAME.get(f,f))))
     p+=['    </div>','  </div>','']
-p+=['  <p class="askmore">Not answered here? Message us on <a href="https://wa.me/254787668888">WhatsApp</a> — a person replies, usually within the hour. Or browse the <a href="fishguide.html">Fish Guide</a> for flavour, firmness and oil on every species.</p>',
+p+=['  <p class="askmore">Not answered here? Message us on <a href="https://wa.me/254113286336">WhatsApp</a> — a person replies, usually within the hour. Or browse the <a href="fishguide.html">Fish Guide</a> for flavour, firmness and oil on every species.</p>',
  '</section>','</div>','',
  '<footer>','  <div class="cols">',
  '    <div><h2>Pages</h2><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="ask.html">Ask</a><a href="recipes.html">Recipes</a><a href="wholesale.html">Wholesale</a></div>',
- '    <div><h2>Contact</h2><a href="https://wa.me/254787668888">WhatsApp: 0787 668 888</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><a href="policies.html">Policies &amp; privacy</a></div>',
+ '    <div><h2>Contact</h2><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><a href="policies.html">Policies &amp; privacy</a></div>',
  '    <div><h2>Follow us</h2><div class="social"><a href="https://web.facebook.com/mombasafishmarket">Facebook</a><a href="https://instagram.com/mombasafishmarket">Instagram</a><a href="https://youtube.com/mombasafish">YouTube</a><a href="https://tiktok.com/@mombasafish">TikTok</a><a href="https://x.com/mombasa_fish">X</a></div></div>',
  '  </div>',
  '  <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Quality · Delivery · Freshness · Traceable to the Source<br>© 2026 MombasaFish</p>',
@@ -149,7 +149,7 @@ p+=['  <p class="askmore">Not answered here? Message us on <a href="https://wa.m
  '  });});',
  '})();',
  '</script>',
- '<script src="search.js" defer></script>','<script src="ui.js?v=20261213" defer></script>',
+ '<script src="search.js" defer></script>','<script src="ui.js?v=20261215" defer></script>',
  '<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}\'></script><!-- End Cloudflare Web Analytics -->',
  '</body>','</html>']
 open("ask.html","w",encoding="utf-8").write("\n".join(p))

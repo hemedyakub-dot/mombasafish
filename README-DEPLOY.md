@@ -26,7 +26,7 @@ When you buy the domain later: Netlify → Domain management → add it. Nothing
 
 ## Decisions baked in (change if wrong)
 
-- **WhatsApp number: 254 787 668 888** — taken from the live tracker. (Shopify billing shows 0784 531 048 — confirm which is the business line. To change: search-replace `254787668888` across the HTML files.)
+- **WhatsApp number: 254 113 286 336** — taken from the live tracker. (Shopify billing shows 0784 531 048 — confirm which is the business line. To change: search-replace `254113286336` across the HTML files.)
 - Stage labels assumed: 1 Imepokelewa · 2 Inaandaliwa · 3 Imetumwa · 4 Imefika · −1 Imesitishwa. Confirm-receipt button shows at stage 3.
 - "Tip" product excluded from catalogue.
 - Products without photos (Simusimu, Songoro, Sulisuli Kipanga, Una, Uwono, Mwani ×2, Unga wa Mwani, Asali) show a styled placeholder — swap in `<img>` tags when photos exist.
