@@ -1,0 +1,17 @@
+{
+ "_note": "Extra traceability facts for the Traceability Passport on product pages. Only add what we have published or can stand behind; anything missing falls back to the product page's own 'At a glance' table. Edit, then run build-site.py.",
+ "species": {
+  "ngisi": {"gear": "Ring nets, set at night by crews in open wooden boats", "habitat": "Open water beyond the reef", "source": "blog/night-squid-fishing-shimoni.html"},
+  "uwono": {"gear": "Handlines and small nets from open wooden boats", "habitat": "Open water (pelagic)", "source": "blog/uwono-anchovies-shimoni-journey.html"},
+  "red-snapper": {"gear": "Handline and small nets from open wooden boats", "habitat": "Pemba Channel", "source": "blog/red-snapper-guide.html"},
+  "tafi": {"habitat": "Reef", "source": "blog/tafi-charcoal-grill.html"},
+  "pweza": {"habitat": "Reef", "scientific": "Octopus cyanea", "source": "blog/octopus-pweza-guide.html"},
+  "chaza": {"gear": "Gathered by hand at low tide", "habitat": "Rock shelves of the south coast", "source": "blog/open-and-grill-oysters-chaza.html"}
+ },
+ "landing_sites": ["Shimoni", "Mwazaro", "Kibuyuni"],
+ "monsoon": {
+  "source": "blog/kaskazi-kusi-tides-shimoni.html",
+  "kaskazi": {"months": [11, 12, 1, 2, 3], "en": "Kaskazi (north-east monsoon): a calmer sea, and boats reach a wider range of fishing grounds.", "sw": "Kaskazi: bahari tulivu zaidi, na mashua hufika maeneo mengi zaidi ya uvuvi."},
+  "kusi": {"months": [4, 5, 6, 7, 8, 9, 10], "en": "Kusi (south-east monsoon): a rougher sea, so small boats go out less and some days not at all.", "sw": "Kusi: bahari chafu zaidi, kwa hiyo mashua ndogo hutoka mara chache, na siku nyingine hazitoki kabisa."}
+ }
+}

@@ -31,7 +31,10 @@
   /* ui.js lives at the site root, so build the link from its own address:
      works on /, /blog/, /fish/, /recipes/ and any deeper page */
   var cs=document.currentScript, root=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/';
-  foot.innerHTML='<a href="https://wa.me/254113286336">WhatsApp 0113 286 336</a> · <a href="'+root+'policies.html">Policies</a><br>Quality · Delivery · Freshness · Traceable to the Source';
+  /* contact details come from site-config.js (data/site.json); the fallback keeps the menu usable if it fails to load */
+  var C=window.siteConfig||{whatsapp:{intl:'254113286336',display:'0113 286 336'},call:{intl:'254787668888',display:'0787 668 888'}};
+  foot.innerHTML='<a href="https://wa.me/'+C.whatsapp.intl+'">WhatsApp '+C.whatsapp.display+'</a> · <a href="tel:+'+C.call.intl+'">Call '+C.call.display+'</a>'
+    +'<br>'+(C.email?'<a href="mailto:'+C.email+'">'+C.email+'</a> · ':'')+'<a href="'+root+'policies.html">Policies</a><br>Quality · Delivery · Freshness · Traceable to the Source';
   wrap.appendChild(foot);
   document.body.appendChild(wrap);
 
@@ -135,7 +138,7 @@
   logo.setAttribute('role','button');
   logo.setAttribute('aria-expanded','false');
   logo.setAttribute('aria-controls','mainnav');
-  logo.setAttribute('aria-label','Open menu');
+  logo.setAttribute('aria-label','MombasaFish menu');
   logo.setAttribute('tabindex','0');
   var caret=document.createElement('span');
   caret.className='caret';
@@ -147,7 +150,7 @@
   function setOpen(open){
     wrap.classList.toggle('open',open);
     logo.setAttribute('aria-expanded',String(open));
-    logo.setAttribute('aria-label',open?'Close menu':'Open menu');
+    logo.setAttribute('aria-label',open?'MombasaFish close menu':'MombasaFish menu');
     var w=logo.querySelector('.mword'); if(w) w.textContent=open?'Close':'Menu';
     document.body.style.overflow=open?'hidden':'';
     document.documentElement.classList.toggle('mfmenu',open);
@@ -227,7 +230,7 @@
    ============================================================ */
 (function () {
   if (document.querySelector('.mfwa')) return;
-  var WA = '254113286336';
+  var WA = ((window.siteConfig && window.siteConfig.whatsapp.intl) || '254113286336');
   var path = location.pathname;
 
   var msg = 'Hello MombasaFish, I have a question.';
@@ -294,7 +297,7 @@
     var q = new URLSearchParams(location.search);
     var bits = [];
 
-    var src = q.get('utm_source') || q.get('source');
+    var src = q.get('utm_source') || q.get('source') || q.get('src');
     var med = q.get('utm_medium');
     var cmp = q.get('utm_campaign') || q.get('cmp');
     var fb  = q.get('fbclid');
@@ -322,8 +325,72 @@
     if (!bits.length && app) bits.push(app + '/app');
     if (!bits.length) bits.push('direct');
     if (cmp) bits.push('cmp:' + cmp);
+    if (q.get('live') === '1') bits.push('live');
+    if (q.get('catch')) bits.push('catch:' + q.get('catch').slice(0, 20));
 
     sessionStorage.setItem('mf_src', bits.join(' ').slice(0, 80));
     sessionStorage.setItem('mf_land', location.pathname.slice(0, 60));
   } catch (e) { /* private mode — no attribution, no harm */ }
+})();
+
+/* ============================================================
+   Video and livestream links: mombasafish.com/?catch=nguru&src=tiktok
+   land on the Shop page with that product marked (shop.js). The visit
+   source above is recorded first, so nothing is lost by moving.
+   ============================================================ */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (!q.get('catch') || document.getElementById('shopbar')) return;
+    if (/\/(fish|blog|recipes|ocean)\//.test(location.pathname)) return;   /* a product or article page stays put */
+    location.replace(location.pathname.replace(/[^\/]*$/, '') + 'catalogue.html' + location.search);
+  } catch (e) {}
+})();
+
+/* ============================================================
+   Traceability passport: mark this month on the monsoon bar
+   (kaskazi Nov–Mar, kusi Apr–Oct; months come from data/trace.json)
+   ============================================================ */
+(function () {
+  var m = new Date().getMonth() + 1;
+  [].forEach.call(document.querySelectorAll('.mfseason'), function (s) {
+    var cell = s.querySelector('[data-m="' + m + '"]'); if (!cell) return;
+    cell.classList.add('now');
+    var ka = cell.classList.contains('ka');
+    var p = s.querySelector('.msnow');
+    if (p) p.textContent = 'This month: ' + (ka ? s.getAttribute('data-ka') : s.getAttribute('data-ku'));
+  });
+})();
+
+/* ============================================================
+   "From today's landing" ribbon on the home, Shop and Why Shimoni pages.
+   Reads data/landing.json (edit it on GitHub; no build needed). It only shows
+   when switched on and dated today or yesterday (Nairobi), so an old landing
+   never shows as today's.
+   ============================================================ */
+(function () {
+  var p = location.pathname;
+  if (!/(^\/$|\/index(\.html)?$|\/catalogue(\.html)?$|\/shimoni(\.html)?$)/.test(p)) return;
+  var cs = document.querySelector('script[src*="ui.js"]'), root = cs ? cs.src.replace(/[^\/]*$/, '') : '/';
+  fetch(root + 'data/landing.json', {cache: 'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.show || !d.date) return;
+    var today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);   /* Africa/Nairobi, UTC+3 */
+    var age = (Date.parse(today) - Date.parse(d.date)) / 864e5;
+    if (!(age >= 0 && age <= 1)) return;
+    var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+    var when = age === 0 ? 'Today' : 'Yesterday';
+    var bits = [];
+    if (d.highlights && d.highlights.length) bits.push('<b>' + esc(d.highlights.join(' · ')) + '</b>');
+    if (d.notice) bits.push(esc(d.notice));
+    if (d.rider_cutoff) bits.push('Mombasa rider orders by ' + esc(d.rider_cutoff));
+    var el = document.createElement('div');
+    el.className = 'mflanding'; el.setAttribute('role', 'status');
+    el.innerHTML = '<span class="mfl-k">' + when + '\u2019s landing' + (d.landing ? ' · ' + esc(d.landing) : '') + '</span> ' + bits.join(' <span aria-hidden="true">·</span> ');
+    var st = document.createElement('style');
+    st.textContent = '.mflanding{background:#e6f3ef;color:var(--ink,#0b2e31);font-size:.82rem;line-height:1.4;padding:.55rem 1rem;text-align:center;border-bottom:1px solid var(--line,#ddd)}'
+      + '.mflanding .mfl-k{font-family:var(--font-mono,monospace);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--deep,#07474c);margin-right:.35rem}';
+    document.head.appendChild(st);
+    var hdr = document.querySelector('.hdr');
+    if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(el, hdr.nextSibling); else document.body.insertBefore(el, document.body.firstChild);
+  }).catch(function () {});
 })();

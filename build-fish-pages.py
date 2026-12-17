@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Generate /fish/<slug>.html product pages from catalogue + fish guide + content file."""
+"""LEGACY — do not run as-is. It reads /tmp/products.json (no longer kept) and would
+overwrite the fish pages without Babu, the quality-check section or later edits.
+Prices, Swahili names and descriptions now come from data/products.json and are written
+into the existing pages by build-site.py. New fish pages: copy a close existing page."""
 import json, re, os, html, importlib.util, datetime
 
 spec=importlib.util.spec_from_file_location("c","build-fish-content.py")

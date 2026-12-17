@@ -30,7 +30,12 @@
 
   function open(){bar.classList.add('open');input.focus();}
   function close(){bar.classList.remove('open');input.value='';if(isShop)run('');}
-  btn.addEventListener('click',function(){bar.classList.contains('open')?close():open();});
+  /* the Shop page has its own sticky search & filter bar (shop.js): use that one there */
+  var shopBar=document.getElementById('shopbar');
+  btn.addEventListener('click',function(){
+    if(shopBar&&window.mfShopSearch){ window.mfShopSearch(''); return; }
+    bar.classList.contains('open')?close():open();
+  });
   document.getElementById('srchx').addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bar.classList.contains('open'))close();});
 
@@ -60,7 +65,7 @@
     if(q&&shown===0){
       if(!none){
         none=document.createElement('p'); none.id='srchnone'; none.className='srch-none';
-        none.innerHTML='No products match that search. Try a Swahili name like <b>jodari</b> or <b>pweza</b> — or <a href="https://wa.me/254113286336">ask us on WhatsApp</a>.';
+        none.innerHTML='No products match that search. Try a Swahili name like <b>jodari</b> or <b>pweza</b> — or <a href="'+((window.siteConfig&&window.siteConfig.waLink)?window.siteConfig.waLink():'https://wa.me/254113286336')+'">ask us on WhatsApp</a>.';
         document.querySelector('.wrap section').appendChild(none);
       }
       none.style.display='block';
@@ -79,7 +84,7 @@
 
   // apply ?q= on load (arriving from another page)
   var m=location.search.match(/[?&]q=([^&]*)/);
-  if(m&&isShop){
+  if(m&&isShop&&!shopBar){
     var q=decodeURIComponent(m[1].replace(/\+/g,' '));
     open(); input.value=q; run(q);
   }

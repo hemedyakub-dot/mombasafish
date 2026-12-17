@@ -287,6 +287,13 @@ def main():
     if dry:
         print("OK (dry run): blog/%s.html, %d words, section %s" % (post["id"], wordcount(post["body_html"]), post["section"]))
         return
+    # shared banner, menu, footer and contact details from data/site.json (mf_site.py)
+    try:
+        import mf_site
+        page = mf_site.apply_shell(page, "blog/%s.html" % post["id"])
+        index = mf_site.apply_shell(index, "blog.html")
+    except Exception as ex:   # never block a post over the shell; build-site.py fixes it on its next run
+        print("note: shared shell not applied (%s)" % ex)
     open(p("blog", post["id"] + ".html"), "w", encoding="utf-8").write(page)
     open(p("blog.html"), "w", encoding="utf-8").write(index)
     open(p("sitemap.xml"), "w", encoding="utf-8").write(sitemap)
@@ -298,6 +305,11 @@ if __name__ == "__main__":
     # keep Babu Samaki's knowledge file (babu-knowledge.json, read by the babu-ask edge function) in step with the posts
     try:
         import subprocess as _sp, sys as _sys
-        _sp.run([_sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-babu-knowledge.py")], check=False)
+        _here = os.path.dirname(os.path.abspath(__file__))
+        if "--dry-run" not in _sys.argv and os.path.exists(os.path.join(_here, "build-site.py")):
+            # share picture, WebP images, breadcrumbs, sitemap and Babu's knowledge file for the new post
+            _sp.run([_sys.executable, os.path.join(_here, "build-site.py")], cwd=_here, check=False)
+        else:
+            _sp.run([_sys.executable, os.path.join(_here, "build-babu-knowledge.py")], check=False)
     except Exception as _e:
         print("babu-knowledge.json not rebuilt:", _e)
