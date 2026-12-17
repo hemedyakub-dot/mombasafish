@@ -287,6 +287,13 @@ def main():
     if dry:
         print("OK (dry run): blog/%s.html, %d words, section %s" % (post["id"], wordcount(post["body_html"]), post["section"]))
         return
+    # shared banner, menu, footer and contact details from data/site.json (mf_site.py)
+    try:
+        import mf_site
+        page = mf_site.apply_shell(page, "blog/%s.html" % post["id"])
+        index = mf_site.apply_shell(index, "blog.html")
+    except Exception as ex:   # never block a post over the shell; build-site.py fixes it on its next run
+        print("note: shared shell not applied (%s)" % ex)
     open(p("blog", post["id"] + ".html"), "w", encoding="utf-8").write(page)
     open(p("blog.html"), "w", encoding="utf-8").write(index)
     open(p("sitemap.xml"), "w", encoding="utf-8").write(sitemap)

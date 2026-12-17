@@ -31,7 +31,9 @@
   /* ui.js lives at the site root, so build the link from its own address:
      works on /, /blog/, /fish/, /recipes/ and any deeper page */
   var cs=document.currentScript, root=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/';
-  foot.innerHTML='<a href="https://wa.me/254113286336">WhatsApp 0113 286 336</a> · <a href="'+root+'policies.html">Policies</a><br>Quality · Delivery · Freshness · Traceable to the Source';
+  var C=window.siteConfig||{whatsapp:{intl:'254113286336',display:'0113 286 336'},call:{intl:'254787668888',display:'0787 668 888'},email:'mombasafish@gmail.com'};
+  foot.innerHTML='<a href="https://wa.me/'+C.whatsapp.intl+'">WhatsApp '+C.whatsapp.display+'</a> · <a href="tel:+'+C.call.intl+'">Call '+C.call.display+'</a>'
+    +'<br><a href="mailto:'+C.email+'">'+C.email+'</a> · <a href="'+root+'policies.html">Policies</a><br>Quality · Delivery · Freshness · Traceable to the Source';
   wrap.appendChild(foot);
   document.body.appendChild(wrap);
 
@@ -227,7 +229,7 @@
    ============================================================ */
 (function () {
   if (document.querySelector('.mfwa')) return;
-  var WA = '254113286336';
+  var WA = ((window.siteConfig && window.siteConfig.whatsapp.intl) || '254113286336');
   var path = location.pathname;
 
   var msg = 'Hello MombasaFish, I have a question.';

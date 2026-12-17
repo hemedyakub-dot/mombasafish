@@ -27,6 +27,7 @@
 <script>(function(d){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.mfMotion){d.classList.remove('motion');d.classList.add('mo-static')}},2500)}}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","Store"],"@id":"https://mombasafish.com/#business","name":"MombasaFish","alternateName":"Mombasa Fish Market","description":"Fresh Indian Ocean seafood from the small-boat fishermen of Shimoni, delivered cold-chain across Kenya. Order on WhatsApp, pay with M-Pesa.","url":"https://mombasafish.com/","logo":"https://mombasafish.com/images/logo.jpg","image":"https://mombasafish.com/images/hero-sunset.jpg","telephone":"+254787668888","email":"mombasafish@gmail.com","priceRange":"KES 40 - KES 6000","currenciesAccepted":"KES","paymentAccepted":"M-Pesa, Cash","address":{"@type":"PostalAddress","addressLocality":"Mombasa","addressRegion":"Mombasa County","addressCountry":"KE"},"geo":{"@type":"GeoCoordinates","latitude":-4.0543525,"longitude":39.6656239},"hasMap":"https://maps.app.goo.gl/NTLTpW95RUBnPDsh9","areaServed":{"@type":"Country","name":"Kenya"},"sameAs":["https://web.facebook.com/mombasafishmarket","https://instagram.com/mombasafishmarket","https://youtube.com/mombasafish","https://tiktok.com/@mombasafish","https://x.com/mombasa_fish"],"makesOffer":{"@type":"Offer","itemOffered":{"@type":"Product","name":"Fresh Indian Ocean seafood","category":"Seafood","description":"Fresh fish, prawns, shellfish, dried seafood, sea moss and mangrove honey from the Indian Ocean.","image":"https://mombasafish.com/images/jodari.jpg","brand":{"@type":"Brand","name":"MombasaFish"},"offers":{"@type":"AggregateOffer","priceCurrency":"KES","lowPrice":"40","highPrice":"6000","offerCount":"42","availability":"https://schema.org/InStock","seller":{"@id":"https://mombasafish.com/#business"}}}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do you deliver?","acceptedAnswer":{"@type":"Answer","text":"Countrywide, anywhere in Kenya. Mombasa by rider the same day; everywhere else by express courier or bus in an EPS cooler packed with ice. The cold chain is unbroken from Shimoni to your door, and holds for up to 72 hours in transit. Routes further inland take longer — we tell you the realistic time before you pay."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"M-Pesa. Send your order on WhatsApp, we confirm the total — fish, cooler box, and transport — then you pay. Box and transport are charged at cost."}},{"@type":"Question","name":"Is the fish really fresh?","acceptedAnswer":{"@type":"Answer","text":"When the Shimoni boats come in, we buy the catch the same day — directly from the fishermen, no middlemen. It is cleaned, iced, and packed within hours, not days."}},{"@type":"Question","name":"How can I track my order?","acceptedAnswer":{"@type":"Answer","text":"Every order gets an order number and tracking code on your WhatsApp receipt. Enter both on the tracking page to see exactly where your catch is."}},{"@type":"Question","name":"Can you clean and cut the fish for me?","acceptedAnswer":{"@type":"Answer","text":"Yes — every fish is cleaned to your preference: scaled, gutted, filleted, steaked, or left whole. Just say how you want it in your WhatsApp order."}}]}</script>
+<script src="site-config.js?v=575db622"></script>
 </head>
 <body>
 
@@ -119,7 +120,7 @@
   <div class="tiles">
     <a class="tile" href="catalogue.html#boxes">
       <img src="images/nguru.jpg" alt="Whole fish" loading="lazy">
-      <span class="tl">Whole Fish<small>17 species — tuna, kingfish, emperor · Samaki Wazima</small></span>
+      <span class="tl">Whole Fish<small><span data-count="whole_fish">19</span> kinds — tuna, kingfish, emperor · Samaki Wazima</small></span>
     </a>
     <a class="tile" href="catalogue.html">
       <img src="images/prawns-jumbo.jpg" alt="Prawns" loading="lazy">
@@ -141,24 +142,24 @@
   <h2 class="sec">Customer <span>favorites</span></h2>
   <p class="sec-sub">The species our customers come back for again and again — reliable, wildly delicious, easy to love.</p>
   <div class="grid">
-    <div class="card">
+    <div class="card" data-product="jodari">
       <div class="im"><img src="images/jodari.jpg" alt="Tuna Fish" loading="lazy" width="640" height="1317"></div>
-      <div class="bd"><h3>Tuna Fish</h3><span class="en">Jodari · Shimoni</span><p class="ds">Deep red, firm, protein-rich. Steaks, grilling, sushi.</p><span class="pr">KES 1,000 / kg</span></div>
+      <div class="bd"><h3><a href="fish/jodari.html">Tuna Fish</a></h3><span class="en">Jodari · Shimoni</span><p class="ds">Deep red, firm, protein-rich. Steaks, grilling, sushi.</p><span class="pr">KES 1,000 / kg</span></div>
     </div>
-    <div class="card">
+    <div class="card" data-product="nguru">
       <div class="im"><img src="images/nguru.jpg" alt="King Fish" loading="lazy"></div>
-      <div class="bd"><h3>King Fish</h3><span class="en">Nguru · Shimoni</span><p class="ds">Firm steak-like flesh. Grilling, frying, biryani.</p><span class="pr">KES 1,200 / kg</span></div>
+      <div class="bd"><h3><a href="fish/nguru.html">King Fish</a></h3><span class="en">Nguru · Shimoni</span><p class="ds">Firm steak-like flesh. Grilling, frying, biryani.</p><span class="pr">KES 1,200 / kg</span></div>
     </div>
-    <div class="card">
+    <div class="card" data-product="pweza">
       <div class="im"><img src="images/pweza.jpg" alt="Octopus" loading="lazy"></div>
-      <div class="bd"><h3>Octopus</h3><span class="en">Pweza · Shimoni</span><p class="ds">Coastal delicacy — famous in coconut sauce.</p><span class="pr">KES 1,000 / kg</span></div>
+      <div class="bd"><h3><a href="fish/pweza.html">Octopus</a></h3><span class="en">Pweza · Shimoni</span><p class="ds">Coastal delicacy — famous in coconut sauce.</p><span class="pr">KES 1,200 / kg</span></div>
     </div>
-    <div class="card">
+    <div class="card" data-product="prawns-jumbo">
       <div class="im"><img src="images/prawns-jumbo.jpg" alt="Prawns Jumbo" loading="lazy"></div>
-      <div class="bd"><h3>Prawns Jumbo</h3><span class="en">2–8 pieces / kg</span><p class="ds">Extra-large and meaty — made for the grill.</p><span class="pr">KES 4,500 / kg · 2 kg batches</span></div>
+      <div class="bd"><h3><a href="fish/prawns-jumbo.html">Prawns Jumbo</a></h3><span class="en">2–8 pieces / kg</span><p class="ds">Extra-large and meaty — made for the grill.</p><span class="pr">KES 4,500 / kg · 2 kg batches</span></div>
     </div>
   </div>
-  <p style="margin-top:1.4rem"><a class="btn btn-coral" href="catalogue.html">See all 41 products</a></p>
+  <p style="margin-top:1.4rem"><a class="btn btn-coral" href="catalogue.html">See all <span data-count="products">54</span> products</a></p>
 </section>
 
 <section>
@@ -190,11 +191,11 @@
 <section>
   <span class="kick">Four simple steps</span>
   <h2 class="sec">How to <span>order</span></h2>
-  <p class="sec-sub">No checkout forms, no cards. You order the way you'd order from a friend.</p>
+  <p class="sec-sub">No card, nothing charged up front. Place the order here or send it on WhatsApp — either way you get an order number straight away.</p>
   <div class="steps">
     <div class="step"><span class="n">01</span><h3>Pick your seafood</h3><p>Browse the <a href="catalogue.html">catalogue</a> and add what you want to your cart — by the kilogram.</p></div>
-    <div class="step"><span class="n">02</span><h3>Check out on WhatsApp</h3><p>Your cart becomes a WhatsApp message, written for you. Just hit send.</p></div>
-    <div class="step"><span class="n">03</span><h3>Pay with M-Pesa</h3><p>We confirm your total — including cooler box and transport at cost — and you pay by M-Pesa.</p></div>
+    <div class="step"><span class="n">02</span><h3>Place your order</h3><p>Fill in your name, phone and county and place it right here — or tap <b>Check out on WhatsApp</b> to send it as a message. Either way you get an order number and tracking code straight away. Nothing is charged.</p></div>
+    <div class="step"><span class="n">03</span><h3>Pay with M-Pesa</h3><p>We reply with what is available and your full total — fish, cooler box and transport at cost — and you pay by M-Pesa only after you have seen it.</p></div>
     <div class="step"><span class="n">04</span><h3>Receive your FishBox</h3><p>Packed on ice in an insulated cooler. <a href="track.html">Track your order</a> to your door.</p></div>
   </div>
 </section>
@@ -291,41 +292,11 @@
 
 <footer>
   <div class="cols">
-    <div>
-      <img src="images/logo.jpg" alt="MombasaFish" loading="lazy" style="width:56px;height:56px;border-radius:12px;object-fit:cover;margin-bottom:.6rem">
-      <h2><span class="wmf">Mombasa<em>Fish</em></span></h2>
-      <p style="font-size:.82rem">We offer fresh fish, prawns, shellfish, dried seafood, sea moss and mangrove honey — landed by the small-boat fishermen of Shimoni and delivered on ice across Kenya.</p>
-    </div>
-    <div>
-      <h2>Pages</h2>
-      <a href="catalogue.html">Shop</a>
-      <a href="coast-naturals.html">Coast Naturals</a>
-      <a href="recipes.html">Recipes</a>
-      <a href="ask.html">Ask the fishmonger</a>
-      <a href="fishguide.html">Fish Guide</a>
-      <a href="shimoni.html">Why Shimoni</a>
-      <a href="ocean.html">Ocean Explorers</a>
-      <a href="wholesale.html">Wholesale &amp; trade</a>
-      <a href="track.html">Track Order</a>
-      <a href="blog.html">Blog</a>
-      <a href="about.html">About</a>
-    </div>
-    <div>
-      <h2>Contact</h2>
-      <a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a>
-      <a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><a href="policies.html">Policies &amp; privacy</a>
-      <p style="font-size:.82rem;margin-top:.4rem">Payment: M-Pesa</p>
-    </div>
-    <div>
-      <h2>Follow us</h2>
-      <div class="social">
-        <a href="https://web.facebook.com/mombasafishmarket">Facebook</a>
-        <a href="https://instagram.com/mombasafishmarket">Instagram</a>
-        <a href="https://youtube.com/mombasafish">YouTube</a>
-        <a href="https://tiktok.com/@mombasafish">TikTok</a>
-        <a href="https://x.com/mombasa_fish">X</a>
-      </div>
-    </div>
+    <div><h2>Shop</h2><a href="catalogue.html">Shop</a><a href="coast-naturals.html">Coast Naturals</a><a href="honey.html">Mangrove honey</a><a href="wholesale.html">Wholesale</a><a href="track.html">Track Order</a></div>
+    <div><h2>Learn</h2><a href="fishguide.html">Fish Guide</a><a href="recipes.html">Recipes</a><a href="ask.html">Ask</a><a href="blog.html">Blog</a><a href="coast.html">Ocean Hub</a><a href="ocean.html">Ocean Explorers</a></div>
+    <div><h2>About</h2><a href="about.html">About</a><a href="shimoni.html">Why Shimoni</a><a href="ecosystem.html">Ecosystem</a><a href="policies.html">Policies &amp; privacy</a></div>
+    <div><h2>Contact</h2><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="tel:+254787668888">Call a person: 0787 668 888</a><a href="mailto:mombasafish@gmail.com">mombasafish@gmail.com</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><p style="font-size:.82rem;margin-top:.4rem">We reply on WhatsApp usually within the hour, always the same day.<br>Payment: M-Pesa</p></div>
+    <div><h2>Follow us</h2><div class="social"><a href="https://web.facebook.com/mombasafishmarket">Facebook</a><a href="https://instagram.com/mombasafishmarket">Instagram</a><a href="https://youtube.com/mombasafish">YouTube</a><a href="https://tiktok.com/@mombasafish">TikTok</a><a href="https://x.com/mombasa_fish">X</a></div></div>
   </div>
   <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Quality · Delivery · Freshness · Traceable to the Source<br>© 2026 MombasaFish</p>
 </footer>

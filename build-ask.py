@@ -128,7 +128,7 @@ for q in Q:
     for f in q['fish']:
         p.append('      <a class="rcard" href="fish/%s.html"><img src="images/%s" alt="" loading="lazy" width="400" height="400"><span class="rn">%s</span><span class="rp">See this →</span></a>'%(f,IMG.get(f,"changu.jpg"),e(NAME.get(f,f))))
     p+=['    </div>','  </div>','']
-p+=['  <p class="askmore">Not answered here? Message us on <a href="https://wa.me/254113286336">WhatsApp</a> — a person replies, usually within the hour. Or browse the <a href="fishguide.html">Fish Guide</a> for flavour, firmness and oil on every species.</p>',
+p+=['  <p class="askmore">Not answered here? Message us on <a href="https://wa.me/254113286336">WhatsApp</a> — we reply usually within the hour, always the same day, and you can ask for a person any time. Or browse the <a href="fishguide.html">Fish Guide</a> for flavour, firmness and oil on every species.</p>',
  '</section>','</div>','',
  '<footer>','  <div class="cols">',
  '    <div><h2>Pages</h2><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="ask.html">Ask</a><a href="recipes.html">Recipes</a><a href="wholesale.html">Wholesale</a></div>',

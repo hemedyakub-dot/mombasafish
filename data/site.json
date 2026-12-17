@@ -1,0 +1,38 @@
+{
+  "_note": "Edit this file, then run: python3 build-site.py. It rewrites every page, site-config.js and Babu's knowledge file.",
+  "name": "MombasaFish",
+  "url": "https://mombasafish.com",
+  "whatsapp": {"intl": "254113286336", "display": "0113 286 336", "note": "Orders and questions. An AI assistant answers many messages; ask for a person any time."},
+  "call": {"intl": "254787668888", "display": "0787 668 888", "note": "To talk to a person"},
+  "email": "mombasafish@gmail.com",
+  "maps": {"url": "https://maps.app.goo.gl/NTLTpW95RUBnPDsh9", "label": "Mombasa Fish Shop — Google Maps"},
+  "social": [
+    {"name": "Facebook", "url": "https://web.facebook.com/mombasafishmarket"},
+    {"name": "Instagram", "url": "https://instagram.com/mombasafishmarket"},
+    {"name": "YouTube", "url": "https://youtube.com/mombasafish"},
+    {"name": "TikTok", "url": "https://tiktok.com/@mombasafish"},
+    {"name": "X", "url": "https://x.com/mombasa_fish"}
+  ],
+  "hours": {"reply": "We reply on WhatsApp usually within the hour, always the same day.", "opening": null},
+  "payment": "M-Pesa",
+  "banner": {
+    "default": "Fresh catch daily · Order on WhatsApp {wa} · Pay with M-Pesa",
+    "pages": {
+      "honey.html": "Honey orders · {wa} · Pay by M-Pesa after we confirm",
+      "wholesale.html": "Trade enquiries · {wa} · We reply the same day",
+      "wtrack.html": "Wholesale · Questions? {wa} · We reply the same day"
+    }
+  },
+  "nav": [
+    ["index.html", "Home"], ["catalogue.html", "Shop"], ["coast-naturals.html", "Coast Naturals"],
+    ["fishguide.html", "Fish Guide"], ["ask.html", "Ask"], ["recipes.html", "Recipes"],
+    ["shimoni.html", "Why Shimoni"], ["coast.html", "Ocean Hub"], ["ocean.html", "Ocean Explorers"],
+    ["wholesale.html", "Wholesale"], ["track.html", "Track Order"], ["blog.html", "Blog"],
+    ["about.html", "About"], ["ecosystem.html", "Ecosystem"]
+  ],
+  "footer": {
+    "shop": [["catalogue.html", "Shop"], ["coast-naturals.html", "Coast Naturals"], ["honey.html", "Mangrove honey"], ["wholesale.html", "Wholesale"], ["track.html", "Track Order"]],
+    "learn": [["fishguide.html", "Fish Guide"], ["recipes.html", "Recipes"], ["ask.html", "Ask"], ["blog.html", "Blog"], ["coast.html", "Ocean Hub"], ["ocean.html", "Ocean Explorers"]],
+    "about": [["about.html", "About"], ["shimoni.html", "Why Shimoni"], ["ecosystem.html", "Ecosystem"], ["policies.html", "Policies &amp; privacy"]]
+  }
+}

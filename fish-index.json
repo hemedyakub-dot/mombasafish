@@ -33,6 +33,17 @@
   "desc": "Strong, meaty fish with a rich savoury taste. Frying, charcoal grilling, hearty stews."
  },
  {
+  "slug": "tengesi",
+  "title": "Barracuda",
+  "sub": "Tengesi",
+  "price": 700,
+  "unit": "kg",
+  "img": "tengesi.jpg",
+  "cat": "Whole Fish",
+  "name": "Barracuda (Tengesi)",
+  "desc": "Long, lean hunter with firm white flesh that holds its shape. Thick steaks for the grill, chunks for curry, or fried."
+ },
+ {
   "slug": "mkundaji",
   "title": "Red Mullet",
   "sub": "Mkundaji",
@@ -42,6 +53,17 @@
   "cat": "Whole Fish",
   "name": "Red Mullet (Mkundaji)",
   "desc": "Delicate flesh, subtly sweet flavour. Fry whole, grill, or light coconut sauces."
+ },
+ {
+  "slug": "mkizi",
+  "title": "White Mullet",
+  "sub": "Mkizi",
+  "price": 600,
+  "unit": "kg",
+  "img": "mkizi.jpg",
+  "cat": "Whole Fish",
+  "name": "White Mullet (Mkizi)",
+  "desc": "Silver inshore fish with firm white flesh and a taste of its own — never bland. Fry it whole until the skin crisps, or score it and put it over charcoal."
  },
  {
   "slug": "nguru",
@@ -79,7 +101,7 @@
  {
   "slug": "red-snapper",
   "title": "Red Snapper",
-  "sub": "Premium catch",
+  "sub": "Kiunga",
   "price": 700,
   "unit": "kg",
   "img": "red-snapper.jpg",
@@ -228,7 +250,7 @@
   "img": "fillets.jpg",
   "cat": "Fillets",
   "name": "Red Snapper Fillets — cut from your own fish",
-  "desc": "Prefer to choose your own snapper from the slab? Buy it whole and we'll fillet it for you before it goes on ice — priced by finished fillet weight."
+  "desc": "Prefer to choose your own snapper from the slab? Buy it whole and we fillet it for you before it goes on ice. You pay KES 1,600 per kg of finished fillet, and the fish is included — nothing extra for the whole fish."
  },
  {
   "slug": "prawns-jumbo",
@@ -396,6 +418,17 @@
   "desc": "High in protein, calcium and omega-3, deep concentrated flavour. Fry crispy, boost stews and ugali."
  },
  {
+  "slug": "simusimu-wakavu",
+  "title": "Dried Sardines",
+  "sub": "Simusimu Wakavu",
+  "price": 700,
+  "unit": "kg",
+  "img": "simusimu-wakavu.jpg",
+  "cat": "Dried, Sea Moss &amp; Honey",
+  "name": "Dried Sardines (Simusimu Wakavu)",
+  "desc": "Sun-dried whole sardines — the same small oily fish, concentrated. Deep savoury flavour for stews, ugali and coconut sauces, and they keep for months without a fridge."
+ },
+ {
   "slug": "mwani-mkavu",
   "title": "Dried Sea Moss — Uncleaned",
   "sub": "Mwani Mkavu",
@@ -423,7 +456,7 @@
   "sub": "Unga wa Mwani",
   "price": 2000,
   "unit": "kg",
-  "img": "unga-mwani.jpg",
+  "img": "mwani-msafi.jpg",
   "cat": "Dried, Sea Moss &amp; Honey",
   "name": "Seamoss Powder (Unga wa Mwani)",
   "desc": "Ground fine — a spoonful, no soaking or blending. Smoothies, juices, soups, baking."
@@ -459,28 +492,17 @@
   "img": "kamba-wakavu-2.jpg",
   "cat": "Dried Prawns",
   "name": "Dried Prawns (Kamba Wakavu) — 1 kg",
-  "desc": "The full kilo for households that cook with them often, and for shops and restaurants. Same sun-dried quality, better value."
+  "desc": "The full kilo in one bag, for households that cook with them often and for shops and restaurants. Same sun-dried quality and the same price per kilo as two 500 g packs — one bag instead of two."
  },
  {
-  "slug": "tengesi",
-  "title": "Barracuda",
-  "sub": "Tengesi",
-  "price": 700,
-  "unit": "kg",
-  "img": "tengesi.jpg",
-  "cat": "Whole Fish",
-  "name": "Barracuda (Tengesi)",
-  "desc": "Long, lean hunter with firm white flesh that holds its shape. Thick steaks for the grill, chunks for curry, or fried."
- },
- {
-  "slug": "mkizi",
-  "title": "White Mullet",
-  "sub": "Mkizi",
-  "price": 600,
-  "unit": "kg",
-  "img": "mkizi.jpg",
-  "cat": "Whole Fish",
-  "name": "White Mullet (Mkizi)",
-  "desc": "Silver inshore fish with firm white flesh and a taste of its own — never bland. Fry it whole until the skin crisps, or score it and put it over charcoal."
+  "slug": "kuku-feed",
+  "title": "Chicken & Livestock Feed",
+  "sub": "Chakula cha Kuku na Mifugo · 7 kg sack",
+  "price": 1000,
+  "unit": "pc",
+  "img": "feed-kuku.jpg",
+  "cat": "Animal Feeds",
+  "name": "Chicken & Livestock Feed — dried anchovy, 7 kg sack",
+  "desc": "Whole sun-dried anchovies, heads and all — fish protein for layers, broilers and livestock. A 7 kg sack at KES 1,000 works out at roughly KES 143 a kilo, a fraction of the table-grade price."
  }
 ]

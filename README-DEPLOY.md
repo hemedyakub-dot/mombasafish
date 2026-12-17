@@ -34,3 +34,14 @@ When you buy the domain later: Netlify → Domain management → add it. Nothing
 ## Known dependency to fix later
 
 Product photos load from the **old store's Shopify CDN**. If that store ever closes, images break. Before the Usama situation resolves: download all product photos and commit them to the repo (`images/` folder), then update the `src` URLs.
+
+## Changing prices, numbers or the menu (Dec 2026)
+
+Two files are the only place to change these:
+
+- `data/site.json` — WhatsApp number (0113 286 336), call number (0787 668 888), email, social links, Google Maps, the top banner, the menu and the footer.
+- `data/products.json` — every product's name, Swahili name, price and description.
+
+After editing either one, run `python3 build-site.py`. It rewrites every page (catalogue, home page, Fish Guide, fish pages, Coast Naturals, related cards, Google product data, counts), `site-config.js`, `fish-index.json` and Babu's knowledge file, then checks every internal link. Commit the result. Page scripts read the same settings from `site-config.js` (`window.siteConfig`).
+
+`data/wholesale-snapshot.json` is the copy of the wholesale range the Wholesale page shows when it cannot reach the live system; refresh it when wholesale prices change.

@@ -1,0 +1,806 @@
+{
+ "_note": "Snapshot of the public wholesale catalogue (mfm_w_catalogue / mfm_w_places_list), shown when the live system cannot be reached. Refresh with a new snapshot when wholesale prices change.",
+ "as_of": "2026-12-17",
+ "catalogue": [
+  {
+   "id": 1,
+   "code": "katashingo",
+   "name": "Katashingo (dried anchovies)",
+   "unit": "kg",
+   "tiers": [
+    {
+     "min_kg": 10,
+     "price_per_kg": 550
+    }
+   ],
+   "moq_kg": 10,
+   "sw_name": "Katashingo",
+   "category": "katashingo",
+   "photo_url": "https://mombasafish.com/images/katashingo.jpg",
+   "sort_order": 10,
+   "description": "Sun-dried anchovies prepared by women processors in Shimoni.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 2,
+   "code": "kamba-wakavu",
+   "name": "Dried prawns",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": 10,
+   "sw_name": "Kamba wakavu",
+   "category": "dried",
+   "photo_url": "https://mombasafish.com/images/kamba-wakavu-2.jpg",
+   "sort_order": 20,
+   "description": "Sun-dried prawns from the south coast.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 3,
+   "code": "mwani-msafi",
+   "name": "Dried sea moss, cleaned",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": 10,
+   "sw_name": "Mwani mkavu msafi",
+   "category": "dried",
+   "photo_url": "https://mombasafish.com/images/mwani-msafi.jpg",
+   "sort_order": 30,
+   "description": "Sun-dried sea moss, washed and cleaned.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 4,
+   "code": "mwani-mkavu",
+   "name": "Dried sea moss, uncleaned",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": 10,
+   "sw_name": "Mwani mkavu",
+   "category": "dried",
+   "photo_url": "https://mombasafish.com/images/mwani-mkavu.jpg",
+   "sort_order": 31,
+   "description": "Sun-dried sea moss as harvested.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 5,
+   "code": "changu",
+   "name": "Emperor fish, whole",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": null,
+   "sw_name": "Changu",
+   "category": "fresh",
+   "photo_url": "https://mombasafish.com/images/changu.jpg",
+   "sort_order": 50,
+   "description": "Whole emperor fish landed at Shimoni.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 6,
+   "code": "tafi",
+   "name": "Rabbit fish, whole",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": null,
+   "sw_name": "Tafi",
+   "category": "fresh",
+   "photo_url": "https://mombasafish.com/images/tafi.jpg",
+   "sort_order": 51,
+   "description": "Whole rabbit fish landed at Shimoni.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 7,
+   "code": "red-snapper",
+   "name": "Red snapper, whole",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": null,
+   "sw_name": "Red snapper",
+   "category": "fresh",
+   "photo_url": "https://mombasafish.com/images/red-snapper.jpg",
+   "sort_order": 52,
+   "description": "Whole red snapper landed at Shimoni.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 8,
+   "code": "nguru",
+   "name": "King fish",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": null,
+   "sw_name": "Nguru",
+   "category": "fresh",
+   "photo_url": "https://mombasafish.com/images/nguru.jpg",
+   "sort_order": 53,
+   "description": "King fish, whole or steaked.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 9,
+   "code": "jodari",
+   "name": "Tuna",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": null,
+   "sw_name": "Jodari",
+   "category": "fresh",
+   "photo_url": "https://mombasafish.com/images/jodari.jpg",
+   "sort_order": 54,
+   "description": "Tuna, whole or loined.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 10,
+   "code": "pweza",
+   "name": "Octopus",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": null,
+   "sw_name": "Pweza",
+   "category": "fresh",
+   "photo_url": "https://mombasafish.com/images/pweza.jpg",
+   "sort_order": 55,
+   "description": "Octopus from the south coast reefs.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  },
+  {
+   "id": 11,
+   "code": "ngisi",
+   "name": "Calamari / squid",
+   "unit": "kg",
+   "tiers": [],
+   "moq_kg": null,
+   "sw_name": "Ngisi",
+   "category": "fresh",
+   "photo_url": "https://mombasafish.com/images/ngisi.jpg",
+   "sort_order": 56,
+   "description": "Calamari and squid.",
+   "availability": "on_request",
+   "available_kg": null,
+   "processing_days": null,
+   "packaging_options": []
+  }
+ ],
+ "places": [
+  {
+   "hq": true,
+   "id": 31,
+   "name": "Kabarnet",
+   "county": "Baringo"
+  },
+  {
+   "hq": false,
+   "id": 97,
+   "name": "Eldama Ravine",
+   "county": "Baringo"
+  },
+  {
+   "hq": false,
+   "id": 93,
+   "name": "Sotik",
+   "county": "Bomet"
+  },
+  {
+   "hq": true,
+   "id": 39,
+   "name": "Bungoma",
+   "county": "Bungoma"
+  },
+  {
+   "hq": false,
+   "id": 61,
+   "name": "Malikisi",
+   "county": "Bungoma"
+  },
+  {
+   "hq": false,
+   "id": 60,
+   "name": "Webuye",
+   "county": "Bungoma"
+  },
+  {
+   "hq": true,
+   "id": 40,
+   "name": "Busia",
+   "county": "Busia"
+  },
+  {
+   "hq": false,
+   "id": 91,
+   "name": "Malaba",
+   "county": "Busia"
+  },
+  {
+   "hq": false,
+   "id": 90,
+   "name": "Port Victoria",
+   "county": "Busia"
+  },
+  {
+   "hq": true,
+   "id": 29,
+   "name": "Iten",
+   "county": "Elgeyo Marakwet"
+  },
+  {
+   "hq": false,
+   "id": 95,
+   "name": "Kapsowar",
+   "county": "Elgeyo Marakwet"
+  },
+  {
+   "hq": true,
+   "id": 15,
+   "name": "Embu",
+   "county": "Embu"
+  },
+  {
+   "hq": true,
+   "id": 8,
+   "name": "Garissa",
+   "county": "Garissa"
+  },
+  {
+   "hq": true,
+   "id": 43,
+   "name": "Homa Bay",
+   "county": "Homa Bay"
+  },
+  {
+   "hq": false,
+   "id": 89,
+   "name": "Oyugis",
+   "county": "Homa Bay"
+  },
+  {
+   "hq": true,
+   "id": 12,
+   "name": "Isiolo",
+   "county": "Isiolo"
+  },
+  {
+   "hq": true,
+   "id": 35,
+   "name": "Kajiado",
+   "county": "Kajiado"
+  },
+  {
+   "hq": false,
+   "id": 84,
+   "name": "Magadi",
+   "county": "Kajiado"
+  },
+  {
+   "hq": false,
+   "id": 83,
+   "name": "Ngong",
+   "county": "Kajiado"
+  },
+  {
+   "hq": true,
+   "id": 37,
+   "name": "Kakamega",
+   "county": "Kakamega"
+  },
+  {
+   "hq": false,
+   "id": 67,
+   "name": "Butere",
+   "county": "Kakamega"
+  },
+  {
+   "hq": false,
+   "id": 66,
+   "name": "Mumias",
+   "county": "Kakamega"
+  },
+  {
+   "hq": true,
+   "id": 36,
+   "name": "Kericho",
+   "county": "Kericho"
+  },
+  {
+   "hq": false,
+   "id": 70,
+   "name": "Kipkelion",
+   "county": "Kericho"
+  },
+  {
+   "hq": false,
+   "id": 68,
+   "name": "Litein",
+   "county": "Kericho"
+  },
+  {
+   "hq": false,
+   "id": 69,
+   "name": "Londiani",
+   "county": "Kericho"
+  },
+  {
+   "hq": true,
+   "id": 23,
+   "name": "Kiambu",
+   "county": "Kiambu"
+  },
+  {
+   "hq": false,
+   "id": 64,
+   "name": "Kijabe",
+   "county": "Kiambu"
+  },
+  {
+   "hq": false,
+   "id": 62,
+   "name": "Kikuyu",
+   "county": "Kiambu"
+  },
+  {
+   "hq": false,
+   "id": 63,
+   "name": "Limuru",
+   "county": "Kiambu"
+  },
+  {
+   "hq": false,
+   "id": 48,
+   "name": "Thika",
+   "county": "Kiambu"
+  },
+  {
+   "hq": true,
+   "id": 4,
+   "name": "Kilifi",
+   "county": "Kilifi"
+  },
+  {
+   "hq": false,
+   "id": 49,
+   "name": "Malindi",
+   "county": "Kilifi"
+  },
+  {
+   "hq": false,
+   "id": 72,
+   "name": "Mariakani",
+   "county": "Kilifi"
+  },
+  {
+   "hq": false,
+   "id": 73,
+   "name": "Takaungu",
+   "county": "Kilifi"
+  },
+  {
+   "hq": true,
+   "id": 21,
+   "name": "Kerugoya",
+   "county": "Kirinyaga"
+  },
+  {
+   "hq": false,
+   "id": 92,
+   "name": "Sagana",
+   "county": "Kirinyaga"
+  },
+  {
+   "hq": true,
+   "id": 45,
+   "name": "Kisii",
+   "county": "Kisii"
+  },
+  {
+   "hq": false,
+   "id": 94,
+   "name": "Ogembo",
+   "county": "Kisii"
+  },
+  {
+   "hq": true,
+   "id": 42,
+   "name": "Kisumu",
+   "county": "Kisumu"
+  },
+  {
+   "hq": false,
+   "id": 80,
+   "name": "Ahero",
+   "county": "Kisumu"
+  },
+  {
+   "hq": false,
+   "id": 81,
+   "name": "Muhoroni",
+   "county": "Kisumu"
+  },
+  {
+   "hq": true,
+   "id": 16,
+   "name": "Kitui",
+   "county": "Kitui"
+  },
+  {
+   "hq": false,
+   "id": 71,
+   "name": "Mwingi",
+   "county": "Kitui"
+  },
+  {
+   "hq": true,
+   "id": 3,
+   "name": "Kwale",
+   "county": "Kwale"
+  },
+  {
+   "hq": false,
+   "id": 74,
+   "name": "Gazi",
+   "county": "Kwale"
+  },
+  {
+   "hq": false,
+   "id": 75,
+   "name": "Kinango",
+   "county": "Kwale"
+  },
+  {
+   "hq": false,
+   "id": 1,
+   "name": "Shimoni",
+   "county": "Kwale"
+  },
+  {
+   "hq": true,
+   "id": 32,
+   "name": "Rumuruti",
+   "county": "Laikipia"
+  },
+  {
+   "hq": false,
+   "id": 53,
+   "name": "Nanyuki",
+   "county": "Laikipia"
+  },
+  {
+   "hq": false,
+   "id": 54,
+   "name": "Nyahururu",
+   "county": "Laikipia"
+  },
+  {
+   "hq": true,
+   "id": 6,
+   "name": "Lamu",
+   "county": "Lamu"
+  },
+  {
+   "hq": false,
+   "id": 77,
+   "name": "Witu",
+   "county": "Lamu"
+  },
+  {
+   "hq": true,
+   "id": 17,
+   "name": "Machakos",
+   "county": "Machakos"
+  },
+  {
+   "hq": false,
+   "id": 57,
+   "name": "Athi River",
+   "county": "Machakos"
+  },
+  {
+   "hq": false,
+   "id": 58,
+   "name": "Kangundo",
+   "county": "Machakos"
+  },
+  {
+   "hq": false,
+   "id": 59,
+   "name": "Konza",
+   "county": "Machakos"
+  },
+  {
+   "hq": true,
+   "id": 18,
+   "name": "Wote",
+   "county": "Makueni"
+  },
+  {
+   "hq": false,
+   "id": 85,
+   "name": "Mtito Andei",
+   "county": "Makueni"
+  },
+  {
+   "hq": true,
+   "id": 10,
+   "name": "Mandera",
+   "county": "Mandera"
+  },
+  {
+   "hq": true,
+   "id": 11,
+   "name": "Marsabit",
+   "county": "Marsabit"
+  },
+  {
+   "hq": false,
+   "id": 65,
+   "name": "Moyale",
+   "county": "Marsabit"
+  },
+  {
+   "hq": true,
+   "id": 13,
+   "name": "Meru",
+   "county": "Meru"
+  },
+  {
+   "hq": false,
+   "id": 82,
+   "name": "Maua",
+   "county": "Meru"
+  },
+  {
+   "hq": true,
+   "id": 44,
+   "name": "Migori",
+   "county": "Migori"
+  },
+  {
+   "hq": false,
+   "id": 100,
+   "name": "Kihancha",
+   "county": "Migori"
+  },
+  {
+   "hq": true,
+   "id": 2,
+   "name": "Mombasa",
+   "county": "Mombasa"
+  },
+  {
+   "hq": true,
+   "id": 22,
+   "name": "Murang'a",
+   "county": "Murang'a"
+  },
+  {
+   "hq": false,
+   "id": 98,
+   "name": "Kangema",
+   "county": "Murang'a"
+  },
+  {
+   "hq": false,
+   "id": 99,
+   "name": "Maragua",
+   "county": "Murang'a"
+  },
+  {
+   "hq": true,
+   "id": 47,
+   "name": "Nairobi",
+   "county": "Nairobi"
+  },
+  {
+   "hq": true,
+   "id": 33,
+   "name": "Nakuru",
+   "county": "Nakuru"
+  },
+  {
+   "hq": false,
+   "id": 56,
+   "name": "Molo",
+   "county": "Nakuru"
+  },
+  {
+   "hq": false,
+   "id": 55,
+   "name": "Naivasha",
+   "county": "Nakuru"
+  },
+  {
+   "hq": true,
+   "id": 30,
+   "name": "Kapsabet",
+   "county": "Nandi"
+  },
+  {
+   "hq": false,
+   "id": 86,
+   "name": "Nandi Hills",
+   "county": "Nandi"
+  },
+  {
+   "hq": true,
+   "id": 34,
+   "name": "Narok",
+   "county": "Narok"
+  },
+  {
+   "hq": true,
+   "id": 46,
+   "name": "Nyamira",
+   "county": "Nyamira"
+  },
+  {
+   "hq": true,
+   "id": 19,
+   "name": "Ol Kalou",
+   "county": "Nyandarua"
+  },
+  {
+   "hq": true,
+   "id": 20,
+   "name": "Nyeri",
+   "county": "Nyeri"
+  },
+  {
+   "hq": false,
+   "id": 87,
+   "name": "Naro Moru",
+   "county": "Nyeri"
+  },
+  {
+   "hq": false,
+   "id": 88,
+   "name": "Othaya",
+   "county": "Nyeri"
+  },
+  {
+   "hq": true,
+   "id": 26,
+   "name": "Maralal",
+   "county": "Samburu"
+  },
+  {
+   "hq": true,
+   "id": 41,
+   "name": "Siaya",
+   "county": "Siaya"
+  },
+  {
+   "hq": false,
+   "id": 78,
+   "name": "Bondo",
+   "county": "Siaya"
+  },
+  {
+   "hq": false,
+   "id": 79,
+   "name": "Yala",
+   "county": "Siaya"
+  },
+  {
+   "hq": true,
+   "id": 7,
+   "name": "Mwatate",
+   "county": "Taita Taveta"
+  },
+  {
+   "hq": false,
+   "id": 51,
+   "name": "Taveta",
+   "county": "Taita Taveta"
+  },
+  {
+   "hq": false,
+   "id": 50,
+   "name": "Voi",
+   "county": "Taita Taveta"
+  },
+  {
+   "hq": false,
+   "id": 52,
+   "name": "Wundanyi",
+   "county": "Taita Taveta"
+  },
+  {
+   "hq": true,
+   "id": 5,
+   "name": "Hola",
+   "county": "Tana River"
+  },
+  {
+   "hq": false,
+   "id": 76,
+   "name": "Kipini",
+   "county": "Tana River"
+  },
+  {
+   "hq": true,
+   "id": 14,
+   "name": "Kathwana",
+   "county": "Tharaka Nithi"
+  },
+  {
+   "hq": false,
+   "id": 101,
+   "name": "Chuka",
+   "county": "Tharaka Nithi"
+  },
+  {
+   "hq": true,
+   "id": 27,
+   "name": "Kitale",
+   "county": "Trans Nzoia"
+  },
+  {
+   "hq": true,
+   "id": 24,
+   "name": "Lodwar",
+   "county": "Turkana"
+  },
+  {
+   "hq": true,
+   "id": 28,
+   "name": "Eldoret",
+   "county": "Uasin Gishu"
+  },
+  {
+   "hq": true,
+   "id": 38,
+   "name": "Mbale",
+   "county": "Vihiga"
+  },
+  {
+   "hq": true,
+   "id": 9,
+   "name": "Wajir",
+   "county": "Wajir"
+  },
+  {
+   "hq": true,
+   "id": 25,
+   "name": "Kapenguria",
+   "county": "West Pokot"
+  },
+  {
+   "hq": false,
+   "id": 96,
+   "name": "Chepareria",
+   "county": "West Pokot"
+  }
+ ]
+}
