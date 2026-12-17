@@ -53,6 +53,76 @@ window.siteConfig = {
   "prawn_sizes": 6,
   "boxes": 8,
   "guide": 21
+ },
+ "coolers": [
+  {
+   "kg": 5,
+   "price": 600,
+   "name": "EPS Foam Cooler (Max 5 kg)"
+  },
+  {
+   "kg": 10,
+   "price": 900,
+   "name": "EPS Foam Cooler (Max 10 kg)"
+  },
+  {
+   "kg": 15,
+   "price": 1500,
+   "name": "EPS Foam Cooler (Max 15 kg)"
+  },
+  {
+   "kg": 20,
+   "price": 2000,
+   "name": "EPS Foam Cooler (Max 20 kg)"
+  }
+ ],
+ "delivery": {
+  "hold_hours": 72,
+  "counties": {
+   "Mombasa": {
+    "mode": "Rider, same day",
+    "same_day": true,
+    "transport": "Rider paid on delivery"
+   },
+   "Kilifi": {
+    "mode": "Courier or bus",
+    "hours": 26,
+    "based_on": 5
+   },
+   "Nairobi": {
+    "mode": "Bus parcel or courier (G4S)",
+    "hours": 31,
+    "based_on": 62,
+    "transport": "KES 500 – 1,000"
+   },
+   "Kiambu": {
+    "mode": "Bus parcel or courier",
+    "hours": 36,
+    "based_on": 7
+   },
+   "Nakuru": {
+    "mode": "Bus parcel",
+    "hours": 28,
+    "based_on": 10,
+    "transport": "KES 500"
+   },
+   "Kisumu": {
+    "mode": "Bus (Dreamline)",
+    "hours": 34,
+    "based_on": 6,
+    "transport": "KES 500"
+   },
+   "Uasin Gishu": {
+    "mode": "Bus parcel or courier",
+    "hours": 26,
+    "based_on": 5,
+    "label": "Uasin Gishu (Eldoret)"
+   },
+   "Kajiado": {
+    "mode": "Courier",
+    "transport": "KES 1,000 (Loitokitok)"
+   }
+  }
  }
 };
 window.siteConfig.waLink = function (text) {

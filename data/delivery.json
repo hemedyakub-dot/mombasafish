@@ -1,0 +1,49 @@
+{
+ "_note": "What the cart's delivery estimator shows. hours = typical hours on the road, from past deliveries (growth.shipment_performance, retail, counties with 5 or more deliveries, median, checked 17 Dec 2026). transport = what couriers have charged us (mfm_delivery_rates). Leave a field out when it is not known; the estimator then says we quote it on WhatsApp. Edit, then run build-site.py.",
+ "hold_hours": 72,
+ "counties": {
+  "Mombasa": {
+   "mode": "Rider, same day",
+   "same_day": true,
+   "transport": "Rider paid on delivery"
+  },
+  "Kilifi": {
+   "mode": "Courier or bus",
+   "hours": 26,
+   "based_on": 5
+  },
+  "Nairobi": {
+   "mode": "Bus parcel or courier (G4S)",
+   "hours": 31,
+   "based_on": 62,
+   "transport": "KES 500 – 1,000"
+  },
+  "Kiambu": {
+   "mode": "Bus parcel or courier",
+   "hours": 36,
+   "based_on": 7
+  },
+  "Nakuru": {
+   "mode": "Bus parcel",
+   "hours": 28,
+   "based_on": 10,
+   "transport": "KES 500"
+  },
+  "Kisumu": {
+   "mode": "Bus (Dreamline)",
+   "hours": 34,
+   "based_on": 6,
+   "transport": "KES 500"
+  },
+  "Uasin Gishu": {
+   "mode": "Bus parcel or courier",
+   "hours": 26,
+   "based_on": 5,
+   "label": "Uasin Gishu (Eldoret)"
+  },
+  "Kajiado": {
+   "mode": "Courier",
+   "transport": "KES 1,000 (Loitokitok)"
+  }
+ }
+}

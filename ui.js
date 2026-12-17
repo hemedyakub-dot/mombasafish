@@ -31,9 +31,10 @@
   /* ui.js lives at the site root, so build the link from its own address:
      works on /, /blog/, /fish/, /recipes/ and any deeper page */
   var cs=document.currentScript, root=(cs&&cs.src)?cs.src.replace(/[^\/]*$/,''):'/';
-  var C=window.siteConfig||{whatsapp:{intl:'254113286336',display:'0113 286 336'},call:{intl:'254787668888',display:'0787 668 888'},email:'mombasafish@gmail.com'};
+  /* contact details come from site-config.js (data/site.json); the fallback keeps the menu usable if it fails to load */
+  var C=window.siteConfig||{whatsapp:{intl:'254113286336',display:'0113 286 336'},call:{intl:'254787668888',display:'0787 668 888'}};
   foot.innerHTML='<a href="https://wa.me/'+C.whatsapp.intl+'">WhatsApp '+C.whatsapp.display+'</a> · <a href="tel:+'+C.call.intl+'">Call '+C.call.display+'</a>'
-    +'<br><a href="mailto:'+C.email+'">'+C.email+'</a> · <a href="'+root+'policies.html">Policies</a><br>Quality · Delivery · Freshness · Traceable to the Source';
+    +'<br>'+(C.email?'<a href="mailto:'+C.email+'">'+C.email+'</a> · ':'')+'<a href="'+root+'policies.html">Policies</a><br>Quality · Delivery · Freshness · Traceable to the Source';
   wrap.appendChild(foot);
   document.body.appendChild(wrap);
 
@@ -296,7 +297,7 @@
     var q = new URLSearchParams(location.search);
     var bits = [];
 
-    var src = q.get('utm_source') || q.get('source');
+    var src = q.get('utm_source') || q.get('source') || q.get('src');
     var med = q.get('utm_medium');
     var cmp = q.get('utm_campaign') || q.get('cmp');
     var fb  = q.get('fbclid');
@@ -324,8 +325,24 @@
     if (!bits.length && app) bits.push(app + '/app');
     if (!bits.length) bits.push('direct');
     if (cmp) bits.push('cmp:' + cmp);
+    if (q.get('live') === '1') bits.push('live');
+    if (q.get('catch')) bits.push('catch:' + q.get('catch').slice(0, 20));
 
     sessionStorage.setItem('mf_src', bits.join(' ').slice(0, 80));
     sessionStorage.setItem('mf_land', location.pathname.slice(0, 60));
   } catch (e) { /* private mode — no attribution, no harm */ }
+})();
+
+/* ============================================================
+   Video and livestream links: mombasafish.com/?catch=nguru&src=tiktok
+   land on the Shop page with that product marked (shop.js). The visit
+   source above is recorded first, so nothing is lost by moving.
+   ============================================================ */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (!q.get('catch') || document.getElementById('shopbar')) return;
+    if (/\/(fish|blog|recipes|ocean)\//.test(location.pathname)) return;   /* a product or article page stays put */
+    location.replace(location.pathname.replace(/[^\/]*$/, '') + 'catalogue.html' + location.search);
+  } catch (e) {}
 })();

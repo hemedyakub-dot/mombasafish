@@ -48,7 +48,7 @@ def all_pages():
 # ------------------------------------------------------------------ catalogue
 def card_blocks(src):
     """(start, end, attrs) for every product card on the catalogue."""
-    starts = [m.start() for m in re.finditer(r'<div class="card" data-name=', src)]
+    starts = [m.start() for m in re.finditer(r'<div class="card"[^>]*? data-name=', src)]
     stops = starts[1:] + [len(src)]
     for a, b in zip(starts, stops):
         # a card never runs past the next category heading
@@ -61,12 +61,17 @@ def sync_catalogue(src):
     out, last = [], 0
     for a, b in card_blocks(src):
         block = src[a:b]
-        name = re.match(r'<div class="card" data-name="([^"]+)"', block).group(1)
+        name = re.match(r'<div class="card"[^>]*? data-name="([^"]+)"', block).group(1)
         p = by_name.get(name)
         if not p:
             warnings.append("catalogue card not in products.json: " + html.unescape(name))
             continue
         block = re.sub(r'data-price="\d+"', 'data-price="%d"' % p["price"], block, count=1)
+        # filter data for the shop bar and the cart: id, category, tags, dry goods
+        tag = re.match(r'<div class="card" [^>]*>', block).group(0)
+        clean = re.sub(r' data-(?:id|cat|tags|dry)="[^"]*"', "", tag)
+        extra = ' data-id="%s" data-cat="%s" data-tags="%s"%s' % (p["id"], E(p["category"]), " ".join(p.get("tags", [])), ' data-dry="1"' if p.get("dry") else "")
+        block = clean.replace('<div class="card" ', '<div class="card"' + extra + " ", 1) + block[len(tag):]
         if p.get("kind") == "box":
             out.append(src[last:a])
             # the box's visible price sits just before its card
@@ -96,6 +101,77 @@ def sync_catalogue(src):
         last = b
     out.append(src[last:])
     return "".join(out)
+
+
+# ------------------------------------------------------------------ ready-made boxes
+BOXES = []
+
+
+def cooler_for(kg):
+    cs = sorted((p for p in M.PRODUCTS if p.get("box")), key=lambda p: p["box"])
+    for c in cs:
+        if c["box"] >= kg:
+            return c
+    return cs[-1]
+
+
+def sync_boxes(src):
+    """Savings, weight and cooler fit on every box and combo, worked out, never typed."""
+    BOXES.clear()
+    starts = [m for m in re.finditer(r'<div class="(bcard[^"]*|combo)" id="([a-z0-9-]+)">', src)]
+    out, last = [], 0
+    for i, m in enumerate(starts):
+        a = m.start()
+        b = starts[i + 1].start() if i + 1 < len(starts) else src.find('<h3 class="cat"', a)
+        if b == -1 or b < a:
+            b = len(src)
+        blk = src[a:b]
+        now = int(re.search(r'<span class="now">KES ([\d,]+)', blk).group(1).replace(",", ""))
+        was_m = re.search(r'<span class="was">KES ([\d,]+)', blk)
+        was = int(was_m.group(1).replace(",", "")) if was_m else None
+        if was:
+            blk = re.sub(r'(<span class="save">Save )[\d,]+', lambda x: x.group(1) + M.kes(was - now), blk, count=1)
+        wm = re.search(r'data-weight="([\d.]+)"', blk)
+        kg = float(wm.group(1)) if wm else 0
+        cool = cooler_for(kg)
+        blk = re.sub(r'Fits a \d+ kg cooler', "Fits a %d kg cooler" % cool["box"], blk)
+        items = [(html.unescape(re.sub("<[^>]+>", "", n)).strip(), q) for n, q in re.findall(r'<li>(.*?)<span>([^<]+)</span></li>', blk)]
+        h3 = html.unescape(re.sub("<[^>]+>", "", re.search(r"<h3>(.*?)</h3>", blk, re.S).group(1))).strip()
+        rib = re.search(r'<span class="(?:bribbon|cbadge)">(.*?)</span>', blk)
+        img = re.search(r'<img src="images/([^"]+)"', blk)
+        BOXES.append({"id": m.group(2), "title": h3, "ribbon": html.unescape(rib.group(1)) if rib else "", "now": now, "was": was,
+                      "kg": kg, "cooler": cool["box"], "items": items, "img": img.group(1) if img else None})
+        out.append(src[last:a]); out.append(blk); last = b
+    out.append(src[last:])
+    return "".join(out)
+
+
+def box_strip():
+    if not BOXES:
+        return ""
+    cards = []
+    for x in sorted(BOXES, key=lambda x: (x["id"] != "bwanaharusi", x["id"] != "omega-combo", x["now"])):
+        kgs = "%g kg" % x["kg"]
+        inside = " · ".join("%s %s" % (n.split(" · ")[0], q) for n, q in x["items"])
+        save = ' · <b class="bxsave">Save KES %s</b>' % M.kes(x["was"] - x["now"]) if x["was"] else ""
+        cards.append(
+            '<a class="bx" href="catalogue.html#%s">' % x["id"]
+            + ('<img src="images/%s" alt="" loading="lazy" width="320" height="200">' % x["img"] if x["img"] else "")
+            + ('<span class="bxr">%s</span>' % E(x["ribbon"]) if x["ribbon"] else "")
+            + '<span class="bxn">%s</span>' % E(x["title"])
+            + '<span class="bxp">KES %s%s</span>' % (M.kes(x["now"]), save)
+            + '<span class="bxi">%s — %s</span>' % (kgs, E(inside))
+            + '<span class="bxc">Fits a %d kg cooler · See the box →</span></a>' % x["cooler"])
+    css = ('<style>.bxwrap{padding-top:.5rem}.bxs{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem .1rem 1rem;-webkit-overflow-scrolling:touch}'
+           '.bx{flex:0 0 15.5rem;scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;position:relative}'
+           '.bx img{width:100%;height:8.5rem;object-fit:cover;background:var(--line)}.bxr{position:absolute;top:.6rem;left:.6rem;background:var(--abyss);color:var(--catch);font:600 .66rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:.35rem .5rem;border-radius:999px}'
+           '.bxn{font-family:var(--font-display);font-size:1rem;padding:.7rem .85rem 0;color:var(--abyss)}.bxp{font-family:var(--font-mono);font-size:.85rem;padding:.25rem .85rem 0}.bxsave{color:var(--coral)}'
+           '.bxi{font-size:.8rem;color:var(--muted);padding:.35rem .85rem 0;line-height:1.35}.bxc{margin-top:auto;font-size:.78rem;font-weight:700;padding:.6rem .85rem .8rem;color:var(--deep)}</style>')
+    return ('<section class="bxwrap">' + css + '\n  <span class="kick">Ready-made boxes · Chagua na uende</span>\n'
+            '  <h2 class="sec">One tap, <span>the whole table</span></h2>\n'
+            '  <p class="sec-sub">Boxes we have balanced for a pilau, a choma or a wedding — each priced below the same seafood bought on its own, with the cooler it fits.</p>\n'
+            '  <div class="bxs">' + "".join(cards) + '</div>\n'
+            '  <p><a class="btn btn-coral" href="catalogue.html#boxes">See every box</a></p>\n</section>')
 
 
 # ------------------------------------------------------------------ fish guide
@@ -274,6 +350,9 @@ def main():
         src = M.apply_shell(src, rel, shell=rel not in OWN_DESIGN and '<header class="hdr">' in src)
         if rel == "catalogue.html":
             src = sync_catalogue(src)
+            src = sync_boxes(src)
+        if rel == "index.html":
+            src = re.sub(r"<!--BOXSTRIP-->.*?<!--/BOXSTRIP-->", lambda m: "<!--BOXSTRIP-->" + box_strip() + "<!--/BOXSTRIP-->", src, flags=re.S)
         if rel == "fishguide.html":
             src = sync_fishguide(src)
         if rel.startswith("fish/"):

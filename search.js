@@ -30,7 +30,12 @@
 
   function open(){bar.classList.add('open');input.focus();}
   function close(){bar.classList.remove('open');input.value='';if(isShop)run('');}
-  btn.addEventListener('click',function(){bar.classList.contains('open')?close():open();});
+  /* the Shop page has its own sticky search & filter bar (shop.js): use that one there */
+  var shopBar=document.getElementById('shopbar');
+  btn.addEventListener('click',function(){
+    if(shopBar&&window.mfShopSearch){ window.mfShopSearch(''); return; }
+    bar.classList.contains('open')?close():open();
+  });
   document.getElementById('srchx').addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bar.classList.contains('open'))close();});
 
@@ -79,7 +84,7 @@
 
   // apply ?q= on load (arriving from another page)
   var m=location.search.match(/[?&]q=([^&]*)/);
-  if(m&&isShop){
+  if(m&&isShop&&!shopBar){
     var q=decodeURIComponent(m[1].replace(/\+/g,' '));
     open(); input.value=q; run(q);
   }
