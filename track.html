@@ -26,6 +26,7 @@
 <style>.pbc{margin:1rem 0 .4rem;padding:1rem 1.1rem;border:1px solid #FFB84D;border-left-width:4px;border-radius:6px;background:rgba(255,184,77,.09)}.pbc.full{border-color:#3FA58E;background:rgba(127,212,193,.12)}.pbc h3{margin:0 0 .2rem;font-size:.95rem;color:#8a5a00}.pbc.full h3{color:#1d6e5c}.pbc .amt{font-family:var(--font-mono,monospace);font-size:1.4rem;color:var(--abyss,#032A2E)}.pbc .amt small{font-size:.8rem;color:#3d5a58}.pbc .trk{height:12px;border-radius:6px;background:rgba(3,42,46,.12);overflow:hidden;margin:.6rem 0 .35rem}.pbc .trk i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#B57A1F,#FFB84D);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}.pbc.full .trk i{background:#3FA58E}.pbc .pct{display:flex;justify-content:space-between;gap:.6rem;font-size:.78rem;color:#3d5a58;text-transform:uppercase;letter-spacing:.05em}.pbc .pct b{color:#8a5a00;font-family:var(--font-mono,monospace);font-size:.9rem;text-transform:none;letter-spacing:0;white-space:nowrap}.pbc .sub{font-size:.85rem;margin:.55rem 0 0;color:#3d5a58;line-height:1.45}.pbc .sub b{font-family:var(--font-mono,monospace);color:var(--abyss,#032A2E)}.pbc .lst{margin-top:.6rem;border-top:1px dashed rgba(3,42,46,.2);padding-top:.45rem;font-size:.8rem;color:#3d5a58}.pbc .lst div{display:flex;justify-content:space-between;gap:.6rem;padding:.1rem 0}.pbc .lst span:last-child{font-family:var(--font-mono,monospace);color:var(--abyss,#032A2E);white-space:nowrap}@media (prefers-reduced-motion:reduce){.pbc .trk i{transition:none}}</style>
 <style>.hero.hero-photo{--hero-img:url("images/blog-journey.jpg");min-height:32vh;padding:3rem 1rem 2.5rem}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mombasafish.com/"},{"@type":"ListItem","position":2,"name":"Track Order","item":"https://mombasafish.com/track"}]}</script>
+<script src="site-config.js?v=c8fd136a"></script>
 </head>
 <body>
 
@@ -36,10 +37,12 @@
   <nav class="nav">
     <a href="index.html">Home</a>
     <a href="catalogue.html">Shop</a>
+    <a href="coast-naturals.html">Coast Naturals</a>
     <a href="fishguide.html">Fish Guide</a>
     <a href="ask.html">Ask</a>
     <a href="recipes.html">Recipes</a>
     <a href="shimoni.html">Why Shimoni</a>
+    <a href="coast.html">Ocean Hub</a>
     <a href="ocean.html">Ocean Explorers</a>
     <a href="wholesale.html">Wholesale</a>
     <a href="track.html" class="on">Track Order</a>
@@ -64,7 +67,7 @@
     <input id="ord" autocomplete="off" autocapitalize="characters" required>
     <label for="code">Tracking code</label>
     <input id="code" autocomplete="off" autocapitalize="characters" required>
-    <div class="err" id="terr"><strong>No order matches those details.</strong> Check the order number and code against your receipt — both must match exactly.</div>
+    <div class="err" id="terr" role="alert" hidden></div>
     <button class="btn btn-foam" style="width:100%;margin-top:1.1rem" id="tgo" type="submit">Track order</button>
   </form>
 
@@ -82,9 +85,10 @@
 
 <footer>
   <div class="cols">
-    <div><h2>Pages</h2>
-      <a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="blog.html">Blog</a><a href="about.html">About</a></div>
-    <div><h2>Contact</h2><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><a href="policies.html">Policies &amp; privacy</a><p style="font-size:.82rem;margin-top:.4rem">Payment: M-Pesa</p></div>
+    <div><h2>Shop</h2><a href="catalogue.html">Shop</a><a href="coast-naturals.html">Coast Naturals</a><a href="honey.html">Mangrove honey</a><a href="wholesale.html">Wholesale</a><a href="track.html">Track Order</a></div>
+    <div><h2>Learn</h2><a href="fishguide.html">Fish Guide</a><a href="recipes.html">Recipes</a><a href="ask.html">Ask</a><a href="blog.html">Blog</a><a href="coast.html">Ocean Hub</a><a href="ocean.html">Ocean Explorers</a></div>
+    <div><h2>About</h2><a href="about.html">About</a><a href="shimoni.html">Why Shimoni</a><a href="ecosystem.html">Ecosystem</a><a href="policies.html">Policies &amp; privacy</a></div>
+    <div><h2>Contact</h2><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="tel:+254787668888">Call a person: 0787 668 888</a><a href="mailto:mombasafish@gmail.com">mombasafish@gmail.com</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><p style="font-size:.82rem;margin-top:.4rem">We reply on WhatsApp usually within the hour, always the same day.<br>Payment: M-Pesa</p></div>
     <div><h2>Follow us</h2><div class="social"><a href="https://web.facebook.com/mombasafishmarket">Facebook</a><a href="https://instagram.com/mombasafishmarket">Instagram</a><a href="https://youtube.com/mombasafish">YouTube</a><a href="https://tiktok.com/@mombasafish">TikTok</a><a href="https://x.com/mombasa_fish">X</a></div></div>
   </div>
   <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Quality · Delivery · Freshness · Traceable to the Source<br>© 2026 MombasaFish</p>
@@ -138,23 +142,27 @@
     res.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
+  /* the message box stays empty and hidden until a search has failed,
+     so nothing is shown or read out on page load */
+  var NOMATCH='<strong>No order matches those details.</strong> Check the order number and code against your receipt — both must match exactly.';
+  function showErr(h){ err.innerHTML=h; err.hidden=false; err.style.display='block'; }
+  function hideErr(){ err.hidden=true; err.style.display='none'; err.innerHTML=''; }
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    err.style.display='none';res.style.display='none';
+    hideErr();res.style.display='none';
     go.disabled=true;go.textContent='Searching…';
     cur.ord=document.getElementById('ord').value.trim();
     cur.code=document.getElementById('code').value.trim();
     rpc('track_order_bundle',{p_order:cur.ord,p_code:cur.code}).then(function(b){
       go.disabled=false;go.textContent='Track order';
-      if(!b||!b.found){err.style.display='block';return;}
+      if(!b||!b.found){showErr(NOMATCH);return;}
       paint(b.order);
       paintRefund(b.refund, b.order);
       paintPayment(b.payment, b.order);
       drawMap(b.route);
     }).catch(function(){
       go.disabled=false;go.textContent='Track order';
-      err.innerHTML='<strong>Network problem.</strong> Try again in a few seconds.';
-      err.style.display='block';
+      showErr('<strong>Network problem.</strong> Try again in a few seconds, or send your order number on <a href="'+((window.siteConfig&&window.siteConfig.waLink)?window.siteConfig.waLink():'https://wa.me/254113286336')+'">WhatsApp</a>.');
     });
   });
 
@@ -227,7 +235,7 @@
       if(left<=0){
         clearInterval(rfTimer);rfTimer=null;box.className='rfc over';
         box.querySelector('h3').textContent='We are late — sorry · Tumechelewa';
-        box.querySelector('.sub').innerHTML='The 2 weeks have passed. Please <a href="https://wa.me/254113286336?text='+encodeURIComponent('Hello Mombasafish, my refund for order '+o.order_number+' is past 2 weeks.')+'">message us on WhatsApp</a> and we will sort it out today.';
+        box.querySelector('.sub').innerHTML='The 2 weeks have passed. Please <a href="'+((window.siteConfig&&window.siteConfig.waLink)?window.siteConfig.waLink(''):'https://wa.me/254113286336')+'?text='+encodeURIComponent('Hello Mombasafish, my refund for order '+o.order_number+' is past 2 weeks.')+'">message us on WhatsApp</a> and we will sort it out today.';
         for(var k=0;k<4;k++)nums[k].textContent='00';bar.style.width='100%';return;
       }
       var v=[Math.floor(left/DAY),Math.floor(left%DAY/36e5),Math.floor(left%36e5/6e4),Math.floor(left%6e4/1e3)];

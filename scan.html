@@ -94,6 +94,7 @@
 @keyframes mf-vt-in{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
+<script src="site-config.js?v=c8fd136a"></script>
 </head>
 <body>
 
@@ -184,7 +185,7 @@
 
 <script>
   // Prefilled WhatsApp messages. "(QR)" lets the team see which chats came from a pack.
-  const WA = '254113286336';
+  const WA = ((window.siteConfig && window.siteConfig.whatsapp.intl) || '254113286336');
   const reorderMsg = "Habari Mombasafish! 🐟 I scanned the QR on my pack (QR) and I'd like to order again: ";
   const shareMsg = "Fresh fish from Shimoni, delivered across Kenya 🐟 Order on WhatsApp: https://mombasafish.com";
   document.getElementById('reorder').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(reorderMsg);

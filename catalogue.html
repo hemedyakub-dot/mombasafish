@@ -56,7 +56,49 @@ body.cart-open .mfwa{bottom:96px}
 body.cart-sheet .mfwa{opacity:0;pointer-events:none}
 @media(max-width:480px){body.cart-open .mfwa{bottom:88px}}
 @media(prefers-reduced-motion:reduce){.mfwa{transition:none}}
+/* cart: per-item prep, cooler nudge, delivery estimate, past orders */
+.citem{flex-wrap:wrap}
+.citem .cprep{flex-basis:100%;display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted);margin-top:.15rem}
+.citem .cprep select{flex:1;max-width:15rem;padding:.4rem .5rem;border-radius:8px;border:1.5px solid var(--line);background:var(--white);font:inherit;font-size:.82rem;color:var(--ink)}
+.citem .cphint{flex-basis:100%;font-size:.72rem;color:var(--muted)}
+.fbnudge{margin-top:.45rem;font-size:.82rem;background:rgba(255,184,77,.14);border-radius:8px;padding:.5rem .6rem}
+.cest{margin:.9rem 0 .2rem;border:1.5px dashed var(--line);border-radius:12px;padding:.75rem .85rem;font-size:.84rem}
+.cest h5{font-size:.74rem;font-family:var(--font-mono);letter-spacing:.03em;color:var(--deep);margin:0 0 .45rem;font-weight:400}
+.cest ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.cest li{display:flex;justify-content:space-between;gap:.8rem}.cest li span{color:var(--muted)}
+.cest li b{text-align:right}.cest li small,.chist small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}
+.cest .cehint{margin:0;color:var(--muted)}
+.chist{margin:1rem 0 .4rem}.chist h5{font-size:.85rem;margin:0 0 .4rem;font-family:var(--font-display);color:var(--abyss)}
+.chist h5 small{display:inline;margin-left:.3rem}
+.chrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem 0;border-top:1px solid var(--line);font-size:.84rem}
+.chrow button{border:1.5px solid var(--abyss);background:var(--white);border-radius:999px;padding:.45rem .8rem;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+/* sticky filter & search bar */
+.shopbar{position:sticky;top:0;z-index:45;background:rgba(250,246,238,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:0 -1rem 1.2rem;padding:.6rem 1rem .4rem;border-bottom:1px solid var(--line);transition:top .25s ease}
+.sbin input{width:100%;padding:.65rem .9rem;border-radius:999px;border:2px solid var(--line);background:var(--white);font:inherit;font-size:1rem;color:var(--ink)}
+.sbin input:focus{outline:none;border-color:var(--deep)}
+.sbcats,.sbchips{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.45rem 0 0;-webkit-overflow-scrolling:touch}
+.sbcats::-webkit-scrollbar,.sbchips::-webkit-scrollbar{display:none}
+.sbcats a{flex:0 0 auto;font-size:.78rem;font-weight:700;color:var(--deep);text-decoration:none;padding:.35rem .7rem;border-radius:999px;background:rgba(7,71,76,.07)}
+.sbchips button{flex:0 0 auto;font:inherit;font-size:.78rem;padding:.38rem .75rem;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;min-height:34px}
+.sbchips button[aria-pressed="true"]{background:var(--abyss);border-color:var(--abyss);color:var(--sand)}
+.sbcount{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);margin:.35rem 0 0;min-height:1em}
+.sbhide{display:none!important}
+.sbnone{text-align:center;color:var(--muted);margin:2rem auto}
+h3.cat{scroll-margin-top:10.5rem}.bcard,.combo,.card{scroll-margin-top:11rem}
+/* "seen in our video" landing strip */
+.seen{display:flex;flex-direction:column;align-items:stretch;gap:.35rem;background:var(--abyss);color:var(--sand);font-size:.68rem;line-height:1.25;text-align:center;padding:.45rem;border-radius:10px 10px 0 0;font-family:var(--font-mono)}
+.seen button{background:var(--catch);color:var(--abyss);border:0;border-radius:999px;padding:.4rem .6rem;font:700 .78rem var(--font-body);cursor:pointer;min-height:34px}
+.bcard .seen,.combo .seen{flex-direction:row;justify-content:space-between;align-items:center;font-size:.78rem;text-align:left}
+.seenhl{outline:3px solid var(--catch);outline-offset:2px;border-radius:12px}
+body.cart-open{padding-bottom:calc(var(--obh,72px) + 1rem)}
+.orderbar .sum{line-height:1.35}
+@media(max-width:480px){.orderbar{padding:.55rem .75rem;gap:.6rem}.orderbar .sum{font-size:.74rem}#oview{padding:.6rem .9rem!important;white-space:nowrap;font-size:.85rem}}
+/* the WhatsApp button and Babu always sit just above the cart bar, whatever its height */
+body.cart-open .mfwa{bottom:calc(var(--obh,72px) + 12px)!important}
+body.cart-open .bs-fab{bottom:calc(var(--obh,72px) + 12px)!important}
+body.cart-open .bs-hide{bottom:calc(var(--obh,72px) + 52px)!important}
 </style>
+<script src="site-config.js?v=c8fd136a"></script>
 </head>
 <body>
 
@@ -67,6 +109,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   <nav class="nav">
     <a href="index.html">Home</a>
     <a href="catalogue.html" class="on">Shop</a>
+    <a href="coast-naturals.html">Coast Naturals</a>
     <a href="fishguide.html">Fish Guide</a>
     <a href="ask.html">Ask</a>
     <a href="recipes.html">Recipes</a>
@@ -119,6 +162,19 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   <h2 class="sec">Today's <span>catch</span></h2>
   <p class="sec-sub">Tap <strong>Add to cart</strong>, build your order, then place it right here and get an order number straight away. We confirm availability and your total before you pay anything. Prefer to talk? Message us on: <a href="https://wa.me/254113286336">0113 286 336</a>.</p>
 
+  <div class="shopbar" id="shopbar" role="search">
+    <div class="sbin"><input type="search" id="sbq" placeholder="Search — jodari, tuna, kamba, pweza…" aria-label="Search products in English or Swahili" autocomplete="off"></div>
+    <nav class="sbcats" aria-label="Jump to a section"><a href="#boxes">Boxes</a><a href="#whole">Whole fish</a><a href="#fillets">Fillets</a><a href="#prawns">Prawns</a><a href="#shellfish">Shellfish</a><a href="#dried">Dried &amp; honey</a><a href="#coolers">Coolers</a></nav>
+    <div class="sbchips" role="group" aria-label="Filter the shop">
+      <button type="button" data-f="boneless" aria-pressed="false">Boneless / Kids</button>
+      <button type="button" data-f="grill" aria-pressed="false">BBQ / Steaks</button>
+      <button type="button" data-f="curry" aria-pressed="false">Curry / Nazi</button>
+      <button type="button" data-f="budget" aria-pressed="false">Budget ≤ 700/kg</button>
+      <button type="button" data-f="nocooler" aria-pressed="false">No cooler needed</button>
+    </div>
+    <p class="sbcount" id="sbcount" aria-live="polite"></p>
+  </div>
+  <p class="sbnone" id="sbnone" hidden>Nothing matches that. Try the Swahili name, or <a href="#" data-sbclear>clear the filters</a>.</p>
   <div class="combo" id="omega-combo">
     <div class="cimgs">
       <img src="images/simusimu.jpg" alt="Sardines — Simusimu" loading="lazy" onerror="this.outerHTML='&lt;div class=\'ph3\'&gt;SI&lt;/div&gt;'">
@@ -140,7 +196,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
         <span class="was">KES 1,800</span>
         <span class="save">Save 300</span>
       </div>
-      <div class="card" data-name="Omega-3 Combo (Simusimu + Uwono + Una, 1kg each)" data-price="1500" data-unit="pc" data-weight="3" style="background:none;border:0;box-shadow:none;display:block;padding:0">
+      <div class="card" data-id="omega-3-combo-simusimu-uwono-una-1kg-eac" data-cat="Combos" data-tags="" data-name="Omega-3 Combo (Simusimu + Uwono + Una, 1kg each)" data-price="1500" data-unit="pc" data-weight="3" style="background:none;border:0;box-shadow:none;display:block;padding:0">
         <div class="bd" style="padding:0">
           <button class="add" style="background:#1FAF54;color:#fff">Add combo to cart</button>
           <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div>
@@ -152,456 +208,6 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
 
 
     <p class="boxhint">Cooking for a crowd? We also build <a href="#boxes">five ready-made boxes</a> — from a week of family meals to a full wedding table.</p>
-  <h3 class="cat">Whole Fish <small>· Samaki Wazima · per kg</small></h3>
-  <p class="catdesc">Whole reef and ocean fish, cleaned to your preference — scaled, gutted, filleted, or left whole. Caught by the small boats of Shimoni.</p>
-  <div class="grid">
-    <div class="card" data-name="Emperor Fish (Changu)" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/changu.jpg" alt="Emperor Fish" loading="lazy" width="900" height="1125"></div>
-      <div class="bd"><h3><a href="fish/changu.html">Emperor Fish</a></h3><span class="en">Changu</span>
-      <p class="ds">Best-loved reef fish — firm white flesh, mild taste, few bones. Fry whole, grill, or coconut sauce.</p>
-      <span class="pr">KES 700 / kg</span>
-      <a class="more" href="fish/changu.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn" aria-label="less">−</button><span class="n">0 kg</span><button class="pl" aria-label="more">+</button></div></div>
-    </div>
-    <div class="card" data-name="Tuna Fish (Jodari)" data-price="1000" data-unit="kg">
-      <div class="im"><img src="images/jodari.jpg" alt="Tuna Fish" loading="lazy" width="640" height="1317"></div>
-      <div class="bd"><h3><a href="fish/jodari.html">Tuna Fish</a></h3><span class="en">Jodari</span>
-      <p class="ds">Deep red, firm, protein-rich meat. Steaks, searing, grilling, or sushi-style.</p>
-      <span class="pr">KES 1,000 / kg</span>
-      <a class="more" href="fish/jodari.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Trevally Fish (Kolekole)" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/kolekole.jpg" alt="Trevally Fish" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/kolekole.html">Trevally Fish</a></h3><span class="en">Kolekole</span>
-      <p class="ds">Strong, meaty fish with a rich savoury taste. Frying, charcoal grilling, hearty stews.</p>
-      <span class="pr">KES 700 / kg</span>
-      <a class="more" href="fish/kolekole.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Barracuda (Tengesi)" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/tengesi.jpg" alt="Barracuda" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/tengesi.html">Barracuda</a></h3><span class="en">Tengesi</span>
-      <p class="ds">Long, lean hunter with firm white flesh that holds its shape. Thick steaks for the grill, chunks for curry, or fried.</p>
-      <span class="pr">KES 700 / kg</span>
-      <a class="more" href="fish/tengesi.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Red Mullet (Mkundaji)" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/mkundaji.jpg" alt="Red Mullet" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/mkundaji.html">Red Mullet</a></h3><span class="en">Mkundaji</span>
-      <p class="ds">Delicate flesh, subtly sweet flavour. Fry whole, grill, or light coconut sauces.</p>
-      <span class="pr">KES 700 / kg</span>
-      <a class="more" href="fish/mkundaji.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="White Mullet (Mkizi)" data-price="600" data-unit="kg">
-      <div class="im"><img src="images/mkizi.jpg" alt="White Mullet" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/mkizi.html">White Mullet</a></h3><span class="en">Mkizi</span>
-      <p class="ds">Silver inshore fish with firm white flesh and a taste of its own — never bland. Fry it whole until the skin crisps, or score it and put it over charcoal.</p>
-      <span class="pr">KES 600 / kg</span>
-      <a class="more" href="fish/mkizi.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="King Fish (Nguru)" data-price="1200" data-unit="kg">
-      <div class="im"><img src="images/nguru.jpg" alt="King Fish" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/nguru.html">King Fish</a></h3><span class="en">Nguru</span>
-      <p class="ds">Pride of the Swahili coast — firm, steak-like flesh. Thick steaks, grilling, biryani.</p>
-      <span class="pr">KES 1,200 / kg</span>
-      <a class="more" href="fish/nguru.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Shark Steak (Papa Mbichi)" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/papa.jpg" alt="Shark Steak" loading="lazy" width="624" height="780"></div>
-      <div class="bd"><h3><a href="fish/papa.html">Shark Steak</a></h3><span class="en">Papa Mbichi</span>
-      <p class="ds">Firm, dense, boneless meat with coastal character. Frying, spiced stews.</p>
-      <span class="pr">KES 700 / kg</span>
-      <a class="more" href="fish/papa.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Parrot Fish (Pono)" data-price="600" data-unit="kg">
-      <div class="im"><img src="images/pono.jpg" alt="Parrot Fish" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/pono.html">Parrot Fish</a></h3><span class="en">Pono</span>
-      <p class="ds">Colourful reef fish — tender white flesh, gently sweet. Fry whole, roast, coconut sauces.</p>
-      <span class="pr">KES 600 / kg</span>
-      <a class="more" href="fish/pono.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Red Snapper" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/red-snapper.jpg" alt="Red Snapper" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/red-snapper.html">Red Snapper</a></h3><span class="en">Premium catch</span>
-      <p class="ds">Prized worldwide — firm white flesh, mildly sweet. Grill whole, steam, pan-fry.</p>
-      <span class="pr">KES 700 / kg</span>
-      <a class="more" href="fish/red-snapper.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Salmon Steak (imported)" data-price="6000" data-unit="kg">
-      <div class="im"><img src="images/salmon.jpg" alt="Salmon steaks" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;SA&lt;/div&gt;'"></div>
-      <div class="bd"><span class="badge-export">IMPORTED</span><h3><a href="fish/salmon.html">Salmon</a></h3><span class="en">Steaks · not Indian Ocean</span>
-      <p class="ds">Rich, buttery orange flesh with high omega-3. Sear it, roast it, or serve it raw. Imported cold-chain — the one fish on this list our boats don't catch.</p>
-      <span class="pr">KES 6,000 / kg</span>
-      <a class="more" href="fish/salmon.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Sardines (Simusimu)" data-price="600" data-unit="kg">
-      <div class="im"><img src="images/simusimu.jpg" alt="Sardines" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;SI&lt;/div&gt;'"></div>
-      <div class="bd"><h3><a href="fish/simusimu.html">Sardines</a></h3><span class="en">Simusimu</span>
-      <p class="ds">Small oily fish packed with omega-3. Crispy frying, grilling, coastal stews.</p>
-      <span class="pr">KES 600 / kg</span>
-      <a class="more" href="fish/simusimu.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Cobia (Songoro)" data-price="800" data-unit="kg">
-      <div class="im"><img src="images/songoro.jpg" alt="Cobia" loading="lazy" onerror="this.parentNode.outerHTML=\'&lt;div class=\\'ph\\'&gt;SO&lt;/div&gt;\'" width="651" height="869"></div>
-      <div class="bd"><h3><a href="fish/songoro.html">Cobia</a></h3><span class="en">Songoro</span>
-      <p class="ds">Cut into thick white steaks — dense like tuna but milder, with almost no small bones. Searing, grilling, frying, curries.</p>
-      <span class="pr">KES 800 / kg</span>
-      <a class="more" href="fish/songoro.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Sail Fish (Sulisuli)" data-price="800" data-unit="kg">
-      <div class="im"><img src="images/sulisuli.jpg" alt="Sail Fish" loading="lazy" width="720" height="900"></div>
-      <div class="bd"><h3><a href="fish/sulisuli.html">Sail Fish</a></h3><span class="en">Sulisuli</span>
-      <p class="ds">Big-game ocean fish, bold distinctive flavour. Steaks, charcoal grilling, smoking.</p>
-      <span class="pr">KES 800 / kg</span>
-      <a class="more" href="fish/sulisuli.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Swordfish (Sulisuli Kipanga)" data-price="800" data-unit="kg">
-      <div class="im"><img src="images/sulisuli-kipanga.jpg" alt="Swordfish" loading="lazy" width="769" height="960"></div>
-      <div class="bd"><h3><a href="fish/sulisuli-kipanga.html">Swordfish</a></h3><span class="en">Sulisuli Kipanga</span>
-      <p class="ds">King of the BBQ — dense steaks that hold together over hot coals. Grill, sear, skewer.</p>
-      <span class="pr">KES 800 / kg</span>
-      <a class="more" href="fish/sulisuli-kipanga.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Rabbit Fish (Tafi)" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/tafi.jpg" alt="Rabbit Fish" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/tafi.html">Rabbit Fish</a></h3><span class="en">Tafi</span>
-      <p class="ds">Coastal classic — mild, slightly sweet, takes spices beautifully. Deep-fry whole, grill.</p>
-      <span class="pr">KES 700 / kg</span>
-      <a class="more" href="fish/tafi.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Grouper Fish (Tewa)" data-price="600" data-unit="kg">
-      <div class="im"><img src="images/tewa.jpg" alt="Grouper" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/tewa.html">Grouper Fish</a></h3><span class="en">Tewa</span>
-      <p class="ds">White flaky flesh, mild and clean — suits almost any recipe. Fish curry, frying, coconut stews.</p>
-      <span class="pr">KES 600 / kg</span>
-      <a class="more" href="fish/tewa.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Indian Mackerel (Una)" data-price="600" data-unit="kg">
-      <div class="im"><img src="images/una.jpg" alt="Indian Mackerel" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;UN&lt;/div&gt;'" width="768" height="960"></div>
-      <div class="bd"><h3><a href="fish/una.html">Indian Mackerel</a></h3><span class="en">Una</span>
-      <p class="ds">Firm and flavourful, rich in natural oils. Frying, charcoal grilling, coconut curry.</p>
-      <span class="pr">KES 600 / kg</span>
-      <a class="more" href="fish/una.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Anchovies (Uwono)" data-price="600" data-unit="kg">
-      <div class="im"><img src="images/uwono.jpg" alt="Anchovies" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;UW&lt;/div&gt;'" width="850" height="1133"></div>
-      <div class="bd"><h3><a href="fish/uwono.html">Anchovies</a></h3><span class="en">Uwono</span>
-      <p class="ds">Tiny fish with intense savoury flavour. Crispy frying, spiced dishes, with ugali.</p>
-      <span class="pr">KES 600 / kg</span>
-      <a class="more" href="fish/uwono.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-  </div>
-
-  <h3 class="cat">Fillets <small>· Boneless · per kg</small></h3>
-  <p class="catdesc">Boneless fillets cut fresh to order — no bones, no scaling, no waste. Skin on or off; tell us which when you check out.</p>
-  <div class="grid">
-    <div class="card" data-name="Red Snapper Fillets (boneless)" data-price="1600" data-unit="kg">
-      <div class="im"><img src="images/fillets-snapper.jpg" alt="Red snapper fillets on ice" loading="lazy" width="554" height="554"></div>
-      <div class="bd"><h3><a href="fish/red-snapper-fillets.html">Red Snapper Fillets</a></h3><span class="en">Boneless · skin on or off</span>
-      <p class="ds">The fillet worth paying for — firm white flesh, mildly sweet, no bones, no scaling, no waste. Pan-sear, grill, bake, or drop straight into a coconut curry.</p>
-      <span class="pr">KES 1,600 / kg</span>
-      <a class="more" href="fish/red-snapper-fillets.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="White Snapper Fillets (boneless)" data-price="1600" data-unit="kg">
-      <div class="im"><img src="images/fillets-white-snapper.jpg" alt="White snapper fillets" loading="lazy" width="225" height="225"></div>
-      <div class="bd"><h3><a href="fish/white-snapper-fillets.html">White Snapper Fillets</a></h3><span class="en">Boneless</span>
-      <p class="ds">Clean white flesh, firm and mild — the fillet that suits every recipe and never overpowers a sauce.</p>
-      <span class="pr">KES 1,600 / kg</span>
-      <a class="more" href="fish/white-snapper-fillets.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Tilapia Fillets (boneless)" data-price="1600" data-unit="kg">
-      <div class="im"><img src="images/fillets-tilapia.jpg" alt="Tilapia fillets" loading="lazy" width="554" height="554"></div>
-      <div class="bd"><h3><a href="fish/tilapia-fillets.html">Tilapia Fillets</a></h3><span class="en">Boneless · freshwater</span>
-      <p class="ds">Mild, tender and family-friendly — the easiest fillet to cook and the gentlest on the budget. Pan-fry, bake or stew.</p>
-      <span class="pr">KES 1,600 / kg</span>
-      <a class="more" href="fish/tilapia-fillets.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Red Snapper Fillets — cut from your own fish" data-price="1600" data-unit="kg">
-      <div class="im"><img src="images/fillets.jpg" alt="Fresh cut fillets" loading="lazy" width="900" height="675"></div>
-      <div class="bd"><h3><a href="fish/filleting-service.html">Filleting Service</a></h3><span class="en">Buy whole, take it filleted</span>
-      <p class="ds">Prefer to choose your own snapper from the slab? Buy it whole and we'll fillet it for you before it goes on ice — priced by finished fillet weight.</p>
-      <span class="pr">KES 1,600 / kg</span>
-      <a class="more" href="fish/filleting-service.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-  </div>
-
-  <h3 class="cat">Prawns <small>· Kamba · per kg, in 2 kg batches</small></h3>
-  <p class="catdesc">Six sizes, from statement-piece jumbo to quick-cooking cocktail. Size counts are pieces per kilogram — the fewer the pieces, the bigger the prawn. <b>Every size is sold in 2 kg batches</b> — 2 kg, 4 kg, 6 kg and so on.</p>
-  <div class="grid">
-    <div class="card" data-name="Prawns Jumbo" data-price="4500" data-unit="kg" data-batch="2">
-      <div class="im"><img src="images/prawns-jumbo.jpg" alt="Prawns Jumbo" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/prawns-jumbo.html">Prawns Jumbo</a></h3><span class="en">2–8 pieces / kg</span>
-      <p class="ds">Our largest — extra-large, thick meaty flesh. Charcoal grilling, premium platters.</p>
-      <span class="pr">KES 4,500 / kg</span><span class="batch">Sold in 2 kg batches</span>
-      <a class="more" href="fish/prawns-jumbo.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Prawns King" data-price="3300" data-unit="kg" data-batch="2">
-      <div class="im"><img src="images/prawns-king.jpg" alt="Prawns King" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/prawns-king.html">Prawns King</a></h3><span class="en">8–12 pieces / kg</span>
-      <p class="ds">Firm texture, rich flavour — below jumbo in size, never in quality. Grilling, pan-searing.</p>
-      <span class="pr">KES 3,300 / kg</span><span class="batch">Sold in 2 kg batches</span>
-      <a class="more" href="fish/prawns-king.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Prawns Tiger" data-price="2600" data-unit="kg" data-batch="2">
-      <div class="im"><img src="images/prawns-tiger.jpg" alt="Prawns Tiger" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/prawns-tiger.html">Prawns Tiger</a></h3><span class="en">16–20 pieces / kg</span>
-      <p class="ds">Big and bold with striped shells, strong sweet taste. BBQ, curries, stews.</p>
-      <span class="pr">KES 2,600 / kg</span><span class="batch">Sold in 2 kg batches</span>
-      <a class="more" href="fish/prawns-tiger.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Prawns S1" data-price="2500" data-unit="kg" data-batch="2">
-      <div class="im"><img src="images/prawns-s1.jpg" alt="Prawns S1" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/prawns-s1.html">Prawns S1</a></h3><span class="en">20–30 pieces / kg</span>
-      <p class="ds">The everyday workhorse of coastal cooking. Curries, stir-fries, pasta, pilau.</p>
-      <span class="pr">KES 2,500 / kg</span><span class="batch">Sold in 2 kg batches</span>
-      <a class="more" href="fish/prawns-s1.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Prawns S2" data-price="1600" data-unit="kg" data-batch="2">
-      <div class="im"><img src="images/prawns-s2.jpg" alt="Prawns S2" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/prawns-s2.html">Prawns S2</a></h3><span class="en">50–60 pieces / kg</span>
-      <p class="ds">Small, quick-cooking, soaks up spices beautifully. Stews, sauces, omelettes, rice.</p>
-      <span class="pr">KES 1,600 / kg</span><span class="batch">Sold in 2 kg batches</span>
-      <a class="more" href="fish/prawns-s2.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Prawns Cocktail (Shrimps)" data-price="1200" data-unit="kg" data-batch="2">
-      <div class="im"><img src="images/prawns-cocktail.jpg" alt="Prawns Cocktail" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/prawns-cocktail.html">Prawns Cocktail</a></h3><span class="en">80–100+ pieces / kg</span>
-      <p class="ds">Tiny, delicate, sweet — small in size, big on taste. Soups, prawn bhajia, fried rice.</p>
-      <span class="pr">KES 1,200 / kg</span><span class="batch">Sold in 2 kg batches</span>
-      <a class="more" href="fish/prawns-cocktail.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-  </div>
-
-  <h3 class="cat">Shellfish &amp; More <small>· per kg</small></h3>
-  <p class="catdesc">Octopus, crab, lobster, squid and shellfish — the delicacies of the Swahili coast, straight from the Indian Ocean.</p>
-  <div class="grid">
-    <div class="card" data-name="Crab (Kaa)" data-price="1000" data-unit="kg">
-      <div class="im"><img src="images/kaa.jpg" alt="Crab" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/kaa.html">Crab</a></h3><span class="en">Kaa</span>
-      <p class="ds">Treasured for sweet, delicate meat. Crab in coconut sauce, curries, rich soups.</p>
-      <span class="pr">KES 1,000 / kg</span>
-      <a class="more" href="fish/kaa.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Lobster" data-price="3300" data-unit="kg">
-      <div class="im"><img src="images/lobster.jpg" alt="Lobster" loading="lazy" width="900" height="1200"></div>
-      <div class="bd"><h3><a href="fish/lobster.html">Lobster</a></h3><span class="en">The crown jewel</span>
-      <p class="ds">Firm texture, naturally sweet and delicate. Garlic-butter grilling, steaming, feasts.</p>
-      <span class="pr">KES 3,300 / kg</span>
-      <a class="more" href="fish/lobster.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Calamari / Squid (Ngisi)" data-price="1400" data-unit="kg">
-      <div class="im"><img src="images/ngisi.jpg" alt="Calamari" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/ngisi.html">Calamari · Squid</a></h3><span class="en">Ngisi</span>
-      <p class="ds">Clean taste, tender bite when cooked fast and hot. Crispy rings, garlic butter fry, coconut curry.</p>
-      <span class="pr">KES 1,400 / kg</span>
-      <a class="more" href="fish/ngisi.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Shortfin Squid (Ngisi Mkondo)" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/ngisi-mkondo.jpg" alt="Shortfin squid (Ngisi Mkondo)" loading="lazy" width="387" height="516"></div>
-      <div class="bd"><span class="badge-export">NEW</span><h3><a href="fish/ngisi-mkondo.html">Shortfin Squid</a></h3><span class="en">Ngisi Mkondo · flower squid</span>
-      <p class="ds">Caught at night with ring nets in the deep water off Shimoni. Whole squid at half the calamari price: fry as rings, grill whole, or cook slowly in coconut curry.</p>
-      <span class="pr">KES 700 / kg</span>
-      <a class="more" href="fish/ngisi-mkondo.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Oysters (Chaza)" data-price="40" data-unit="pc" data-weight="0.06">
-      <div class="im"><img src="images/chaza.jpg" alt="Oysters" loading="lazy" width="335" height="597"></div>
-      <div class="bd"><h3><a href="fish/chaza.html">Oysters</a></h3><span class="en">Chaza · per piece</span>
-      <p class="ds">Shucked fresh to order. Eat them raw with lime and pilipili, grill them over charcoal, or bake with garlic butter.</p>
-      <span class="pr">KES 40 each</span>
-      <a class="more" href="fish/chaza.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Mussels (Kome)" data-price="2000" data-unit="kg">
-      <div class="im"><img src="images/kome.jpg" alt="Mussels" loading="lazy" width="447" height="447"></div>
-      <div class="bd"><h3><a href="fish/kome.html">Mussels</a></h3><span class="en">Kome</span>
-      <p class="ds">Sweet, tender and quick — steam them open in coconut milk, garlic and chili in under ten minutes.</p>
-      <span class="pr">KES 2,000 / kg</span>
-      <a class="more" href="fish/kome.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="White Clams" data-price="2500" data-unit="kg">
-      <div class="im"><img src="images/clams.jpg" alt="White clams" loading="lazy" width="218" height="231"></div>
-      <div class="bd"><h3><a href="fish/white-clams.html">White Clams</a></h3><span class="en">Premium shellfish</span>
-      <p class="ds">Delicate and mildly sweet. Steamed with white wine or coconut, tossed through pasta, or dropped into a seafood broth.</p>
-      <span class="pr">KES 2,500 / kg</span>
-      <a class="more" href="fish/white-clams.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Octopus (Pweza)" data-price="1200" data-unit="kg">
-      <div class="im"><img src="images/pweza.jpg" alt="Octopus" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/pweza.html">Octopus</a></h3><span class="en">Pweza</span>
-      <p class="ds">A Swahili coast delicacy — distinctive flavour, satisfying texture. Octopus in coconut sauce, grilling.</p>
-      <span class="pr">KES 1,200 / kg</span>
-      <a class="more" href="fish/pweza.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-  </div>
-
-  <h3 class="cat">Dried, Sea Moss &amp; Honey <small>· per kg · honey per jar</small></h3>
-  <p class="catdesc">Sun-dried the traditional coastal way, plus mineral-rich sea moss farmed on our own shoreline racks and rare mangrove honey — delivered in resealable, leak-proof packaging.</p>
-  <img src="images/mwani-farm.jpg" alt="Sea moss drying racks on the shore" loading="lazy" style="width:100%;max-height:260px;object-fit:cover;border-radius:16px;margin-bottom:1.1rem" width="950" height="1266">
-  <div class="grid">
-    <div class="card" data-name="Dried Anchovies (Katashingo)" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/katashingo.jpg" alt="Dried Anchovies" loading="lazy"></div>
-      <div class="bd"><h3><a href="fish/katashingo.html">Dried Anchovies</a></h3><span class="en">Katashingo</span>
-      <p class="ds">High in protein, calcium and omega-3, deep concentrated flavour. Fry crispy, boost stews and ugali.</p>
-      <span class="pr">KES 700 / kg</span>
-      <a class="more" href="fish/katashingo.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Dried Sardines (Simusimu Wakavu)" data-price="700" data-unit="kg">
-      <div class="im"><img src="images/simusimu-wakavu.jpg" alt="Dried sardines" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;SW&lt;/div&gt;'"></div>
-      <div class="bd"><h3>Dried Sardines</h3><span class="en">Simusimu Wakavu</span>
-      <p class="ds">Sun-dried whole sardines — the same small oily fish, concentrated. Deep savoury flavour for stews, ugali and coconut sauces, and they keep for months without a fridge.</p>
-      <span class="pr">KES 700 / kg</span>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Dried Seamoss - Uncleaned (Mwani Mkavu)" data-price="600" data-unit="kg">
-      <div class="im"><img src="images/mwani-mkavu.jpg" alt="Dried sea moss uncleaned" loading="lazy" onerror="this.parentNode.outerHTML=\'&lt;div class=\\'ph\\'&gt;MW&lt;/div&gt;\'" width="800" height="1422"></div>
-      <div class="bd"><h3><a href="fish/mwani-mkavu.html">Dried Sea Moss — Uncleaned</a></h3><span class="en">Mwani Mkavu</span>
-      <p class="ds">Farmed and sun-dried on the shore, natural form — rinse and soak before use. Sea moss gel, smoothies, soups.</p>
-      <span class="pr">KES 600 / kg</span>
-      <a class="more" href="fish/mwani-mkavu.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Dried Seamoss - Cleaned (Mwani Mkavu Msafi)" data-price="900" data-unit="kg">
-      <div class="im"><img src="images/mwani-msafi.jpg" alt="Dried sea moss cleaned" loading="lazy" onerror="this.parentNode.outerHTML=\'&lt;div class=\\'ph\\'&gt;MM&lt;/div&gt;\'" width="800" height="1422"></div>
-      <div class="bd"><h3><a href="fish/mwani-msafi.html">Dried Sea Moss — Cleaned</a></h3><span class="en">Mwani Mkavu Msafi</span>
-      <p class="ds">Washed, sorted and sun-dried golden — soak and blend straight away, no cleaning needed. Gel, smoothies, skincare.</p>
-      <span class="pr">KES 900 / kg</span>
-      <a class="more" href="fish/mwani-msafi.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Seamoss Powder (Unga wa Mwani)" data-price="2000" data-unit="kg">
-      <div class="im"><img src="images/unga-mwani.jpg" alt="Sea moss powder" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;UM&lt;/div&gt;'"></div>
-      <div class="bd"><h3><a href="fish/unga-wa-mwani.html">Sea Moss Powder</a></h3><span class="en">Unga wa Mwani</span>
-      <p class="ds">Ground fine — a spoonful, no soaking or blending. Smoothies, juices, soups, baking.</p>
-      <span class="pr">KES 2,000 / kg</span>
-      <a class="more" href="fish/unga-wa-mwani.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Mangrove Honey (Asali ya Mikoko) — 500g jar" data-price="900" data-unit="pc" data-weight="0.5">
-      <div class="im"><img src="images/asali-mikoko.jpg" alt="Mangrove honey" loading="lazy" onerror="this.parentNode.outerHTML=\'&lt;div class=\\'ph\\'&gt;AS&lt;/div&gt;\'" width="800" height="1200"></div>
-      <div class="bd"><h3><a href="fish/asali-ya-mikoko.html">Mangrove Honey</a></h3><span class="en">Asali ya Mikoko · 500g jar</span>
-      <p class="ds">Rare dark honey from the coastal mangrove forests of the Shimoni coast — a rich flavour ordinary honey can't match. Sealed 500g jar.</p>
-      <span class="pr">KES 900 / jar</span>
-      <a class="more" href="fish/asali-ya-mikoko.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
-    </div>
-  </div>
-
-  <h3 class="cat">Dried Prawns <small>· Kamba Wakavu</small></h3>
-  <p class="catdesc">Sun-dried whole prawns — the coast's secret flavour weapon. Sold in sealed 500g packs or by the kilo.</p>
-  <div class="grid">
-    <div class="card" data-name="Dried Prawns (Kamba Wakavu) — 500g pack" data-price="2000" data-unit="pc" data-weight="0.5">
-      <div class="im"><img src="images/kamba-wakavu.jpg" alt="Dried prawns" loading="lazy" width="800" height="1066"></div>
-      <div class="bd"><span class="badge-export">PREMIUM</span><h3><a href="fish/dried-prawns-500g.html">Dried Prawns</a></h3><span class="en">Kamba Wakavu · 500g pack</span>
-      <p class="ds">Sun-dried whole prawns with an intense, concentrated sweetness. A pinch transforms pilau, stews, coconut sauces and vegetables.</p>
-      <span class="pr">KES 2,000 / 500g pack</span>
-      <a class="more" href="fish/dried-prawns-500g.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
-    </div>
-    <div class="card" data-name="Dried Prawns (Kamba Wakavu) — 1 kg" data-price="4000" data-unit="kg">
-      <div class="im"><img src="images/kamba-wakavu-2.jpg" alt="Dried prawns, bulk" loading="lazy" width="800" height="1066"></div>
-      <div class="bd"><span class="badge-export">PREMIUM</span><h3><a href="fish/dried-prawns-1kg.html">Dried Prawns — 1 kg</a></h3><span class="en">Kamba Wakavu · by the kilo</span>
-      <p class="ds">The full kilo for households that cook with them often, and for shops and restaurants. Same sun-dried quality, better value.</p>
-      <span class="pr">KES 4,000 / kg</span>
-      <a class="more" href="fish/dried-prawns-1kg.html">Full details, cooking &amp; storage →</a>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
-    </div>
-  </div>
-
-  <h3 class="cat" id="feeds">Animal Feeds <small>&middot; Chakula cha Kuku na Mifugo &middot; per sack</small></h3>
-  <p class="catdesc">Fish protein for poultry and livestock, made from dried anchovies. Sold by the sack, not the kilo &mdash; and it travels dry, so there is no cooler box and no ice to pay for.</p>
-  <div class="grid">
-    <div class="card" data-name="Chicken &amp; Livestock Feed — dried anchovy, 7 kg sack" data-price="1000" data-unit="pc" data-weight="0">
-      <div class="im"><img src="images/feed-kuku.jpg" alt="Whole sun-dried anchovies for chicken and livestock feed" loading="lazy" width="858" height="860" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;CK&lt;/div&gt;'"></div>
-      <div class="bd"><h3>Chicken &amp; Livestock Feed</h3><span class="en">Chakula cha Kuku na Mifugo &middot; 7 kg sack</span>
-      <p class="ds">Whole sun-dried anchovies, heads and all — fish protein for layers, broilers and livestock. A 7 kg sack at KES 1,000 works out at roughly 143 a kilo, a fraction of the table-grade price.</p>
-      <span class="pr">KES 1,000 / 7 kg sack</span>
-      <button class="add">Add to cart</button>
-      <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
-    </div>
-  </div>
-
-<section class="psec qcp"><h2>Checked before the box is closed</h2><p class="qcl">Every fish is looked over by hand before it is packed. These are the four things we check, and they are the same four you should check when it reaches you.</p><ul class="qcgrid"><li><b>Eyes</b><span>Clear and full. Never cloudy or sunken.</span></li><li><b>Gills</b><span>Lifted and looked at. Deep red, not brown or grey.</span></li><li><b>Flesh</b><span>Pressed with a finger. It springs back.</span></li><li><b>Smell</b><span>Clean sea. Never ammonia.</span></li></ul><div class="qcprov"><div><span>Landed at</span><b>Shimoni and the Pemba Channel, Kwale County</b></div><div><span>Caught by</span><b>Handline and small-net fishing from open wooden boats</b></div></div><p class="qcpack"><b>Then it is packed.</b> On ice, in a sealed EPS cooler that holds cold for up to 72 hours. Mombasa goes the same day by rider; everywhere else travels by express courier or bus.</p><p class="qcguar">Do these four checks yourself when it arrives. If any of them fails, send one photograph within 24 hours and we replace the item or refund it &mdash; we never ask you to send fish back. <a href="policies.html">Read the guarantee</a>.</p></section>
-
   <h3 class="cat" id="boxes">Ready-made Boxes <small>· Chagua na uende · one price, one tap</small></h3>
   <p class="catdesc">Built by us, so you don't have to guess. Every box is priced below what the same seafood costs on its own — and each one is balanced for a particular table: a wedding, a boil, a grill, a Sunday at home.</p>
 
@@ -628,7 +234,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
             <span class="was">KES 2,400</span>
             <span class="save">Save 200</span>
           </div>
-          <div class="card" data-name="The Pilau Box (3 kg everyday box)" data-price="2200" data-unit="pc" data-weight="3" style="background:none;border:0;box-shadow:none;display:block;padding:0">
+          <div class="card" data-id="the-pilau-box-3-kg-everyday-box" data-cat="Ready-made Boxes" data-tags="curry" data-name="The Pilau Box (3 kg everyday box)" data-price="2200" data-unit="pc" data-weight="3" style="background:none;border:0;box-shadow:none;display:block;padding:0">
             <div class="bd" style="padding:0">
               <button class="add">Add the Pilau box</button>
               <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div>
@@ -662,7 +268,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
             <span class="was">KES 3,200</span>
             <span class="save">Save 300</span>
           </div>
-          <div class="card" data-name="The Familia Box (4 kg family box)" data-price="2900" data-unit="pc" data-weight="4" style="background:none;border:0;box-shadow:none;display:block;padding:0">
+          <div class="card" data-id="the-familia-box-4-kg-family-box" data-cat="Ready-made Boxes" data-tags="" data-name="The Familia Box (4 kg family box)" data-price="2900" data-unit="pc" data-weight="4" style="background:none;border:0;box-shadow:none;display:block;padding:0">
             <div class="bd" style="padding:0">
               <button class="add">Add the Familia box</button>
               <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div>
@@ -695,7 +301,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
             <span class="was">KES 3,650</span>
             <span class="save">Save 350</span>
           </div>
-          <div class="card" data-name="The Wawili Box (1.5 kg dinner for two)" data-price="3300" data-unit="pc" data-weight="1.5" style="background:none;border:0;box-shadow:none;display:block;padding:0">
+          <div class="card" data-id="the-wawili-box-1-5-kg-dinner-for-two" data-cat="Ready-made Boxes" data-tags="" data-name="The Wawili Box (1.5 kg dinner for two)" data-price="3300" data-unit="pc" data-weight="1.5" style="background:none;border:0;box-shadow:none;display:block;padding:0">
             <div class="bd" style="padding:0">
               <button class="add">Add the Wawili box</button>
               <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div>
@@ -730,7 +336,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
             <span class="was">KES 4,100</span>
             <span class="save">Save 500</span>
           </div>
-          <div class="card" data-name="The Choma Box (3 kg grill box)" data-price="3600" data-unit="pc" data-weight="3" style="background:none;border:0;box-shadow:none;display:block;padding:0">
+          <div class="card" data-id="the-choma-box-3-kg-grill-box" data-cat="Ready-made Boxes" data-tags="grill" data-name="The Choma Box (3 kg grill box)" data-price="3600" data-unit="pc" data-weight="3" style="background:none;border:0;box-shadow:none;display:block;padding:0">
             <div class="bd" style="padding:0">
               <button class="add">Add the Choma box</button>
               <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div>
@@ -764,7 +370,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
             <span class="was">KES 4,100</span>
             <span class="save">Save 400</span>
           </div>
-          <div class="card" data-name="The Kamba Box (2.5 kg prawn box)" data-price="3700" data-unit="pc" data-weight="2.5" style="background:none;border:0;box-shadow:none;display:block;padding:0">
+          <div class="card" data-id="the-kamba-box-2-5-kg-prawn-box" data-cat="Ready-made Boxes" data-tags="curry grill" data-name="The Kamba Box (2.5 kg prawn box)" data-price="3700" data-unit="pc" data-weight="2.5" style="background:none;border:0;box-shadow:none;display:block;padding:0">
             <div class="bd" style="padding:0">
               <button class="add">Add the Kamba box</button>
               <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div>
@@ -799,7 +405,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
             <span class="was">KES 6,350</span>
             <span class="save">Save 650</span>
           </div>
-          <div class="card" data-name="The Seafood Boil Combo (4 kg)" data-price="5700" data-unit="pc" data-weight="4" style="background:none;border:0;box-shadow:none;display:block;padding:0">
+          <div class="card" data-id="the-seafood-boil-combo-4-kg" data-cat="Ready-made Boxes" data-tags="curry" data-name="The Seafood Boil Combo (4 kg)" data-price="5700" data-unit="pc" data-weight="4" style="background:none;border:0;box-shadow:none;display:block;padding:0">
             <div class="bd" style="padding:0">
               <button class="add">Add the Boil box</button>
               <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div>
@@ -836,7 +442,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
             <span class="was">KES 10,700</span>
             <span class="save">Save 1,200</span>
           </div>
-          <div class="card" data-name="The Bwanaharusi Special (6 kg celebration box)" data-price="9500" data-unit="pc" data-weight="6" style="background:none;border:0;box-shadow:none;display:block;padding:0">
+          <div class="card" data-id="the-bwanaharusi-special-6-kg-celebration" data-cat="Ready-made Boxes" data-tags="" data-name="The Bwanaharusi Special (6 kg celebration box)" data-price="9500" data-unit="pc" data-weight="6" style="background:none;border:0;box-shadow:none;display:block;padding:0">
             <div class="bd" style="padding:0">
               <button class="add">Add the Bwanaharusi box</button>
               <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div>
@@ -851,31 +457,483 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   </div>
 
 
-  <h3 class="cat">Cooler Boxes <small>· EPS foam · per piece</small></h3>
+  <h3 class="cat" id="whole">Whole Fish <small>· Samaki Wazima · per kg</small></h3>
+  <p class="catdesc">Whole reef and ocean fish, cleaned to your preference — scaled, gutted, filleted, or left whole. Caught by the small boats of Shimoni.</p>
+  <div class="grid">
+    <div class="card" data-id="changu" data-cat="Whole Fish" data-tags="curry grill" data-name="Emperor Fish (Changu)" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/changu.jpg" alt="Emperor Fish" loading="lazy" width="900" height="1125"></div>
+      <div class="bd"><h3><a href="fish/changu.html">Emperor Fish</a></h3><span class="en">Changu</span>
+      <p class="ds">Best-loved reef fish — firm white flesh, mild taste, few bones. Fry whole, grill, or coconut sauce.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/changu.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn" aria-label="less">−</button><span class="n">0 kg</span><button class="pl" aria-label="more">+</button></div></div>
+    </div>
+    <div class="card" data-id="jodari" data-cat="Whole Fish" data-tags="grill" data-name="Tuna Fish (Jodari)" data-price="1000" data-unit="kg">
+      <div class="im"><img src="images/jodari.jpg" alt="Tuna Fish" loading="lazy" width="640" height="1317"></div>
+      <div class="bd"><h3><a href="fish/jodari.html">Tuna Fish</a></h3><span class="en">Jodari</span>
+      <p class="ds">Deep red, firm, protein-rich meat. Steaks, searing, grilling, or sushi-style.</p>
+      <span class="pr">KES 1,000 / kg</span>
+      <a class="more" href="fish/jodari.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="kolekole" data-cat="Whole Fish" data-tags="curry grill" data-name="Trevally Fish (Kolekole)" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/kolekole.jpg" alt="Trevally Fish" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/kolekole.html">Trevally Fish</a></h3><span class="en">Kolekole</span>
+      <p class="ds">Strong, meaty fish with a rich savoury taste. Frying, charcoal grilling, hearty stews.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/kolekole.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="tengesi" data-cat="Whole Fish" data-tags="curry grill" data-name="Barracuda (Tengesi)" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/tengesi.jpg" alt="Barracuda" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/tengesi.html">Barracuda</a></h3><span class="en">Tengesi</span>
+      <p class="ds">Long, lean hunter with firm white flesh that holds its shape. Thick steaks for the grill, chunks for curry, or fried.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/tengesi.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="mkundaji" data-cat="Whole Fish" data-tags="grill" data-name="Red Mullet (Mkundaji)" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/mkundaji.jpg" alt="Red Mullet" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/mkundaji.html">Red Mullet</a></h3><span class="en">Mkundaji</span>
+      <p class="ds">Delicate flesh, subtly sweet flavour. Fry whole, grill, or light coconut sauces.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/mkundaji.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="mkizi" data-cat="Whole Fish" data-tags="curry grill" data-name="White Mullet (Mkizi)" data-price="600" data-unit="kg">
+      <div class="im"><img src="images/mkizi.jpg" alt="White Mullet" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/mkizi.html">White Mullet</a></h3><span class="en">Mkizi</span>
+      <p class="ds">Silver inshore fish with firm white flesh and a taste of its own — never bland. Fry it whole until the skin crisps, or score it and put it over charcoal.</p>
+      <span class="pr">KES 600 / kg</span>
+      <a class="more" href="fish/mkizi.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="nguru" data-cat="Whole Fish" data-tags="curry grill" data-name="King Fish (Nguru)" data-price="1200" data-unit="kg">
+      <div class="im"><img src="images/nguru.jpg" alt="King Fish" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/nguru.html">King Fish</a></h3><span class="en">Nguru</span>
+      <p class="ds">Pride of the Swahili coast — firm, steak-like flesh. Thick steaks, grilling, biryani.</p>
+      <span class="pr">KES 1,200 / kg</span>
+      <a class="more" href="fish/nguru.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="papa" data-cat="Whole Fish" data-tags="boneless curry" data-name="Shark Steak (Papa Mbichi)" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/papa.jpg" alt="Shark Steak" loading="lazy" width="624" height="780"></div>
+      <div class="bd"><h3><a href="fish/papa.html">Shark Steak</a></h3><span class="en">Papa Mbichi</span>
+      <p class="ds">Firm, dense, boneless meat with coastal character. Frying, spiced stews.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/papa.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="pono" data-cat="Whole Fish" data-tags="curry" data-name="Parrot Fish (Pono)" data-price="600" data-unit="kg">
+      <div class="im"><img src="images/pono.jpg" alt="Parrot Fish" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/pono.html">Parrot Fish</a></h3><span class="en">Pono</span>
+      <p class="ds">Colourful reef fish — tender white flesh, gently sweet. Fry whole, roast, coconut sauces.</p>
+      <span class="pr">KES 600 / kg</span>
+      <a class="more" href="fish/pono.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="red-snapper" data-cat="Whole Fish" data-tags="grill" data-name="Red Snapper" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/red-snapper.jpg" alt="Red Snapper" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/red-snapper.html">Red Snapper</a></h3><span class="en">Kiunga</span>
+      <p class="ds">Prized worldwide — firm white flesh, mildly sweet. Grill whole, steam, pan-fry.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/red-snapper.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="salmon" data-cat="Whole Fish" data-tags="grill" data-name="Salmon Steak (imported)" data-price="6000" data-unit="kg">
+      <div class="im"><img src="images/salmon.jpg" alt="Salmon steaks" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;SA&lt;/div&gt;'"></div>
+      <div class="bd"><span class="badge-export">IMPORTED</span><h3><a href="fish/salmon.html">Salmon</a></h3><span class="en">Steaks · not Indian Ocean</span>
+      <p class="ds">Rich, buttery orange flesh with high omega-3. Sear it, roast it, or serve it raw. Imported cold-chain — the one fish on this list our boats don't catch.</p>
+      <span class="pr">KES 6,000 / kg</span>
+      <a class="more" href="fish/salmon.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="simusimu" data-cat="Whole Fish" data-tags="grill" data-name="Sardines (Simusimu)" data-price="600" data-unit="kg">
+      <div class="im"><img src="images/simusimu.jpg" alt="Sardines" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;SI&lt;/div&gt;'"></div>
+      <div class="bd"><h3><a href="fish/simusimu.html">Sardines</a></h3><span class="en">Simusimu</span>
+      <p class="ds">Small oily fish packed with omega-3. Crispy frying, grilling, coastal stews.</p>
+      <span class="pr">KES 600 / kg</span>
+      <a class="more" href="fish/simusimu.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="songoro" data-cat="Whole Fish" data-tags="grill" data-name="Cobia (Songoro)" data-price="800" data-unit="kg">
+      <div class="im"><img src="images/songoro.jpg" alt="Cobia" loading="lazy" onerror="this.parentNode.outerHTML=\'&lt;div class=\\'ph\\'&gt;SO&lt;/div&gt;\'" width="651" height="869"></div>
+      <div class="bd"><h3><a href="fish/songoro.html">Cobia</a></h3><span class="en">Songoro</span>
+      <p class="ds">Cut into thick white steaks — dense like tuna but milder, with almost no small bones. Searing, grilling, frying, curries.</p>
+      <span class="pr">KES 800 / kg</span>
+      <a class="more" href="fish/songoro.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="sulisuli" data-cat="Whole Fish" data-tags="grill" data-name="Sail Fish (Sulisuli)" data-price="800" data-unit="kg">
+      <div class="im"><img src="images/sulisuli.jpg" alt="Sail Fish" loading="lazy" width="720" height="900"></div>
+      <div class="bd"><h3><a href="fish/sulisuli.html">Sail Fish</a></h3><span class="en">Sulisuli</span>
+      <p class="ds">Big-game ocean fish, bold distinctive flavour. Steaks, charcoal grilling, smoking.</p>
+      <span class="pr">KES 800 / kg</span>
+      <a class="more" href="fish/sulisuli.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="sulisuli-kipanga" data-cat="Whole Fish" data-tags="grill" data-name="Swordfish (Sulisuli Kipanga)" data-price="800" data-unit="kg">
+      <div class="im"><img src="images/sulisuli-kipanga.jpg" alt="Swordfish" loading="lazy" width="769" height="960"></div>
+      <div class="bd"><h3><a href="fish/sulisuli-kipanga.html">Swordfish</a></h3><span class="en">Sulisuli Kipanga</span>
+      <p class="ds">King of the BBQ — dense steaks that hold together over hot coals. Grill, sear, skewer.</p>
+      <span class="pr">KES 800 / kg</span>
+      <a class="more" href="fish/sulisuli-kipanga.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="tafi" data-cat="Whole Fish" data-tags="grill" data-name="Rabbit Fish (Tafi)" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/tafi.jpg" alt="Rabbit Fish" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/tafi.html">Rabbit Fish</a></h3><span class="en">Tafi</span>
+      <p class="ds">Coastal classic — mild, slightly sweet, takes spices beautifully. Deep-fry whole, grill.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/tafi.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="tewa" data-cat="Whole Fish" data-tags="curry" data-name="Grouper Fish (Tewa)" data-price="600" data-unit="kg">
+      <div class="im"><img src="images/tewa.jpg" alt="Grouper" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/tewa.html">Grouper Fish</a></h3><span class="en">Tewa</span>
+      <p class="ds">White flaky flesh, mild and clean — suits almost any recipe. Fish curry, frying, coconut stews.</p>
+      <span class="pr">KES 600 / kg</span>
+      <a class="more" href="fish/tewa.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="una" data-cat="Whole Fish" data-tags="curry grill" data-name="Indian Mackerel (Una)" data-price="600" data-unit="kg">
+      <div class="im"><img src="images/una.jpg" alt="Indian Mackerel" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;UN&lt;/div&gt;'" width="768" height="960"></div>
+      <div class="bd"><h3><a href="fish/una.html">Indian Mackerel</a></h3><span class="en">Una</span>
+      <p class="ds">Firm and flavourful, rich in natural oils. Frying, charcoal grilling, coconut curry.</p>
+      <span class="pr">KES 600 / kg</span>
+      <a class="more" href="fish/una.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="uwono" data-cat="Whole Fish" data-tags="" data-name="Anchovies (Uwono)" data-price="600" data-unit="kg">
+      <div class="im"><img src="images/uwono.jpg" alt="Anchovies" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;UW&lt;/div&gt;'" width="850" height="1133"></div>
+      <div class="bd"><h3><a href="fish/uwono.html">Anchovies</a></h3><span class="en">Uwono</span>
+      <p class="ds">Tiny fish with intense savoury flavour. Crispy frying, spiced dishes, with ugali.</p>
+      <span class="pr">KES 600 / kg</span>
+      <a class="more" href="fish/uwono.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+  </div>
+
+  <h3 class="cat" id="fillets">Fillets <small>· Boneless · per kg</small></h3>
+  <p class="catdesc">Boneless fillets cut fresh to order — no bones, no scaling, no waste. Skin on or off; tell us which when you check out.</p>
+  <div class="grid">
+    <div class="card" data-id="red-snapper-fillets" data-cat="Fillets" data-tags="boneless curry grill" data-name="Red Snapper Fillets (boneless)" data-price="1600" data-unit="kg">
+      <div class="im"><img src="images/fillets-snapper.jpg" alt="Red snapper fillets on ice" loading="lazy" width="554" height="554"></div>
+      <div class="bd"><h3><a href="fish/red-snapper-fillets.html">Red Snapper Fillets</a></h3><span class="en">Boneless · skin on or off</span>
+      <p class="ds">The fillet worth paying for — firm white flesh, mildly sweet, no bones, no scaling, no waste. Pan-sear, grill, bake, or drop straight into a coconut curry.</p>
+      <span class="pr">KES 1,600 / kg</span>
+      <a class="more" href="fish/red-snapper-fillets.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="white-snapper-fillets" data-cat="Fillets" data-tags="boneless curry" data-name="White Snapper Fillets (boneless)" data-price="1600" data-unit="kg">
+      <div class="im"><img src="images/fillets-white-snapper.jpg" alt="White snapper fillets" loading="lazy" width="225" height="225"></div>
+      <div class="bd"><h3><a href="fish/white-snapper-fillets.html">White Snapper Fillets</a></h3><span class="en">Boneless</span>
+      <p class="ds">Clean white flesh, firm and mild — the fillet that suits every recipe and never overpowers a sauce.</p>
+      <span class="pr">KES 1,600 / kg</span>
+      <a class="more" href="fish/white-snapper-fillets.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="tilapia-fillets" data-cat="Fillets" data-tags="boneless curry" data-name="Tilapia Fillets (boneless)" data-price="1600" data-unit="kg">
+      <div class="im"><img src="images/fillets-tilapia.jpg" alt="Tilapia fillets" loading="lazy" width="554" height="554"></div>
+      <div class="bd"><h3><a href="fish/tilapia-fillets.html">Tilapia Fillets</a></h3><span class="en">Boneless · freshwater</span>
+      <p class="ds">Mild, tender and family-friendly — the easiest fillet to cook and the gentlest on the budget. Pan-fry, bake or stew.</p>
+      <span class="pr">KES 1,600 / kg</span>
+      <a class="more" href="fish/tilapia-fillets.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="filleting-service" data-cat="Fillets" data-tags="boneless curry grill" data-name="Red Snapper Fillets — cut from your own fish" data-price="1600" data-unit="kg">
+      <div class="im"><img src="images/fillets.jpg" alt="Fresh cut fillets" loading="lazy" width="900" height="675"></div>
+      <div class="bd"><h3><a href="fish/filleting-service.html">Filleting Service</a></h3><span class="en">Buy whole, take it filleted</span>
+      <p class="ds">Prefer to choose your own snapper from the slab? Buy it whole and we fillet it for you before it goes on ice. You pay KES 1,600 per kg of finished fillet, and the fish is included — nothing extra for the whole fish.</p>
+      <span class="pr">KES 1,600 / kg</span>
+      <a class="more" href="fish/filleting-service.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+  </div>
+
+  <h3 class="cat" id="prawns">Prawns <small>· Kamba · per kg, in 2 kg batches</small></h3>
+  <p class="catdesc">Six sizes, from statement-piece jumbo to quick-cooking cocktail. Size counts are pieces per kilogram — the fewer the pieces, the bigger the prawn. <b>Every size is sold in 2 kg batches</b> — 2 kg, 4 kg, 6 kg and so on.</p>
+  <div class="grid">
+    <div class="card" data-id="prawns-jumbo" data-cat="Prawns" data-tags="curry grill" data-name="Prawns Jumbo" data-price="4500" data-unit="kg" data-batch="2">
+      <div class="im"><img src="images/prawns-jumbo.jpg" alt="Prawns Jumbo" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/prawns-jumbo.html">Prawns Jumbo</a></h3><span class="en">2–8 pieces / kg</span>
+      <p class="ds">Our largest — extra-large, thick meaty flesh. Charcoal grilling, premium platters.</p>
+      <span class="pr">KES 4,500 / kg</span><span class="batch">Sold in 2 kg batches</span>
+      <a class="more" href="fish/prawns-jumbo.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="prawns-king" data-cat="Prawns" data-tags="curry grill" data-name="Prawns King" data-price="3300" data-unit="kg" data-batch="2">
+      <div class="im"><img src="images/prawns-king.jpg" alt="Prawns King" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/prawns-king.html">Prawns King</a></h3><span class="en">8–12 pieces / kg</span>
+      <p class="ds">Firm texture, rich flavour — below jumbo in size, never in quality. Grilling, pan-searing.</p>
+      <span class="pr">KES 3,300 / kg</span><span class="batch">Sold in 2 kg batches</span>
+      <a class="more" href="fish/prawns-king.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="prawns-tiger" data-cat="Prawns" data-tags="curry grill" data-name="Prawns Tiger" data-price="2600" data-unit="kg" data-batch="2">
+      <div class="im"><img src="images/prawns-tiger.jpg" alt="Prawns Tiger" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/prawns-tiger.html">Prawns Tiger</a></h3><span class="en">16–20 pieces / kg</span>
+      <p class="ds">Big and bold with striped shells, strong sweet taste. BBQ, curries, stews.</p>
+      <span class="pr">KES 2,600 / kg</span><span class="batch">Sold in 2 kg batches</span>
+      <a class="more" href="fish/prawns-tiger.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="prawns-s1" data-cat="Prawns" data-tags="curry grill" data-name="Prawns S1" data-price="2500" data-unit="kg" data-batch="2">
+      <div class="im"><img src="images/prawns-s1.jpg" alt="Prawns S1" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/prawns-s1.html">Prawns S1</a></h3><span class="en">20–30 pieces / kg</span>
+      <p class="ds">The everyday workhorse of coastal cooking. Curries, stir-fries, pasta, pilau.</p>
+      <span class="pr">KES 2,500 / kg</span><span class="batch">Sold in 2 kg batches</span>
+      <a class="more" href="fish/prawns-s1.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="prawns-s2" data-cat="Prawns" data-tags="curry" data-name="Prawns S2" data-price="1600" data-unit="kg" data-batch="2">
+      <div class="im"><img src="images/prawns-s2.jpg" alt="Prawns S2" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/prawns-s2.html">Prawns S2</a></h3><span class="en">50–60 pieces / kg</span>
+      <p class="ds">Small, quick-cooking, soaks up spices beautifully. Stews, sauces, omelettes, rice.</p>
+      <span class="pr">KES 1,600 / kg</span><span class="batch">Sold in 2 kg batches</span>
+      <a class="more" href="fish/prawns-s2.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="prawns-cocktail" data-cat="Prawns" data-tags="curry" data-name="Prawns Cocktail (Shrimps)" data-price="1200" data-unit="kg" data-batch="2">
+      <div class="im"><img src="images/prawns-cocktail.jpg" alt="Prawns Cocktail" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/prawns-cocktail.html">Prawns Cocktail</a></h3><span class="en">80–100+ pieces / kg</span>
+      <p class="ds">Tiny, delicate, sweet — small in size, big on taste. Soups, prawn bhajia, fried rice.</p>
+      <span class="pr">KES 1,200 / kg</span><span class="batch">Sold in 2 kg batches</span>
+      <a class="more" href="fish/prawns-cocktail.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+  </div>
+
+  <h3 class="cat" id="shellfish">Shellfish &amp; More <small>· per kg</small></h3>
+  <p class="catdesc">Octopus, crab, lobster, squid and shellfish — the delicacies of the Swahili coast, straight from the Indian Ocean.</p>
+  <div class="grid">
+    <div class="card" data-id="kaa" data-cat="Shellfish &amp; More" data-tags="curry" data-name="Crab (Kaa)" data-price="1000" data-unit="kg">
+      <div class="im"><img src="images/kaa.jpg" alt="Crab" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/kaa.html">Crab</a></h3><span class="en">Kaa</span>
+      <p class="ds">Treasured for sweet, delicate meat. Crab in coconut sauce, curries, rich soups.</p>
+      <span class="pr">KES 1,000 / kg</span>
+      <a class="more" href="fish/kaa.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="lobster" data-cat="Shellfish &amp; More" data-tags="grill" data-name="Lobster" data-price="3300" data-unit="kg">
+      <div class="im"><img src="images/lobster.jpg" alt="Lobster" loading="lazy" width="900" height="1200"></div>
+      <div class="bd"><h3><a href="fish/lobster.html">Lobster</a></h3><span class="en">The crown jewel</span>
+      <p class="ds">Firm texture, naturally sweet and delicate. Garlic-butter grilling, steaming, feasts.</p>
+      <span class="pr">KES 3,300 / kg</span>
+      <a class="more" href="fish/lobster.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="ngisi" data-cat="Shellfish &amp; More" data-tags="boneless curry" data-name="Calamari / Squid (Ngisi)" data-price="1400" data-unit="kg">
+      <div class="im"><img src="images/ngisi.jpg" alt="Calamari" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/ngisi.html">Calamari · Squid</a></h3><span class="en">Ngisi</span>
+      <p class="ds">Clean taste, tender bite when cooked fast and hot. Crispy rings, garlic butter fry, coconut curry.</p>
+      <span class="pr">KES 1,400 / kg</span>
+      <a class="more" href="fish/ngisi.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="ngisi-mkondo" data-cat="Shellfish &amp; More" data-tags="boneless curry" data-name="Shortfin Squid (Ngisi Mkondo)" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/ngisi-mkondo.jpg" alt="Shortfin squid (Ngisi Mkondo)" loading="lazy" width="387" height="516"></div>
+      <div class="bd"><span class="badge-export">NEW</span><h3><a href="fish/ngisi-mkondo.html">Shortfin Squid</a></h3><span class="en">Ngisi Mkondo · flower squid</span>
+      <p class="ds">Caught at night with ring nets in the deep water off Shimoni. Whole squid at half the calamari price: fry as rings, grill whole, or cook slowly in coconut curry.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/ngisi-mkondo.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="chaza" data-cat="Shellfish &amp; More" data-tags="grill" data-name="Oysters (Chaza)" data-price="40" data-unit="pc" data-weight="0.06">
+      <div class="im"><img src="images/chaza.jpg" alt="Oysters" loading="lazy" width="335" height="597"></div>
+      <div class="bd"><h3><a href="fish/chaza.html">Oysters</a></h3><span class="en">Chaza · per piece</span>
+      <p class="ds">Shucked fresh to order. Eat them raw with lime and pilipili, grill them over charcoal, or bake with garlic butter.</p>
+      <span class="pr">KES 40 each</span>
+      <a class="more" href="fish/chaza.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="kome" data-cat="Shellfish &amp; More" data-tags="curry" data-name="Mussels (Kome)" data-price="2000" data-unit="kg">
+      <div class="im"><img src="images/kome.jpg" alt="Mussels" loading="lazy" width="447" height="447"></div>
+      <div class="bd"><h3><a href="fish/kome.html">Mussels</a></h3><span class="en">Kome</span>
+      <p class="ds">Sweet, tender and quick — steam them open in coconut milk, garlic and chili in under ten minutes.</p>
+      <span class="pr">KES 2,000 / kg</span>
+      <a class="more" href="fish/kome.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="white-clams" data-cat="Shellfish &amp; More" data-tags="curry" data-name="White Clams" data-price="2500" data-unit="kg">
+      <div class="im"><img src="images/clams.jpg" alt="White clams" loading="lazy" width="218" height="231"></div>
+      <div class="bd"><h3><a href="fish/white-clams.html">White Clams</a></h3><span class="en">Premium shellfish</span>
+      <p class="ds">Delicate and mildly sweet. Steamed with white wine or coconut, tossed through pasta, or dropped into a seafood broth.</p>
+      <span class="pr">KES 2,500 / kg</span>
+      <a class="more" href="fish/white-clams.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="pweza" data-cat="Shellfish &amp; More" data-tags="boneless curry grill" data-name="Octopus (Pweza)" data-price="1200" data-unit="kg">
+      <div class="im"><img src="images/pweza.jpg" alt="Octopus" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/pweza.html">Octopus</a></h3><span class="en">Pweza</span>
+      <p class="ds">A Swahili coast delicacy — distinctive flavour, satisfying texture. Octopus in coconut sauce, grilling.</p>
+      <span class="pr">KES 1,200 / kg</span>
+      <a class="more" href="fish/pweza.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+  </div>
+
+  <h3 class="cat" id="dried">Dried, Sea Moss &amp; Honey <small>· per kg · honey per jar</small></h3>
+  <p class="catdesc">Sun-dried the traditional coastal way, plus mineral-rich sea moss farmed on our own shoreline racks and rare mangrove honey — delivered in resealable, leak-proof packaging.</p>
+  <img src="images/mwani-farm.jpg" alt="Sea moss drying racks on the shore" loading="lazy" style="width:100%;max-height:260px;object-fit:cover;border-radius:16px;margin-bottom:1.1rem" width="950" height="1266">
+  <div class="grid">
+    <div class="card" data-id="katashingo" data-cat="Dried, Sea Moss &amp; Honey" data-tags="nocooler" data-dry="1" data-name="Dried Anchovies (Katashingo)" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/katashingo.jpg" alt="Dried Anchovies" loading="lazy"></div>
+      <div class="bd"><h3><a href="fish/katashingo.html">Dried Anchovies</a></h3><span class="en">Katashingo</span>
+      <p class="ds">High in protein, calcium and omega-3, deep concentrated flavour. Fry crispy, boost stews and ugali.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/katashingo.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="simusimu-wakavu" data-cat="Dried, Sea Moss &amp; Honey" data-tags="nocooler" data-dry="1" data-name="Dried Sardines (Simusimu Wakavu)" data-price="700" data-unit="kg">
+      <div class="im"><img src="images/simusimu-wakavu.jpg" alt="Dried sardines" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;SW&lt;/div&gt;'"></div>
+      <div class="bd"><h3><a href="fish/simusimu-wakavu.html">Dried Sardines</a></h3><span class="en">Simusimu Wakavu</span>
+      <p class="ds">Sun-dried whole sardines — the same small oily fish, concentrated. Deep savoury flavour for stews, ugali and coconut sauces, and they keep for months without a fridge.</p>
+      <span class="pr">KES 700 / kg</span>
+      <a class="more" href="fish/simusimu-wakavu.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="mwani-mkavu" data-cat="Dried, Sea Moss &amp; Honey" data-tags="nocooler" data-dry="1" data-name="Dried Seamoss - Uncleaned (Mwani Mkavu)" data-price="600" data-unit="kg">
+      <div class="im"><img src="images/mwani-mkavu.jpg" alt="Dried sea moss uncleaned" loading="lazy" onerror="this.parentNode.outerHTML=\'&lt;div class=\\'ph\\'&gt;MW&lt;/div&gt;\'" width="800" height="1422"></div>
+      <div class="bd"><h3><a href="fish/mwani-mkavu.html">Dried Sea Moss — Uncleaned</a></h3><span class="en">Mwani Mkavu</span>
+      <p class="ds">Farmed and sun-dried on the shore, natural form — rinse and soak before use. Sea moss gel, smoothies, soups.</p>
+      <span class="pr">KES 600 / kg</span>
+      <a class="more" href="fish/mwani-mkavu.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="mwani-msafi" data-cat="Dried, Sea Moss &amp; Honey" data-tags="nocooler" data-dry="1" data-name="Dried Seamoss - Cleaned (Mwani Mkavu Msafi)" data-price="900" data-unit="kg">
+      <div class="im"><img src="images/mwani-msafi.jpg" alt="Dried sea moss cleaned" loading="lazy" onerror="this.parentNode.outerHTML=\'&lt;div class=\\'ph\\'&gt;MM&lt;/div&gt;\'" width="800" height="1422"></div>
+      <div class="bd"><h3><a href="fish/mwani-msafi.html">Dried Sea Moss — Cleaned</a></h3><span class="en">Mwani Mkavu Msafi</span>
+      <p class="ds">Washed, sorted and sun-dried golden — soak and blend straight away, no cleaning needed. Gel, smoothies, skincare.</p>
+      <span class="pr">KES 900 / kg</span>
+      <a class="more" href="fish/mwani-msafi.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="unga-wa-mwani" data-cat="Dried, Sea Moss &amp; Honey" data-tags="nocooler" data-dry="1" data-name="Seamoss Powder (Unga wa Mwani)" data-price="2000" data-unit="kg">
+      <div class="im"><img src="images/mwani-msafi.jpg" alt="Sea moss powder" loading="lazy" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;UM&lt;/div&gt;'"></div>
+      <div class="bd"><h3><a href="fish/unga-wa-mwani.html">Sea Moss Powder</a></h3><span class="en">Unga wa Mwani</span>
+      <p class="ds">Ground fine — a spoonful, no soaking or blending. Smoothies, juices, soups, baking.</p>
+      <span class="pr">KES 2,000 / kg</span>
+      <a class="more" href="fish/unga-wa-mwani.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="asali-ya-mikoko" data-cat="Dried, Sea Moss &amp; Honey" data-tags="nocooler" data-dry="1" data-name="Mangrove Honey (Asali ya Mikoko) — 500g jar" data-price="900" data-unit="pc" data-weight="0.5">
+      <div class="im"><img src="images/asali-mikoko.jpg" alt="Mangrove honey" loading="lazy" onerror="this.parentNode.outerHTML=\'&lt;div class=\\'ph\\'&gt;AS&lt;/div&gt;\'" width="800" height="1200"></div>
+      <div class="bd"><h3><a href="fish/asali-ya-mikoko.html">Mangrove Honey</a></h3><span class="en">Asali ya Mikoko · 500g jar</span>
+      <p class="ds">Rare dark honey from the coastal mangrove forests of the Shimoni coast — a rich flavour ordinary honey can't match. Sealed 500g jar.</p>
+      <span class="pr">KES 900 / jar</span>
+      <a class="more" href="fish/asali-ya-mikoko.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
+    </div>
+  </div>
+
+  <h3 class="cat" id="dried-prawns">Dried Prawns <small>· Kamba Wakavu</small></h3>
+  <p class="catdesc">Sun-dried whole prawns — the coast's secret flavour weapon. Sold in sealed 500g packs or by the kilo.</p>
+  <div class="grid">
+    <div class="card" data-id="dried-prawns-500g" data-cat="Dried Prawns" data-tags="nocooler" data-dry="1" data-name="Dried Prawns (Kamba Wakavu) — 500g pack" data-price="2000" data-unit="pc" data-weight="0.5">
+      <div class="im"><img src="images/kamba-wakavu.jpg" alt="Dried prawns" loading="lazy" width="800" height="1066"></div>
+      <div class="bd"><span class="badge-export">PREMIUM</span><h3><a href="fish/dried-prawns-500g.html">Dried Prawns</a></h3><span class="en">Kamba Wakavu · 500g pack</span>
+      <p class="ds">Sun-dried whole prawns with an intense, concentrated sweetness. A pinch transforms pilau, stews, coconut sauces and vegetables.</p>
+      <span class="pr">KES 2,000 / 500g pack</span>
+      <a class="more" href="fish/dried-prawns-500g.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
+    </div>
+    <div class="card" data-id="dried-prawns-1kg" data-cat="Dried Prawns" data-tags="nocooler" data-dry="1" data-name="Dried Prawns (Kamba Wakavu) — 1 kg" data-price="4000" data-unit="kg">
+      <div class="im"><img src="images/kamba-wakavu-2.jpg" alt="Dried prawns, bulk" loading="lazy" width="800" height="1066"></div>
+      <div class="bd"><span class="badge-export">PREMIUM</span><h3><a href="fish/dried-prawns-1kg.html">Dried Prawns — 1 kg</a></h3><span class="en">Kamba Wakavu · by the kilo</span>
+      <p class="ds">The full kilo in one bag, for households that cook with them often and for shops and restaurants. Same sun-dried quality and the same price per kilo as two 500 g packs — one bag instead of two.</p>
+      <span class="pr">KES 4,000 / kg</span>
+      <a class="more" href="fish/dried-prawns-1kg.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
+    </div>
+  </div>
+
+  <h3 class="cat" id="feeds">Animal Feeds <small>&middot; Chakula cha Kuku na Mifugo &middot; per sack</small></h3>
+  <p class="catdesc">Fish protein for poultry and livestock, made from dried anchovies. Sold by the sack, not the kilo &mdash; and it travels dry, so there is no cooler box and no ice to pay for.</p>
+  <div class="grid">
+    <div class="card" data-id="kuku-feed" data-cat="Animal Feeds" data-tags="nocooler" data-dry="1" data-name="Chicken &amp; Livestock Feed — dried anchovy, 7 kg sack" data-price="1000" data-unit="pc" data-weight="0">
+      <div class="im"><img src="images/feed-kuku.jpg" alt="Whole sun-dried anchovies for chicken and livestock feed" loading="lazy" width="858" height="860" onerror="this.parentNode.outerHTML='&lt;div class=\'ph\'&gt;CK&lt;/div&gt;'"></div>
+      <div class="bd"><h3><a href="fish/kuku-feed.html">Chicken &amp; Livestock Feed</a></h3><span class="en">Chakula cha Kuku na Mifugo · 7 kg sack</span>
+      <p class="ds">Whole sun-dried anchovies, heads and all — fish protein for layers, broilers and livestock. A 7 kg sack at KES 1,000 works out at roughly KES 143 a kilo, a fraction of the table-grade price.</p>
+      <span class="pr">KES 1,000 / 7 kg sack</span>
+      <a class="more" href="fish/kuku-feed.html">Full details, cooking &amp; storage →</a>
+      <button class="add">Add to cart</button>
+      <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
+    </div>
+  </div>
+
+<section class="psec qcp"><h2>Checked before the box is closed</h2><p class="qcl">Every fish is looked over by hand before it is packed. These are the four things we check, and they are the same four you should check when it reaches you.</p><ul class="qcgrid"><li><b>Eyes</b><span>Clear and full. Never cloudy or sunken.</span></li><li><b>Gills</b><span>Lifted and looked at. Deep red, not brown or grey.</span></li><li><b>Flesh</b><span>Pressed with a finger. It springs back.</span></li><li><b>Smell</b><span>Clean sea. Never ammonia.</span></li></ul><div class="qcprov"><div><span>Landed at</span><b>Shimoni and the Pemba Channel, Kwale County</b></div><div><span>Caught by</span><b>Handline and small-net fishing from open wooden boats</b></div></div><p class="qcpack"><b>Then it is packed.</b> On ice, in a sealed EPS cooler that holds cold for up to 72 hours. Mombasa goes the same day by rider; everywhere else travels by express courier or bus.</p><p class="qcguar">Do these four checks yourself when it arrives. If any of them fails, send one photograph within 24 hours and we replace the item or refund it &mdash; we never ask you to send fish back. <a href="policies.html">Read the guarantee</a>.</p></section>
+
+  <h3 class="cat" id="coolers">Cooler Boxes <small>· EPS foam · per piece</small></h3>
   <p class="catdesc">Insulated EPS foam coolers that keep your seafood cold and protected for up to 72 hours in transit. Four sizes &mdash; 5, 10, 15 and 20 kg. Charged at cost, and entirely optional if you are collecting or bringing your own.</p>
   <div class="grid">
-    <div class="card" data-name="EPS Foam Cooler (Max 5 kg)" data-price="600" data-unit="pc" data-box="5">
+    <div class="card" data-id="eps-foam-cooler-max-5-kg" data-cat="Cooler Boxes" data-tags="" data-name="EPS Foam Cooler (Max 5 kg)" data-price="600" data-unit="pc" data-box="5">
       <div class="im"><img src="images/cooler-5kg.jpg" alt="Cooler 5kg" loading="lazy"></div>
       <div class="bd"><h3>Cooler — up to 5 kg</h3><span class="en">Small household orders</span>
       <span class="pr">KES 600</span>
       <button class="add">Add to cart</button>
       <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
     </div>
-    <div class="card" data-name="EPS Foam Cooler (Max 10 kg)" data-price="900" data-unit="pc" data-box="10">
+    <div class="card" data-id="eps-foam-cooler-max-10-kg" data-cat="Cooler Boxes" data-tags="" data-name="EPS Foam Cooler (Max 10 kg)" data-price="900" data-unit="pc" data-box="10">
       <div class="im"><img src="images/cooler-7kg.jpg" alt="Cooler 10kg" loading="lazy"></div>
       <div class="bd"><h3>Cooler — up to 10 kg</h3><span class="en">Family orders</span>
       <span class="pr">KES 900</span>
       <button class="add">Add to cart</button>
       <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
     </div>
-    <div class="card" data-name="EPS Foam Cooler (Max 15 kg)" data-price="1500" data-unit="pc" data-box="15">
+    <div class="card" data-id="eps-foam-cooler-max-15-kg" data-cat="Cooler Boxes" data-tags="" data-name="EPS Foam Cooler (Max 15 kg)" data-price="1500" data-unit="pc" data-box="15">
       <div class="im"><img src="images/cooler-15kg.jpg" alt="Cooler 15kg" loading="lazy"></div>
       <div class="bd"><h3>Cooler — up to 15 kg</h3><span class="en">Bulk orders</span>
       <span class="pr">KES 1,500</span>
       <button class="add">Add to cart</button>
       <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
     </div>
-    <div class="card" data-name="EPS Foam Cooler (Max 20 kg)" data-price="2000" data-unit="pc" data-box="20">
+    <div class="card" data-id="eps-foam-cooler-max-20-kg" data-cat="Cooler Boxes" data-tags="" data-name="EPS Foam Cooler (Max 20 kg)" data-price="2000" data-unit="pc" data-box="20">
       <div class="im"><img src="images/cooler-15kg.jpg" alt="Cooler 20kg" loading="lazy"></div>
       <div class="bd"><h3>Cooler — up to 20 kg</h3><span class="en">Business &amp; wholesale</span>
       <span class="pr">KES 2,000</span>
@@ -928,18 +986,6 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   <div id="citems"></div>
   <div class="cdet">
     <div>
-      <label for="cprep">How should we clean it?</label>
-      <select id="cprep">
-        <option value="Cleaned &amp; gutted">Cleaned &amp; gutted</option>
-        <option value="Whole, uncleaned">Whole, uncleaned</option>
-        <option value="Filleted">Filleted</option>
-        <option value="Cut into steaks">Cut into steaks</option>
-        <option value="Peeled &amp; deveined (prawns)">Peeled &amp; deveined (prawns)</option>
-        <option value="Mixed — I'll explain on WhatsApp">Mixed — I'll explain</option>
-      </select>
-      <p class="prephint">Peeled prawns lose about 40% of their weight to shell and head — you're billed on the weight you order, and receive the cleaned meat.</p>
-    </div>
-    <div>
       <label for="ccounty">Delivery county</label>
       <select id="ccounty">
         <option value="">Select…</option>
@@ -986,7 +1032,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
         <option>Tharaka-Nithi</option>
         <option>Trans Nzoia</option>
         <option>Turkana</option>
-        <option>Uasin Gishu</option>
+        <option value="Uasin Gishu">Uasin Gishu (Eldoret)</option>
         <option>Vihiga</option>
         <option>Wajir</option>
         <option>West Pokot</option>
@@ -994,10 +1040,13 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
       </select>
     </div>
   </div>
+  <div class="cest" id="cest" aria-live="polite"></div>
   <div class="fbox" id="fbox"></div>
   <div class="ctotal"><span>Total (items)</span><span id="ctot"></span></div>
   <p class="cnote">Cooler box &amp; transport are confirmed before you pay, and charged at cost. Pay by M-Pesa after we confirm your order.</p>
 
+
+  <div class="chist" id="chist"></div>
 
   <div class="cnext">
     <h4>What happens next</h4>
@@ -1036,9 +1085,10 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
 
 <footer>
   <div class="cols">
-    <div><h2>Pages</h2>
-      <a href="index.html">Home</a><a href="track.html">Track Order</a><a href="blog.html">Blog</a><a href="about.html">About</a></div>
-    <div><h2>Contact</h2><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><a href="policies.html">Policies &amp; privacy</a><p style="font-size:.82rem;margin-top:.4rem">Payment: M-Pesa</p></div>
+    <div><h2>Shop</h2><a href="catalogue.html">Shop</a><a href="coast-naturals.html">Coast Naturals</a><a href="honey.html">Mangrove honey</a><a href="wholesale.html">Wholesale</a><a href="track.html">Track Order</a></div>
+    <div><h2>Learn</h2><a href="fishguide.html">Fish Guide</a><a href="recipes.html">Recipes</a><a href="ask.html">Ask</a><a href="blog.html">Blog</a><a href="coast.html">Ocean Hub</a><a href="ocean.html">Ocean Explorers</a></div>
+    <div><h2>About</h2><a href="about.html">About</a><a href="shimoni.html">Why Shimoni</a><a href="ecosystem.html">Ecosystem</a><a href="policies.html">Policies &amp; privacy</a></div>
+    <div><h2>Contact</h2><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="tel:+254787668888">Call a person: 0787 668 888</a><a href="mailto:mombasafish@gmail.com">mombasafish@gmail.com</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><p style="font-size:.82rem;margin-top:.4rem">We reply on WhatsApp usually within the hour, always the same day.<br>Payment: M-Pesa</p></div>
     <div><h2>Follow us</h2><div class="social"><a href="https://web.facebook.com/mombasafishmarket">Facebook</a><a href="https://instagram.com/mombasafishmarket">Instagram</a><a href="https://youtube.com/mombasafish">YouTube</a><a href="https://tiktok.com/@mombasafish">TikTok</a><a href="https://x.com/mombasa_fish">X</a></div></div>
   </div>
   <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Quality · Delivery · Freshness · Traceable to the Source<br>© 2026 MombasaFish</p>
@@ -1046,18 +1096,32 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
 
 <script>
 (function(){
-  var WA='254113286336';
+  var WA=((window.siteConfig && window.siteConfig.whatsapp.intl) || '254113286336');
   var bar=document.getElementById('obar'),sum=document.getElementById('osum'),
       panel=document.getElementById('cpanel'),items=document.getElementById('citems'),
       ctot=document.getElementById('ctot');
   var cards=[].slice.call(document.querySelectorAll('.card[data-name]'));
-  var noBox=false;
-  var STORE='mf_cart_v1';
+  var noBox=false, preps={};
+  var STORE='mf_cart_v1', HIST='mf_orders_v1';
+  var CFG=window.siteConfig||{};
+  /* how each line should be cleaned, chosen in the cart row */
+  var PREP_FISH=['Scaled & gutted','Whole, uncleaned','Steaks','Filleted','Cleaned for curry / BBQ'];
+  function prepChoices(c){
+    var cat=c.dataset.cat||'', id=c.dataset.id||'';
+    if(/^(Whole Fish|Ready-made Boxes|Combos)$/.test(cat)) return PREP_FISH;
+    if(cat==='Prawns') return ['Shell on','Peeled & deveined'];
+    if(cat==='Fillets') return ['Skin on','Skin off'];
+    if(/^(pweza|ngisi|ngisi-mkondo)$/.test(id)) return ['Cleaned','Cleaned & cut for curry / BBQ'];
+    return null;
+  }
+  function prepOf(c){ var ch=prepChoices(c); if(!ch) return ''; var p=preps[c.dataset.name]; return ch.indexOf(p)>-1?p:ch[0]; }
+  function prepSummary(){ var seen={},out=[]; selected().forEach(function(c){ var p=prepOf(c); if(p&&!seen[p]){seen[p]=1;out.push(p);} }); return out.join('; '); }
   function save(){
     try{
-      var d={q:{},noBox:noBox,
-             prep:(document.getElementById('cprep')||{}).value,
+      var d={q:{},noBox:noBox,preps:{},
+             prep:prepSummary(),   /* one line, for Babu's basket check */
              county:(document.getElementById('ccounty')||{}).value};
+      cards.forEach(function(c){ if(c.qty>0&&preps[c.dataset.name]) d.preps[c.dataset.name]=preps[c.dataset.name]; });
       cards.forEach(function(c){ if(c.qty>0) d.q[c.dataset.name]=c.qty; });
       localStorage.setItem(STORE,JSON.stringify(d));
     }catch(e){}
@@ -1066,12 +1130,12 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
     try{
       var d=JSON.parse(localStorage.getItem(STORE)||'{}');
       if(d.noBox)noBox=true;
+      if(d.preps&&typeof d.preps==='object') preps=d.preps;
       cards.forEach(function(c){
         var v=d.q&&d.q[c.dataset.name];
         if(v){c.qty=toBatch(c,v);c.querySelector('.n').textContent=label(c);c.classList.add('sel');}
       });
-      var p=document.getElementById('cprep'), co=document.getElementById('ccounty');
-      if(p&&d.prep)p.value=d.prep;
+      var co=document.getElementById('ccounty');
       if(co&&d.county)co.value=d.county;
     }catch(e){}
   }
@@ -1134,18 +1198,31 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   function refresh(){
     var sel=selected();
     if(!sel.length){
-      bar.classList.remove('show');panel.classList.remove('open');
-      document.body.classList.remove('cart-open','cart-sheet');
+      panel.classList.remove('open');document.body.classList.remove('cart-sheet');
+      var last=history()[0];
+      if(last){
+        sum.innerHTML='&#8635; Your last FishBox &middot; <b>'+fmt(histValue(last))+'</b>';
+        document.getElementById('oview').textContent='Reorder it \u2192';
+        bar.classList.add('show');document.body.classList.add('cart-open');barHeight();
+      }else{
+        bar.classList.remove('show');document.body.classList.remove('cart-open');
+      }
       return;
     }
-    sum.innerHTML='&#129506; '+sel.length+' item'+(sel.length>1?'s':'')+' &middot; <b>'+fmt(total(sel))+'</b>';
+    var w=totalWeight(), cl=coolerNow();
+    sum.innerHTML=(w>0?w+' kg &middot; ':sel.length+' item'+(sel.length>1?'s':'')+' &middot; ')+'<b>'+fmt(total(sel))+'</b>'
+      +(cl?' &middot; Cooler: '+cl+' kg':'');
+    document.getElementById('oview').textContent='View cart \u2192';
     bar.classList.add('show');
     document.body.classList.add('cart-open');
+    barHeight();
     save();
     if(panel.classList.contains('open'))renderPanel();
   }
+  function barHeight(){ requestAnimationFrame(function(){ document.documentElement.style.setProperty('--obh',bar.offsetHeight+'px'); }); }
+  window.addEventListener('resize',function(){ if(bar.classList.contains('show')) barHeight(); });
   function weightOf(c){
-    if(c.dataset.box)return 0;
+    if(c.dataset.box||c.dataset.dry)return 0;   /* dried goods, honey and feed travel dry: no ice, no cooler */
     if(c.dataset.unit==='kg')return c.qty;
     return c.qty*(parseFloat(c.dataset.weight||0));
   }
@@ -1160,6 +1237,20 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
     for(var i=0;i<bs.length;i++){if(parseFloat(bs[i].dataset.box)>=w)return bs[i];}
     return bs[bs.length-1];
   }
+  /* cooler size the order will travel in: the ones in the cart, else the one we would pick */
+  function coolerNow(){
+    var w=totalWeight(); if(w<=0||noBox) return 0;
+    var cap=boxCapacity(); if(cap>0) return cap;
+    var r=pickBox(w); return r?parseFloat(r.dataset.box):0;
+  }
+  /* "add a bit more and the cooler costs less per kilo" */
+  function nudge(w,size,price){
+    var room=Math.round((size-w)*10)/10;
+    if(room<0.5||w<=0) return '';
+    var now=Math.round(price/w), full=Math.round(price/size);
+    return '<p class="fbnudge">You\'re at <b>'+w+' kg</b> — add <b>'+room+' kg</b> more and your cooler works out at <b>KES '+full+'/kg</b> instead of KES '+now+'/kg.</p>';
+  }
+  function boxCost(){return boxCards().reduce(function(t,c){return t+c.qty*(+c.dataset.price);},0);}
   function renderBox(){
     var box=document.getElementById('fbox');if(!box)return;
     var w=totalWeight(), cap=boxCapacity();
@@ -1179,7 +1270,8 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
     if(cap===0){
       var rec=pickBox(w);
       if(rec&&parseFloat(rec.dataset.box)>=w){
-        msg='Your catch weighs <b>'+w+' kg</b>. You\'ll need the <b>'+rec.dataset.box+' kg cooler</b> to keep it cold all the way &mdash; up to 72 hours in transit.';
+        msg='Your fresh catch weighs <b>'+w+' kg</b>. You\'ll need the <b>'+rec.dataset.box+' kg cooler</b> to keep it cold all the way &mdash; up to 72 hours in transit.'
+          +nudge(w,parseFloat(rec.dataset.box),+rec.dataset.price);
         btn='<button class="fbadd" data-add="'+rec.dataset.box+'">Add '+rec.dataset.box+' kg cooler &mdash; KES '+(+rec.dataset.price).toLocaleString()+'</button>';
       }else{
         var n2=Math.ceil(w/15);
@@ -1191,7 +1283,8 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
       msg='Your box is <b>full</b>. '+w+' kg won\'t fit in '+cap+' kg of cooler &mdash; you need '+extra+' kg more space.';
       if(rec2)btn='<button class="fbadd" data-add="'+rec2.dataset.box+'">Add a '+rec2.dataset.box+' kg cooler &mdash; KES '+(+rec2.dataset.price).toLocaleString()+'</button>';
     }else{
-      msg='<span class="fbok">&#10003; Your FishBox fits.</span> '+w+' kg packed in '+cap+' kg of cooler space, on ice for up to 72 hours.';
+      msg='<span class="fbok">&#10003; Your FishBox fits.</span> '+w+' kg packed in '+cap+' kg of cooler space, on ice for up to 72 hours.'
+        +nudge(w,cap,boxCost());
     }
     var decline=(cap===0)?'<button class="fbadd" id="fbno" style="background:none;color:var(--muted);border:1.5px solid var(--line);margin-left:.4rem">No cooler needed</button>':'';
     box.innerHTML='<div class="fbh"><b>&#129482; Your FishBox</b><span class="fbw">'+w+' kg / '+ref+' kg</span></div>'+
@@ -1210,25 +1303,86 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
     var sel=selected();items.innerHTML='';
     sel.forEach(function(c){
       var row=document.createElement('div');row.className='citem';
-      row.innerHTML='<span class="nm">'+c.dataset.name+'<small>'+fmt(+c.dataset.price)+(c.dataset.unit==='kg'?' / kg':' each')+'</small></span>'+
-        '<button class="st cm">&minus;</button><span class="cq">'+label(c)+'</span><button class="st cp">+</button>'+
-        '<span class="lt">'+fmt(c.qty*(+c.dataset.price))+'</span>';
+      var ch=prepChoices(c), cur=prepOf(c);
+      row.innerHTML='<span class="nm">'+c.dataset.name+'<small>'+fmt(+c.dataset.price)+(c.dataset.unit==='kg'?' / kg':' each')
+        +(c.dataset.dry?' &middot; travels dry':'')+'</small></span>'+
+        '<button class="st cm" aria-label="Less">&minus;</button><span class="cq">'+label(c)+'</span><button class="st cp" aria-label="More">+</button>'+
+        '<span class="lt">'+fmt(c.qty*(+c.dataset.price))+'</span>'+
+        (ch?'<label class="cprep">Prep<select>'+ch.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+o+'</option>';}).join('')+'</select></label>'
+           +(/Peeled/.test(cur)?'<small class="cphint">Shell and head are about 40% of the weight — you are billed on the weight ordered and receive the cleaned meat.</small>':''):'');
       row.querySelector('.cp').addEventListener('click',function(){inc(c);});
       row.querySelector('.cm').addEventListener('click',function(){dec(c);});
+      var ps=row.querySelector('select');
+      if(ps) ps.addEventListener('change',function(){ preps[c.dataset.name]=ps.value; save(); renderPanel(); });
       items.appendChild(row);
     });
     ctot.textContent=fmt(total(sel));
-    renderBox();
+    renderBox(); renderEstimate(); renderHistory();
+  }
+
+  /* ---- delivery estimate for the chosen county (site-config.js, from data/delivery.json) ---- */
+  function renderEstimate(){
+    var el=document.getElementById('cest'); if(!el) return;
+    var county=(document.getElementById('ccounty')||{}).value||'';
+    var D=CFG.delivery||{}, hold=D.hold_hours||72, row=(D.counties||{})[county];
+    if(!county){ el.innerHTML='<p class="cehint">Pick your county above for a typical delivery estimate.</p>'; return; }
+    if(/^Outside Kenya/.test(county)){ el.innerHTML='<p class="cehint">Outside Kenya: we work out the route with you on WhatsApp before anything is paid.</p>'; return; }
+    var w=totalWeight(), cl=coolerNow(), coolerRow='';
+    if(cl){ var cc=boxCards().filter(function(b){return parseFloat(b.dataset.box)===cl;})[0];
+      coolerRow='<li><span>Cooler</span><b>'+cl+' kg'+(cc&&!boxCapacity()?' &middot; '+fmt(+cc.dataset.price):'')+'</b></li>'; }
+    var r=row||{}, mode=r.mode||(county==='Mombasa'?'Rider, same day':'Express courier or bus'), time, margin='';
+    if(r.same_day){ time='Same day'; margin='Well inside the '+hold+'-hour ice hold'; }
+    else if(r.hours){ time='About '+r.hours+' hours on the road'; margin=(hold-r.hours)+' of the '+hold+' ice hours to spare';
+      time+='<small>typical on our last '+r.based_on+' deliveries here</small>'; }
+    else time='We confirm it before you pay';
+    el.innerHTML='<h5>Typical at-cost estimate &mdash; final quote confirmed before you pay M-Pesa</h5><ul>'
+      +'<li><span>Goes by</span><b>'+mode+'</b></li>'
+      +'<li><span>Transit</span><b>'+time+'</b></li>'
+      +(margin?'<li><span>Cold chain</span><b>'+margin+'</b></li>':'')
+      +'<li><span>Transport</span><b>'+(r.transport?(r.transport+'<small>what couriers have charged us here</small>'):'Quoted at cost on WhatsApp')+'</b></li>'
+      +coolerRow+'</ul>';
+  }
+
+  /* ---- last three orders, kept on this phone only (no account needed) ---- */
+  function history(){ try{ var h=JSON.parse(localStorage.getItem(HIST)||'[]'); return Array.isArray(h)?h:[]; }catch(e){ return []; } }
+  function byName(n){ return cards.filter(function(c){return c.dataset.name===n;})[0]; }
+  function histValue(h){ var t=0; for(var n in h.q){ var c=byName(n); if(c) t+=h.q[n]*(+c.dataset.price); } return t; }
+  function remember(ref){
+    var q={}; selected().forEach(function(c){ q[c.dataset.name]=c.qty; });
+    if(!Object.keys(q).length) return;
+    var h=history().filter(function(x){ return !ref||x.ref!==ref; });
+    h.unshift({at:new Date().toISOString(),ref:ref||'',q:q,preps:JSON.parse(JSON.stringify(preps))});
+    try{ localStorage.setItem(HIST,JSON.stringify(h.slice(0,3))); }catch(e){}
+  }
+  function reorder(h){
+    if(!h) return;
+    for(var n in h.q){ var c=byName(n); if(!c) continue; c.qty=toBatch(c,(c.qty||0)+h.q[n]); c.querySelector('.n').textContent=label(c); c.classList.add('sel'); }
+    if(h.preps) for(var k in h.preps) preps[k]=h.preps[k];
+    refresh(); openCart();
+    mfg('add_to_cart',{currency:'KES',value:histValue(h),items:[],reorder:true});
+  }
+  function renderHistory(){
+    var el=document.getElementById('chist'); if(!el) return;
+    var h=history(); if(!h.length){ el.innerHTML=''; return; }
+    el.innerHTML='<h5>Your past FishBoxes <small>saved on this phone</small></h5>'+h.map(function(x,i){
+      var n=Object.keys(x.q).length, d=new Date(x.at);
+      return '<div class="chrow"><span>'+d.toLocaleDateString('en-KE',{day:'numeric',month:'short'})+(x.ref?' &middot; '+x.ref:'')
+        +'<small>'+n+' item'+(n>1?'s':'')+' &middot; '+fmt(histValue(x))+' at today\'s prices</small></span>'
+        +'<button type="button" data-h="'+i+'">'+(i===0?'Reorder my last FishBox':'Add again')+'</button></div>';
+    }).join('');
+    el.querySelectorAll('button[data-h]').forEach(function(b){ b.addEventListener('click',function(){ reorder(history()[+b.dataset.h]); }); });
   }
   restore(); refresh();
-  ['cprep','ccounty'].forEach(function(id){
-    var el=document.getElementById(id); if(el)el.addEventListener('change',save);
-  });
+  (function(){ var el=document.getElementById('ccounty'); if(el) el.addEventListener('change',function(){ save(); renderEstimate(); }); })();
   function openCart(){
     renderPanel();panel.classList.add('open');document.body.classList.add('cart-sheet');
     mfg('view_cart',window.mfGaCart());
   }
-  document.getElementById('oview').addEventListener('click',openCart);
+  document.getElementById('oview').addEventListener('click',function(){ selected().length?openCart():reorder(history()[0]); });
+  /* for shop.js (filters, video links) and the order form below */
+  window.mfCart={cards:cards,open:openCart,prepOf:prepOf,prepSummary:prepSummary,remember:remember,coolerNow:coolerNow,totalWeight:totalWeight,
+    add:function(c,q){ if(!c) return; c.qty=toBatch(c,(c.qty||0)+(q||batch(c)||1)); paint(c);
+      mfg('add_to_cart',{currency:'KES',value:c.qty*(+c.dataset.price||0),items:[gaItem(c)]}); }};
   /* Babu Samaki (babu.js) can put things in the basket from his chat. He writes the same stored
      basket and says so with 'mf:cart'; another tab says so with 'storage'. Re-read it, or the
      next save() here would quietly overwrite what he added. */
@@ -1251,18 +1405,16 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   var waBtn=document.getElementById('csend');
   function waMessage(sel,ref){
     var lines=sel.map(function(c){
-      var q=c.dataset.unit==='kg'?label(c):c.qty+' pc';
-      return '• '+c.dataset.name+' — '+q+' — '+fmt(c.qty*(+c.dataset.price));
+      var q=c.dataset.unit==='kg'?label(c):c.qty+' pc', p=prepOf(c);
+      return '• '+c.dataset.name+' — '+q+' — '+fmt(c.qty*(+c.dataset.price))+(p?' — '+p:'');
     });
     var w=totalWeight();
-    var prep=(document.getElementById('cprep')||{}).value||'';
     var cty=(document.getElementById('ccounty')||{}).value||'';
     return (ref?'Order '+ref+'\n\n':'')
       +'Hello MombasaFish! I would like to order:\n\n'+lines.join('\n')
       +'\n\nItems total: '+fmt(total(sel))
       +(w>0?'\nCatch weight: '+w+' kg':'')
       +(noBox?'\nCooler box: not needed (own arrangement / collection)':'')
-      +(prep?'\nPreparation: '+prep:'')
       +(cty?'\nDelivery county: '+cty:'')
       +(ref?'\n\nThis order is already saved on the website.'
            :'\n\nName: \nDelivery location: ');
@@ -1272,6 +1424,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
     mfg('generate_lead',{method:'whatsapp_checkout',currency:'KES',value:total(sel)});
     var ref=waBtn.dataset.order;
     if(ref){
+      remember(ref);
       window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(waMessage(sel,ref)),'_blank');
       return;
     }
@@ -1303,7 +1456,8 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
       var unit=c.dataset.unit==='kg'?' kg':' pc';
       var cost=q*(+c.dataset.price);
       t+=cost;
-      out.push(c.dataset.name+' — '+q+unit+' — KES '+cost.toLocaleString('en-KE'));
+      var p=window.mfCart?window.mfCart.prepOf(c):'';
+      out.push(c.dataset.name+' — '+q+unit+' — KES '+cost.toLocaleString('en-KE')+(p?' — '+p:''));
     });
     return {lines:out, total:t};
   }
@@ -1334,7 +1488,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
     if(!/^(\+?254|0)[17][0-9]{8}$/.test(phone)) return fail('That phone number does not look right. Use 07xx xxx xxx or 01xx xxx xxx.');
     if(!county) return fail('Please choose your delivery county above.');
 
-    var prep=(document.getElementById('cprep')||{}).value||'';
+    var prep=window.mfCart?window.mfCart.prepSummary():'';
     var items=cart.lines.join('; ')
       + ' | Items total: KES '+cart.total.toLocaleString('en-KE')
       + (prep?' | Prep: '+prep:'')
@@ -1374,6 +1528,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
         +'<p>Nothing has been charged. We will message you shortly with what is available and your full total — fish, cooler box and transport — and you pay by M-Pesa only after that.</p>'
         +'<p style="margin-top:.7rem"><a href="track.html">Track this order →</a></p>';
       okEl.scrollIntoView({block:'center',behavior:'smooth'});
+      if(window.mfCart) window.mfCart.remember(row.order_number);
       try{localStorage.removeItem('mf_cart_v1');}catch(e){}
       var wa=document.getElementById('csend');
       if(wa){
@@ -1385,6 +1540,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   });
 })();
 </script>
+<script src="shop.js?v=20261217" defer></script>
 <script src="reviews.js" defer></script>
 <script src="search.js" defer></script>
 <script src="ui.js?v=20261215" defer></script>

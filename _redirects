@@ -77,3 +77,20 @@
 # ---- Shopify system paths: send them home rather than 404 ----
 /apps/*                                          /                             301!
 /tools/*                                         /                             301!
+
+# ---- old shop address and retired top-level copies (17 Dec 2026) ----
+/shop                                            /catalogue                    301!
+/shop/*                                          /catalogue                    301!
+/shop.html                                       /catalogue                    301!
+/pweza.html                                      /fish/pweza                   301!
+/pweza                                           /fish/pweza                   301!
+/tengesi.html                                    /fish/tengesi                 301!
+/tengesi                                         /fish/tengesi                 301!
+/red-snapper-fillets.html                        /fish/red-snapper-fillets     301!
+/red-snapper-fillets                             /fish/red-snapper-fillets     301!
+/white-snapper-fillets.html                      /fish/white-snapper-fillets   301!
+/white-snapper-fillets                           /fish/white-snapper-fillets   301!
+/tilapia-fillets.html                            /fish/tilapia-fillets         301!
+/tilapia-fillets                                 /fish/tilapia-fillets         301!
+/coastal-naturals-design-v2.html                 /coast-naturals               301!
+/coastal-naturals-design-v2                      /coast-naturals               301!
