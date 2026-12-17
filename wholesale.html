@@ -74,6 +74,7 @@
 .wh-choice input{width:18px;height:18px;min-height:0;margin:0}
 .wh-hint{font-size:.82rem;color:var(--muted);font-weight:400}
 .wh-err{background:#fde8e5;color:#8a1c10;border-radius:10px;padding:.8rem 1rem;margin:0}
+.wh-warn{background:#fff4dc;color:#5a3d00;border-left:4px solid #FFB84D;border-radius:10px;padding:.8rem 1rem;margin:0 0 1rem;font-size:.9rem}
 .wh-ok{background:var(--abyss);color:var(--sand);border-radius:18px;padding:1.5rem;display:grid;gap:.75rem}
 .wh-ok .kick{color:var(--catch)}
 .wh-ref{font-family:var(--font-mono);font-size:clamp(1.2rem,4vw,1.6rem);color:#fff;margin:0;letter-spacing:.04em}
@@ -95,6 +96,7 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you supply restaurants and hotels?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We supply kitchens across Mombasa and the south coast, and we deliver countrywide. Standing orders are agreed directly with you — species, quantities, cut, frequency and delivery window."}}, {"@type": "Question", "name": "What is the minimum order?", "acceptedAnswer": {"@type": "Answer", "text": "Katashingo and dried seafood (dried prawns, sea moss) start at 10 kg per product. Fresh fish has no fixed minimum for a first order. For standing supply we agree a weekly volume with you so we can commit the right buying at the landing site."}}, {"@type": "Question", "name": "Can you guarantee the same fish every week?", "acceptedAnswer": {"@type": "Answer", "text": "Honestly, no — and be wary of any supplier who says otherwise. The catch is whatever the boats land. What we can guarantee is a weekly volume, a price agreed in advance, and a call the evening before telling you exactly what is coming so your kitchen can plan the menu around it."}}, {"@type": "Question", "name": "Do you offer trade pricing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on standing volume. Trade rates are agreed per species and per week rather than published, because they depend on quantity and consistency. Send us your usual weekly list and we will quote against it."}}, {"@type": "Question", "name": "Can you prepare fish to our specification?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Scaled, gutted, filleted, portioned to a set weight, steaked, peeled and deveined. Tell us the portion size your kitchen plates and we cut to it, so your line cooks receive fish ready to go."}}, {"@type": "Question", "name": "How do we pay?", "acceptedAnswer": {"@type": "Answer", "text": "M-Pesa as standard. For regular accounts we can discuss terms once a supply relationship is established."}}, {"@type": "Question", "name": "Do you supply export buyers?", "acceptedAnswer": {"@type": "Answer", "text": "Export-grade product is part of what we handle, particularly dried prawns and dried seafood. Export requires the correct licensing and documentation, which we handle case by case — start a conversation and we will tell you plainly what is and is not possible."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mombasafish.com/"}, {"@type": "ListItem", "position": 2, "name": "Wholesale & Trade", "item": "https://mombasafish.com/wholesale"}]}</script>
+<script src="site-config.js?v=575db622"></script>
 </head>
 <body>
 <div class="annc">Trade enquiries · <a href="https://wa.me/254113286336">0113 286 336</a> · We reply the same day</div>
@@ -103,10 +105,12 @@
   <nav class="nav">
     <a href="index.html">Home</a>
     <a href="catalogue.html">Shop</a>
+    <a href="coast-naturals.html">Coast Naturals</a>
     <a href="fishguide.html">Fish Guide</a>
     <a href="ask.html">Ask</a>
     <a href="recipes.html">Recipes</a>
     <a href="shimoni.html">Why Shimoni</a>
+    <a href="coast.html">Ocean Hub</a>
     <a href="ocean.html">Ocean Explorers</a>
     <a href="wholesale.html" class="on">Wholesale</a>
     <a href="track.html">Track Order</a>
@@ -136,7 +140,9 @@
     <button type="button" class="wh-cat" data-cat="frozen" aria-pressed="false">Frozen seafood</button>
     <button type="button" class="wh-cat" data-cat="fresh" aria-pressed="false">Fresh fish</button>
   </div>
+  <p class="wh-hint" id="whLive" aria-live="polite">Checking live availability…</p>
   <div id="whRange"><p class="wh-hint">Loading the wholesale range…</p></div>
+  <script type="application/json" id="whSnapshot"><!--WHSNAP-->{"as_of": "2026-12-17", "catalogue": [{"id": 1, "code": "katashingo", "name": "Katashingo (dried anchovies)", "unit": "kg", "tiers": [{"min_kg": 10, "price_per_kg": 550}], "moq_kg": 10, "sw_name": "Katashingo", "category": "katashingo", "photo_url": "https://mombasafish.com/images/katashingo.jpg", "sort_order": 10, "description": "Sun-dried anchovies prepared by women processors in Shimoni.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 2, "code": "kamba-wakavu", "name": "Dried prawns", "unit": "kg", "tiers": [], "moq_kg": 10, "sw_name": "Kamba wakavu", "category": "dried", "photo_url": "https://mombasafish.com/images/kamba-wakavu-2.jpg", "sort_order": 20, "description": "Sun-dried prawns from the south coast.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 3, "code": "mwani-msafi", "name": "Dried sea moss, cleaned", "unit": "kg", "tiers": [], "moq_kg": 10, "sw_name": "Mwani mkavu msafi", "category": "dried", "photo_url": "https://mombasafish.com/images/mwani-msafi.jpg", "sort_order": 30, "description": "Sun-dried sea moss, washed and cleaned.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 4, "code": "mwani-mkavu", "name": "Dried sea moss, uncleaned", "unit": "kg", "tiers": [], "moq_kg": 10, "sw_name": "Mwani mkavu", "category": "dried", "photo_url": "https://mombasafish.com/images/mwani-mkavu.jpg", "sort_order": 31, "description": "Sun-dried sea moss as harvested.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 5, "code": "changu", "name": "Emperor fish, whole", "unit": "kg", "tiers": [], "moq_kg": null, "sw_name": "Changu", "category": "fresh", "photo_url": "https://mombasafish.com/images/changu.jpg", "sort_order": 50, "description": "Whole emperor fish landed at Shimoni.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 6, "code": "tafi", "name": "Rabbit fish, whole", "unit": "kg", "tiers": [], "moq_kg": null, "sw_name": "Tafi", "category": "fresh", "photo_url": "https://mombasafish.com/images/tafi.jpg", "sort_order": 51, "description": "Whole rabbit fish landed at Shimoni.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 7, "code": "red-snapper", "name": "Red snapper, whole", "unit": "kg", "tiers": [], "moq_kg": null, "sw_name": "Red snapper", "category": "fresh", "photo_url": "https://mombasafish.com/images/red-snapper.jpg", "sort_order": 52, "description": "Whole red snapper landed at Shimoni.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 8, "code": "nguru", "name": "King fish", "unit": "kg", "tiers": [], "moq_kg": null, "sw_name": "Nguru", "category": "fresh", "photo_url": "https://mombasafish.com/images/nguru.jpg", "sort_order": 53, "description": "King fish, whole or steaked.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 9, "code": "jodari", "name": "Tuna", "unit": "kg", "tiers": [], "moq_kg": null, "sw_name": "Jodari", "category": "fresh", "photo_url": "https://mombasafish.com/images/jodari.jpg", "sort_order": 54, "description": "Tuna, whole or loined.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 10, "code": "pweza", "name": "Octopus", "unit": "kg", "tiers": [], "moq_kg": null, "sw_name": "Pweza", "category": "fresh", "photo_url": "https://mombasafish.com/images/pweza.jpg", "sort_order": 55, "description": "Octopus from the south coast reefs.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}, {"id": 11, "code": "ngisi", "name": "Calamari / squid", "unit": "kg", "tiers": [], "moq_kg": null, "sw_name": "Ngisi", "category": "fresh", "photo_url": "https://mombasafish.com/images/ngisi.jpg", "sort_order": 56, "description": "Calamari and squid.", "availability": "on_request", "available_kg": null, "processing_days": null, "packaging_options": []}], "places": [{"hq": true, "id": 31, "name": "Kabarnet", "county": "Baringo"}, {"hq": false, "id": 97, "name": "Eldama Ravine", "county": "Baringo"}, {"hq": false, "id": 93, "name": "Sotik", "county": "Bomet"}, {"hq": true, "id": 39, "name": "Bungoma", "county": "Bungoma"}, {"hq": false, "id": 61, "name": "Malikisi", "county": "Bungoma"}, {"hq": false, "id": 60, "name": "Webuye", "county": "Bungoma"}, {"hq": true, "id": 40, "name": "Busia", "county": "Busia"}, {"hq": false, "id": 91, "name": "Malaba", "county": "Busia"}, {"hq": false, "id": 90, "name": "Port Victoria", "county": "Busia"}, {"hq": true, "id": 29, "name": "Iten", "county": "Elgeyo Marakwet"}, {"hq": false, "id": 95, "name": "Kapsowar", "county": "Elgeyo Marakwet"}, {"hq": true, "id": 15, "name": "Embu", "county": "Embu"}, {"hq": true, "id": 8, "name": "Garissa", "county": "Garissa"}, {"hq": true, "id": 43, "name": "Homa Bay", "county": "Homa Bay"}, {"hq": false, "id": 89, "name": "Oyugis", "county": "Homa Bay"}, {"hq": true, "id": 12, "name": "Isiolo", "county": "Isiolo"}, {"hq": true, "id": 35, "name": "Kajiado", "county": "Kajiado"}, {"hq": false, "id": 84, "name": "Magadi", "county": "Kajiado"}, {"hq": false, "id": 83, "name": "Ngong", "county": "Kajiado"}, {"hq": true, "id": 37, "name": "Kakamega", "county": "Kakamega"}, {"hq": false, "id": 67, "name": "Butere", "county": "Kakamega"}, {"hq": false, "id": 66, "name": "Mumias", "county": "Kakamega"}, {"hq": true, "id": 36, "name": "Kericho", "county": "Kericho"}, {"hq": false, "id": 70, "name": "Kipkelion", "county": "Kericho"}, {"hq": false, "id": 68, "name": "Litein", "county": "Kericho"}, {"hq": false, "id": 69, "name": "Londiani", "county": "Kericho"}, {"hq": true, "id": 23, "name": "Kiambu", "county": "Kiambu"}, {"hq": false, "id": 64, "name": "Kijabe", "county": "Kiambu"}, {"hq": false, "id": 62, "name": "Kikuyu", "county": "Kiambu"}, {"hq": false, "id": 63, "name": "Limuru", "county": "Kiambu"}, {"hq": false, "id": 48, "name": "Thika", "county": "Kiambu"}, {"hq": true, "id": 4, "name": "Kilifi", "county": "Kilifi"}, {"hq": false, "id": 49, "name": "Malindi", "county": "Kilifi"}, {"hq": false, "id": 72, "name": "Mariakani", "county": "Kilifi"}, {"hq": false, "id": 73, "name": "Takaungu", "county": "Kilifi"}, {"hq": true, "id": 21, "name": "Kerugoya", "county": "Kirinyaga"}, {"hq": false, "id": 92, "name": "Sagana", "county": "Kirinyaga"}, {"hq": true, "id": 45, "name": "Kisii", "county": "Kisii"}, {"hq": false, "id": 94, "name": "Ogembo", "county": "Kisii"}, {"hq": true, "id": 42, "name": "Kisumu", "county": "Kisumu"}, {"hq": false, "id": 80, "name": "Ahero", "county": "Kisumu"}, {"hq": false, "id": 81, "name": "Muhoroni", "county": "Kisumu"}, {"hq": true, "id": 16, "name": "Kitui", "county": "Kitui"}, {"hq": false, "id": 71, "name": "Mwingi", "county": "Kitui"}, {"hq": true, "id": 3, "name": "Kwale", "county": "Kwale"}, {"hq": false, "id": 74, "name": "Gazi", "county": "Kwale"}, {"hq": false, "id": 75, "name": "Kinango", "county": "Kwale"}, {"hq": false, "id": 1, "name": "Shimoni", "county": "Kwale"}, {"hq": true, "id": 32, "name": "Rumuruti", "county": "Laikipia"}, {"hq": false, "id": 53, "name": "Nanyuki", "county": "Laikipia"}, {"hq": false, "id": 54, "name": "Nyahururu", "county": "Laikipia"}, {"hq": true, "id": 6, "name": "Lamu", "county": "Lamu"}, {"hq": false, "id": 77, "name": "Witu", "county": "Lamu"}, {"hq": true, "id": 17, "name": "Machakos", "county": "Machakos"}, {"hq": false, "id": 57, "name": "Athi River", "county": "Machakos"}, {"hq": false, "id": 58, "name": "Kangundo", "county": "Machakos"}, {"hq": false, "id": 59, "name": "Konza", "county": "Machakos"}, {"hq": true, "id": 18, "name": "Wote", "county": "Makueni"}, {"hq": false, "id": 85, "name": "Mtito Andei", "county": "Makueni"}, {"hq": true, "id": 10, "name": "Mandera", "county": "Mandera"}, {"hq": true, "id": 11, "name": "Marsabit", "county": "Marsabit"}, {"hq": false, "id": 65, "name": "Moyale", "county": "Marsabit"}, {"hq": true, "id": 13, "name": "Meru", "county": "Meru"}, {"hq": false, "id": 82, "name": "Maua", "county": "Meru"}, {"hq": true, "id": 44, "name": "Migori", "county": "Migori"}, {"hq": false, "id": 100, "name": "Kihancha", "county": "Migori"}, {"hq": true, "id": 2, "name": "Mombasa", "county": "Mombasa"}, {"hq": true, "id": 22, "name": "Murang'a", "county": "Murang'a"}, {"hq": false, "id": 98, "name": "Kangema", "county": "Murang'a"}, {"hq": false, "id": 99, "name": "Maragua", "county": "Murang'a"}, {"hq": true, "id": 47, "name": "Nairobi", "county": "Nairobi"}, {"hq": true, "id": 33, "name": "Nakuru", "county": "Nakuru"}, {"hq": false, "id": 56, "name": "Molo", "county": "Nakuru"}, {"hq": false, "id": 55, "name": "Naivasha", "county": "Nakuru"}, {"hq": true, "id": 30, "name": "Kapsabet", "county": "Nandi"}, {"hq": false, "id": 86, "name": "Nandi Hills", "county": "Nandi"}, {"hq": true, "id": 34, "name": "Narok", "county": "Narok"}, {"hq": true, "id": 46, "name": "Nyamira", "county": "Nyamira"}, {"hq": true, "id": 19, "name": "Ol Kalou", "county": "Nyandarua"}, {"hq": true, "id": 20, "name": "Nyeri", "county": "Nyeri"}, {"hq": false, "id": 87, "name": "Naro Moru", "county": "Nyeri"}, {"hq": false, "id": 88, "name": "Othaya", "county": "Nyeri"}, {"hq": true, "id": 26, "name": "Maralal", "county": "Samburu"}, {"hq": true, "id": 41, "name": "Siaya", "county": "Siaya"}, {"hq": false, "id": 78, "name": "Bondo", "county": "Siaya"}, {"hq": false, "id": 79, "name": "Yala", "county": "Siaya"}, {"hq": true, "id": 7, "name": "Mwatate", "county": "Taita Taveta"}, {"hq": false, "id": 51, "name": "Taveta", "county": "Taita Taveta"}, {"hq": false, "id": 50, "name": "Voi", "county": "Taita Taveta"}, {"hq": false, "id": 52, "name": "Wundanyi", "county": "Taita Taveta"}, {"hq": true, "id": 5, "name": "Hola", "county": "Tana River"}, {"hq": false, "id": 76, "name": "Kipini", "county": "Tana River"}, {"hq": true, "id": 14, "name": "Kathwana", "county": "Tharaka Nithi"}, {"hq": false, "id": 101, "name": "Chuka", "county": "Tharaka Nithi"}, {"hq": true, "id": 27, "name": "Kitale", "county": "Trans Nzoia"}, {"hq": true, "id": 24, "name": "Lodwar", "county": "Turkana"}, {"hq": true, "id": 28, "name": "Eldoret", "county": "Uasin Gishu"}, {"hq": true, "id": 38, "name": "Mbale", "county": "Vihiga"}, {"hq": true, "id": 9, "name": "Wajir", "county": "Wajir"}, {"hq": true, "id": 25, "name": "Kapenguria", "county": "West Pokot"}, {"hq": false, "id": 96, "name": "Chepareria", "county": "West Pokot"}]}<!--/WHSNAP--></script>
 </section>
 
 <section id="process" class="wh-sec">
@@ -348,8 +354,10 @@
 
 <footer>
   <div class="cols">
-    <div><h2>Pages</h2><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="recipes.html">Recipes</a><a href="wholesale.html">Wholesale</a><a href="blog.html">Blog</a></div>
-    <div><h2>Contact</h2><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="mailto:mombasafish@gmail.com">mombasafish@gmail.com</a><a href="policies.html">Policies &amp; privacy</a></div>
+    <div><h2>Shop</h2><a href="catalogue.html">Shop</a><a href="coast-naturals.html">Coast Naturals</a><a href="honey.html">Mangrove honey</a><a href="wholesale.html">Wholesale</a><a href="track.html">Track Order</a></div>
+    <div><h2>Learn</h2><a href="fishguide.html">Fish Guide</a><a href="recipes.html">Recipes</a><a href="ask.html">Ask</a><a href="blog.html">Blog</a><a href="coast.html">Ocean Hub</a><a href="ocean.html">Ocean Explorers</a></div>
+    <div><h2>About</h2><a href="about.html">About</a><a href="shimoni.html">Why Shimoni</a><a href="ecosystem.html">Ecosystem</a><a href="policies.html">Policies &amp; privacy</a></div>
+    <div><h2>Contact</h2><a href="https://wa.me/254113286336">WhatsApp: 0113 286 336</a><a href="tel:+254787668888">Call a person: 0787 668 888</a><a href="mailto:mombasafish@gmail.com">mombasafish@gmail.com</a><a href="https://maps.app.goo.gl/NTLTpW95RUBnPDsh9">📍 Mombasa Fish Shop — Google Maps</a><p style="font-size:.82rem;margin-top:.4rem">We reply on WhatsApp usually within the hour, always the same day.<br>Payment: M-Pesa</p></div>
     <div><h2>Follow us</h2><div class="social"><a href="https://web.facebook.com/mombasafishmarket">Facebook</a><a href="https://instagram.com/mombasafishmarket">Instagram</a><a href="https://youtube.com/mombasafish">YouTube</a><a href="https://tiktok.com/@mombasafish">TikTok</a><a href="https://x.com/mombasa_fish">X</a></div></div>
   </div>
   <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Quality · Delivery · Freshness · Traceable to the Source<br>© 2026 MombasaFish</p>
@@ -360,7 +368,7 @@
   'use strict';
   var SB = 'https://tcpqbrchpxpshmqprbkv.supabase.co';
   var KEY = 'sb_publishable_7YLqP3JMq8AFZQl4XF--bw_itOMj1gA';
-  var WA = '254113286336';
+  var WA = ((window.siteConfig && window.siteConfig.whatsapp.intl) || '254113286336');
   var CATS = [['katashingo','Katashingo'],['dried','Dried fish and seafood'],['frozen','Frozen seafood'],['fresh','Fresh fish']];
   var AV = {available:'In supply', limited:'Limited supply', on_request:'On request'};
 
@@ -586,6 +594,7 @@
     };
     if (town === 'other') payload.town = other; else payload.place_id = Number(town);
 
+    if (!live) return sendOnWhatsApp(payload, town === 'other' ? other : ($('whTown').selectedOptions[0] || {}).textContent);
     $('whSend').disabled = true; $('whSend').textContent = 'Sending…';
     rpc('mfm_w_place_order', {p: payload}).then(function(r){
       var link = location.origin + r.track_path;
@@ -602,7 +611,27 @@
       var ga = {method: 'wholesale_request', request_type: r.kind || payload.kind}, v = listedValue(good);
       if (v != null) { ga.currency = 'KES'; ga.value = v; }
       mfg('generate_lead', ga);
-    }).catch(function(e){ fail(e.message); });
+    }).catch(function(e){
+      if (/could not reach/i.test(e.message)) { live = false; return sendOnWhatsApp(payload, town === 'other' ? other : ($('whTown').selectedOptions[0] || {}).textContent); }
+      fail(e.message);
+    });
+  }
+
+  /* the same request, as a WhatsApp message the buyer only has to send */
+  function sendOnWhatsApp(payload, townName){
+    var t = ['Hello MombasaFish — wholesale request.', ''];
+    payload.lines.forEach(function(l){ var p = byId(l.product_id); t.push('• ' + (p ? p.name : 'Product') + ': ' + kg(l.kg) + (l.packaging ? ' (' + l.packaging + ')' : '')); });
+    var v = listedValue(payload.lines);
+    if (v != null) t.push('At listed prices: about ' + kes(v) + ' before transport.');
+    t.push('', 'Request: ' + (payload.kind === 'standard' ? 'order at listed prices' : 'quotation'));
+    t.push('Going to: ' + [townName, payload.county].filter(Boolean).join(', ') + (payload.delivery_mode === 'collection' ? ' (I will collect)' : ''));
+    if (payload.address_note) t.push('Address / landmark: ' + payload.address_note);
+    t.push('Name: ' + payload.contact_name + (payload.business_name ? ' — ' + payload.business_name : ''));
+    if (payload.buyer_type) t.push('Business type: ' + payload.buyer_type);
+    t.push('Phone: ' + payload.phone + (payload.email ? ' · ' + payload.email : ''));
+    var n = $('whNote').value.trim(); if (n) t.push('Note: ' + n);
+    mfg('generate_lead', {method: 'wholesale_whatsapp_fallback'});
+    location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t.join('\n'));
   }
 
   // ---------------- wiring ----------------
@@ -659,13 +688,26 @@
   });
 
   renderRecent();
+  /* Show the built-in copy of the range straight away, then swap in the live one.
+     If the live system cannot be reached (blocked network, offline, a crawler),
+     the built-in copy stays and requests go out as a ready-written WhatsApp message. */
+  var snap = null, live = false;
+  try { snap = JSON.parse($('whSnapshot').textContent.replace(/^<!--WHSNAP-->|<!--\/WHSNAP-->$/g, '')); } catch (e) {}
+  if (snap) { products = snap.catalogue || []; places = snap.places || []; renderRange(); renderCounties(); renderLines(); }
   Promise.all([rpc('mfm_w_catalogue'), rpc('mfm_w_places_list')]).then(function(r){
-    products = r[0] || []; places = r[1] || [];
+    var county = $('whCounty').value;
+    products = r[0] || []; places = r[1] || []; live = true;
     renderRange(); renderCounties(); renderLines();
+    if (county) { $('whCounty').value = county; renderTowns(); }
+    $('whLive').textContent = ''; $('whLive').hidden = true;
     mfg('view_item_list', {item_list_name: 'Wholesale'});
-  }).catch(function(e){
-    $('whRange').innerHTML = '<p class="wh-err">' + esc(e.message) + '</p>';
-    fail(e.message);
+  }).catch(function(){
+    var asOf = snap && snap.as_of ? new Date(snap.as_of).toLocaleDateString('en-KE', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+    $('whLive').innerHTML = 'We could not reach our order system just now, so this is our usual range' + (asOf ? ' (prices as of ' + esc(asOf) + ')' : '') +
+      '. You can still build your request below — it will open WhatsApp with everything filled in, and we confirm availability and price there.';
+    $('whLive').className = 'wh-warn';
+    $('whSend').textContent = 'Send request on WhatsApp';
+    if (!snap) $('whRange').innerHTML = '<p class="wh-hint">Tell us what you need in the form below and we will quote it.</p>';
   });
 })();
 </script>
