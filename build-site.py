@@ -25,6 +25,8 @@ import re
 import subprocess
 import sys
 
+import mf_images as IMG
+import mf_seo as SEO
 import mf_site as M
 
 ROOT = M.ROOT
@@ -363,6 +365,16 @@ def main():
             src = re.sub(r"<!--WHSNAP-->.*?<!--/WHSNAP-->", lambda m: "<!--WHSNAP-->" + blob + "<!--/WHSNAP-->", src, flags=re.S)
         src = sync_generic(src, rel)
         src = sync_counts(src)
+        # traceability passport, structured data, share pictures, then images last
+        src = SEO.passport(src, rel)
+        if rel == "index.html":
+            src = SEO.ld_business(src)
+        if rel == "catalogue.html":
+            src = SEO.ld_products(src)
+        src = SEO.ld_breadcrumb(src, rel)
+        src = SEO.og_tags(src, rel)
+        src = IMG.process_html(src, rel)
+        src = IMG.hero(src, rel)
         if src != src0:
             open(rel, "w", encoding="utf-8").write(src)
             changed += 1
@@ -378,6 +390,7 @@ def main():
           for p in M.PRODUCTS if p.get("page")]
     json.dump(fi, open("fish-index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(M.contact_values(M.SITE), open(APPLIED, "w"), indent=1)
+    open("sitemap.xml", "w", encoding="utf-8").write(SEO.sitemap(pages))
     print("pages rewritten: %d of %d" % (changed, len(pages)))
     if os.path.exists("build-babu-knowledge.py"):
         subprocess.run([sys.executable, "build-babu-knowledge.py"], check=True)

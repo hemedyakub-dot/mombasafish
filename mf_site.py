@@ -140,18 +140,45 @@ CONFIG_TAG = '<script src="%ssite-config.js?v=%s"></script>'
 
 def config_version():
     raw = b"".join(open(os.path.join(ROOT, "data", f), "rb").read() for f in ("site.json", "products.json", "delivery.json"))
+    raw += open(os.path.join(ROOT, "lang.js"), "rb").read() if os.path.exists(os.path.join(ROOT, "lang.js")) else b""
     import hashlib
     return hashlib.sha1(raw).hexdigest()[:8]
+
+
+_ASSET_V = {}
+
+
+def asset_version(name):
+    if name not in _ASSET_V:
+        import hashlib
+        p = os.path.join(ROOT, name)
+        _ASSET_V[name] = hashlib.sha1(open(p, "rb").read()).hexdigest()[:8] if os.path.exists(p) else "1"
+    return _ASSET_V[name]
+
+
+def version_assets(src):
+    """style.css?v=..., ui.js?v=... : the version is the file's own fingerprint, so a changed
+    file is fetched fresh (the site caches CSS for a week and JS for a day) and an unchanged one is not."""
+    names = "style.css|motion.css|ui.js|shop.js|search.js|product.js|promo.js|reviews.js|kmap.js|babu.js|motion.js"
+    return re.sub(r'((?:src|href)="(?:\.\./)*)(%s)(?:\?v=[^"]*)?"' % names,
+                  lambda m: '%s%s?v=%s"' % (m.group(1), m.group(2), asset_version(m.group(2))), src)
 
 
 def apply_shell(src, rel, shell=True):
     """Banner, header nav, footer and the site-config script for one page.
     shell=False only adds site-config.js (pages with their own design)."""
     pre = prefix_for(rel)
-    # site-config.js in <head>, before any page script
+    # the site settings, inline in <head> so page scripts can read them with no extra request
     src = re.sub(r'\s*<script src="(?:\.\./)*site-config\.js[^"]*"></script>', "", src)
-    tag = CONFIG_TAG % (pre, config_version())
-    src = src.replace("</head>", tag + "\n</head>", 1)
+    src = re.sub(r'\s*<script id="mf-config">.*?</script>', "", src, flags=re.S)
+    src = src.replace("</head>", '<script id="mf-config">%s</script>\n</head>' % site_config_js().replace("</", "<\\/"), 1)
+    # web fonts load without holding up the first paint
+    src = re.sub(r'<link href="(https://fonts\.googleapis\.com/css2\?[^"]+)" rel="stylesheet">',
+                 lambda m: '<link rel="preload" as="style" href="%s" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="%s"></noscript>' % (m.group(1), m.group(1)), src)
+    # English / Kiswahili switch for the menu, cart and labels (lang.js), on every page
+    src = re.sub(r'\s*<script src="(?:\.\./)*lang\.js[^"]*" defer></script>', "", src)
+    src = src.replace("</head>", '<script src="%slang.js?v=%s" defer></script>\n</head>' % (pre, config_version()), 1)
+    src = version_assets(src)
     if not shell:
         return src
     if '<div class="annc"' in src:

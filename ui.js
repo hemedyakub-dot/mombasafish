@@ -138,7 +138,7 @@
   logo.setAttribute('role','button');
   logo.setAttribute('aria-expanded','false');
   logo.setAttribute('aria-controls','mainnav');
-  logo.setAttribute('aria-label','Open menu');
+  logo.setAttribute('aria-label','MombasaFish menu');
   logo.setAttribute('tabindex','0');
   var caret=document.createElement('span');
   caret.className='caret';
@@ -150,7 +150,7 @@
   function setOpen(open){
     wrap.classList.toggle('open',open);
     logo.setAttribute('aria-expanded',String(open));
-    logo.setAttribute('aria-label',open?'Close menu':'Open menu');
+    logo.setAttribute('aria-label',open?'MombasaFish close menu':'MombasaFish menu');
     var w=logo.querySelector('.mword'); if(w) w.textContent=open?'Close':'Menu';
     document.body.style.overflow=open?'hidden':'';
     document.documentElement.classList.toggle('mfmenu',open);
@@ -345,4 +345,52 @@
     if (/\/(fish|blog|recipes|ocean)\//.test(location.pathname)) return;   /* a product or article page stays put */
     location.replace(location.pathname.replace(/[^\/]*$/, '') + 'catalogue.html' + location.search);
   } catch (e) {}
+})();
+
+/* ============================================================
+   Traceability passport: mark this month on the monsoon bar
+   (kaskazi Nov–Mar, kusi Apr–Oct; months come from data/trace.json)
+   ============================================================ */
+(function () {
+  var m = new Date().getMonth() + 1;
+  [].forEach.call(document.querySelectorAll('.mfseason'), function (s) {
+    var cell = s.querySelector('[data-m="' + m + '"]'); if (!cell) return;
+    cell.classList.add('now');
+    var ka = cell.classList.contains('ka');
+    var p = s.querySelector('.msnow');
+    if (p) p.textContent = 'This month: ' + (ka ? s.getAttribute('data-ka') : s.getAttribute('data-ku'));
+  });
+})();
+
+/* ============================================================
+   "From today's landing" ribbon on the home, Shop and Why Shimoni pages.
+   Reads data/landing.json (edit it on GitHub; no build needed). It only shows
+   when switched on and dated today or yesterday (Nairobi), so an old landing
+   never shows as today's.
+   ============================================================ */
+(function () {
+  var p = location.pathname;
+  if (!/(^\/$|\/index(\.html)?$|\/catalogue(\.html)?$|\/shimoni(\.html)?$)/.test(p)) return;
+  var cs = document.querySelector('script[src*="ui.js"]'), root = cs ? cs.src.replace(/[^\/]*$/, '') : '/';
+  fetch(root + 'data/landing.json', {cache: 'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.show || !d.date) return;
+    var today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);   /* Africa/Nairobi, UTC+3 */
+    var age = (Date.parse(today) - Date.parse(d.date)) / 864e5;
+    if (!(age >= 0 && age <= 1)) return;
+    var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+    var when = age === 0 ? 'Today' : 'Yesterday';
+    var bits = [];
+    if (d.highlights && d.highlights.length) bits.push('<b>' + esc(d.highlights.join(' · ')) + '</b>');
+    if (d.notice) bits.push(esc(d.notice));
+    if (d.rider_cutoff) bits.push('Mombasa rider orders by ' + esc(d.rider_cutoff));
+    var el = document.createElement('div');
+    el.className = 'mflanding'; el.setAttribute('role', 'status');
+    el.innerHTML = '<span class="mfl-k">' + when + '\u2019s landing' + (d.landing ? ' · ' + esc(d.landing) : '') + '</span> ' + bits.join(' <span aria-hidden="true">·</span> ');
+    var st = document.createElement('style');
+    st.textContent = '.mflanding{background:#e6f3ef;color:var(--ink,#0b2e31);font-size:.82rem;line-height:1.4;padding:.55rem 1rem;text-align:center;border-bottom:1px solid var(--line,#ddd)}'
+      + '.mflanding .mfl-k{font-family:var(--font-mono,monospace);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--deep,#07474c);margin-right:.35rem}';
+    document.head.appendChild(st);
+    var hdr = document.querySelector('.hdr');
+    if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(el, hdr.nextSibling); else document.body.insertBefore(el, document.body.firstChild);
+  }).catch(function () {});
 })();

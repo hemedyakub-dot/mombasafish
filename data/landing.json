@@ -1,0 +1,9 @@
+{
+ "_note": "The 'From today's landing' ribbon on the home, Shop and Why Shimoni pages. Edit this file on GitHub (pencil icon) and commit: it shows within a minute or two, no build needed. Set show to true, put today's date, and list what came in. The ribbon hides itself the day after the date, so it never shows an old catch as today's.",
+ "show": false,
+ "date": "2026-12-17",
+ "landing": "Shimoni",
+ "highlights": [],
+ "notice": "",
+ "rider_cutoff": ""
+}

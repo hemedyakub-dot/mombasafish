@@ -1,7 +1,7 @@
 /* Mombasa Fish Market — Fresh Market (Sitka-style light) */
 :root{
   --abyss:#032A2E; --deep:#07474C; --foam:#7FD4C1; --catch:#FFB84D;
-  --coral:#FF6B5A; --sand:#F2EDE3; --cream:#FAF6EE; --white:#FFFEFA;
+  --coral:#C63F2C;--coral-bright:#FF6B5A; --sand:#F2EDE3; --cream:#FAF6EE; --white:#FFFEFA;
   --ink:#0B2E31; --muted:#4A6467;
   --line:rgba(3,42,46,.12);
   --font-display:'Archivo Black',system-ui,sans-serif;
@@ -11,13 +11,13 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--ink);font-family:var(--font-body);line-height:1.65;font-size:16px}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}picture{display:contents}
 a{color:var(--deep)}
 ::selection{background:var(--catch);color:var(--abyss)}
 
 /* Announcement bar */
 .annc{background:var(--abyss);color:var(--sand);text-align:center;font-size:.8rem;padding:.5rem 1rem;font-family:var(--font-mono);letter-spacing:.03em}
-.annc a{color:var(--foam);text-decoration:none}
+.annc a{color:var(--foam);text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- Accessibility ---------- */
 .skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--abyss);color:var(--sand);padding:.75rem 1.2rem;border-radius:0 0 12px 0;font-weight:700;text-decoration:none}
@@ -94,7 +94,7 @@ footer .wmf em{color:var(--catch);font-style:normal}
 /* Buttons */
 .btn{display:inline-block;font-weight:700;text-decoration:none;border-radius:999px;padding:.9rem 1.7rem;border:0;cursor:pointer;font-family:var(--font-body);font-size:1rem;transition:transform .15s,box-shadow .2s,filter .2s}
 .btn:active{transform:scale(.97)}
-.btn-wa{background:#1FAF54;color:#fff;box-shadow:0 6px 20px rgba(31,175,84,.3)}
+.btn-wa{background:#0F7A40;color:#fff;box-shadow:0 6px 20px rgba(31,175,84,.3)}
 .btn-wa:hover{filter:brightness(1.06);box-shadow:0 8px 26px rgba(31,175,84,.4)}
 .btn-ghost{background:transparent;color:var(--abyss);border:2px solid var(--abyss)}
 .btn-ghost:hover{background:var(--abyss);color:var(--sand)}
@@ -106,7 +106,7 @@ footer .wmf em{color:var(--catch);font-style:normal}
 /* Hero */
 .hero{position:relative;padding:5rem 1rem 4rem;text-align:center;overflow:hidden;isolation:isolate;color:#fff}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(180deg,rgba(3,42,46,.35) 0%,rgba(3,42,46,.55) 100%),var(--hero-img,linear-gradient(160deg,var(--deep),var(--abyss)));background-size:cover;background-position:center}
-.hero.hero-photo{--hero-img:url("https://cdn.shopify.com/s/files/1/0657/2153/2515/articles/WhatsApp_Image_2026-04-18_at_22.28.08-9081429.jpg?v=1783977865&width=1400");min-height:68vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero.hero-photo{--hero-img:url("images/hero-shoreline.jpg");min-height:68vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .hero h1{font-family:var(--font-display);font-size:clamp(2.1rem,7.5vw,3.9rem);line-height:1.07;margin-bottom:1rem;text-shadow:0 2px 30px rgba(0,0,0,.5);animation:rise .7s ease both}
 .hero h1 span{color:var(--catch)}
 .hero p.tag{font-family:var(--font-mono);font-size:.8rem;color:var(--catch);margin-bottom:1.1rem;letter-spacing:.14em;text-transform:uppercase;animation:rise .7s .05s ease both}
@@ -267,7 +267,7 @@ footer h2,footer h4{font-family:var(--font-display);font-size:.85rem;color:var(-
 footer a{color:rgba(242,237,227,.85);text-decoration:none;display:block;padding:.16rem 0;transition:color .15s}
 footer a:hover{color:var(--catch)}
 footer p{color:rgba(242,237,227,.7)}
-footer .fine{max-width:68rem;margin:1.8rem auto 0;font-family:var(--font-mono);font-size:.72rem;color:rgba(242,237,227,.5);letter-spacing:.04em}
+footer .fine{max-width:68rem;margin:1.8rem auto 0;font-family:var(--font-mono);font-size:.72rem;color:rgba(242,237,227,.75);letter-spacing:.04em}
 /* Order details in cart */
 .cdet{display:grid;gap:.7rem;margin:.9rem 0 .2rem}
 @media(min-width:520px){.cdet{grid-template-columns:1fr 1fr}}
@@ -446,7 +446,7 @@ footer .fine{max-width:68rem;margin:1.8rem auto 0;font-family:var(--font-mono);f
 
 /* ================= PRODUCT PAGES (PDP) ================= */
 .crumb{font-family:var(--font-mono);font-size:.74rem;color:var(--muted);letter-spacing:.03em;margin:.2rem 0 1.4rem}
-.crumb a{color:var(--deep);text-decoration:none}
+.crumb a{color:var(--deep);text-decoration:underline;text-underline-offset:2px}
 .crumb a:hover{text-decoration:underline}
 
 .pdp{display:grid;gap:1.6rem;grid-template-columns:1fr;margin-bottom:2.6rem}
@@ -817,3 +817,13 @@ body.oe{font-size:17px}
 @keyframes mf-vt-out{to{opacity:0;transform:translateY(-8px)}}
 @keyframes mf-vt-in{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ---- accessibility pass (Dec 2026): touch targets at least 44px on phones, visible focus ---- */
+@media (pointer:coarse){
+  .card .add,.card .qty button,.citem button.st,.sbchips button,.sbcats a,.chrow button,.fbadd,.seen button,.filters button,#gfilters button{min-height:44px}
+  .card .qty button,.citem button.st{min-width:44px}
+  footer a{padding:.55rem 0}
+  .crumb a{display:inline-block;padding:.6rem 0}
+}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+@media (max-width:420px){.deliv{font-size:.8rem}.deliv th{letter-spacing:0;padding-right:.4rem}.deliv td{padding-right:.4rem}.deliv td.amt{white-space:normal}}

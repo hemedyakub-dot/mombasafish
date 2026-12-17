@@ -45,3 +45,10 @@ Two files are the only place to change these:
 After editing either one, run `python3 build-site.py`. It rewrites every page (catalogue, home page, Fish Guide, fish pages, Coast Naturals, related cards, Google product data, counts), `site-config.js`, `fish-index.json` and Babu's knowledge file, then checks every internal link. Commit the result. Page scripts read the same settings from `site-config.js` (`window.siteConfig`).
 
 `data/wholesale-snapshot.json` is the copy of the wholesale range the Wholesale page shows when it cannot reach the live system; refresh it when wholesale prices change.
+
+## Daily landing ribbon, traceability, language (Dec 2026)
+
+- `data/landing.json` — the "From today's landing" ribbon on the home, Shop and Why Shimoni pages. Edit it on GitHub (pencil icon), set `"show": true`, today's `date`, the `highlights`, an optional `notice` and `rider_cutoff`, and commit. No build needed; it hides itself the day after its date.
+- `data/trace.json` — extra facts for the Traceability Passport on fish pages (gear, habitat, scientific name, with the article each comes from) and the kaskazi/kusi months. Only add what we can stand behind. Run `python3 build-site.py` after editing.
+- `lang.js` — the EN / SW switch. Add or correct Swahili wording in its `SW` list.
+- `build-site.py` also makes the 1200×630 share pictures (`images/og/`), WebP copies (`images/webp/`), structured data, breadcrumbs and `sitemap.xml`. `blog_publish.py` runs it after each new post.

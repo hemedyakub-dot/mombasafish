@@ -54,7 +54,7 @@
 
 /* ---------- 3. The statement lights up word by word as you scroll ---------- */
 .motion .statement .mo-w{transition:opacity .35s ease;
-  opacity:clamp(.16,calc((var(--p,0) * (var(--n,1) + 4) - var(--i,0)) / 4),1)}
+  opacity:clamp(.75,calc((var(--p,0) * (var(--n,1) + 4) - var(--i,0)) / 4),1)}
 
 /* ---------- 4. Sections arrive as they come into view ---------- */
 .motion .mo{opacity:0;transform:translateY(28px);
