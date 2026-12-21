@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://mombasafish.com/blog</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -591,6 +591,12 @@
   <url>
     <loc>https://mombasafish.com/blog/octopus-closures-kenya-coast</loc>
     <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://mombasafish.com/blog/mangrove-honey-forest-honey-honeycomb-guide</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
