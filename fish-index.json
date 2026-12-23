@@ -418,12 +418,23 @@
   "desc": "Washed, sorted and sun-dried golden — soak and blend straight away, no cleaning needed. Gel, smoothies, skincare."
  },
  {
-  "slug": "unga-wa-mwani",
+  "slug": "unga-wa-mwani-500g",
   "title": "Sea Moss Powder",
-  "sub": "Unga wa Mwani",
+  "sub": "Unga wa Mwani · 500g pack",
+  "price": 1000,
+  "unit": "pc",
+  "img": "unga-mwani.jpg",
+  "cat": "Dried, Sea Moss &amp; Honey",
+  "name": "Seamoss Powder (Unga wa Mwani) — 500g pack",
+  "desc": "Ground fine — a spoonful, no soaking or blending. Smoothies, juices, soups, baking."
+ },
+ {
+  "slug": "unga-wa-mwani",
+  "title": "Sea Moss Powder — 1 kg",
+  "sub": "Unga wa Mwani · by the kilo",
   "price": 2000,
   "unit": "kg",
-  "img": "unga-mwani.jpg",
+  "img": "unga-mwani-close.jpg",
   "cat": "Dried, Sea Moss &amp; Honey",
   "name": "Seamoss Powder (Unga wa Mwani)",
   "desc": "Ground fine — a spoonful, no soaking or blending. Smoothies, juices, soups, baking."
