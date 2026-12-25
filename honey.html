@@ -5,7 +5,7 @@
 <style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Honey Catalogue · Mangrove, Wild Forest &amp; Honeycomb | MombasaFish</title>
-<meta name="description" content="Order Mangrove Honey, Wild Forest Honey and Natural Honeycomb from the Kenyan coast. Retail from 0.25 kg; wholesale price from 7 kg of extracted honey, and separately from 7 kg of honeycomb. Pay by M-Pesa after we confirm.">
+<meta name="description" content="Order Mangrove Honey, Wild Forest Honey and Natural Honeycomb from the Kenyan coast. In 300 g, 500 g and 1 kg jars; wholesale in plain containers from 7 kg. Pay by M-Pesa after we confirm.">
 <link rel="canonical" href="https://mombasafish.com/honey">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_KE">
 <meta property="og:site_name" content="MombasaFish">
@@ -66,6 +66,19 @@ body.hy{background:var(--hy-cream)}
 .hy-pr small{color:#8a6a2c;font-size:.74rem}
 .hy-pr.ws{background:#fff4d6;border-color:rgba(201,138,18,.4)}
 .hy-pr.live{outline:2px solid var(--hy-amber)}
+.hy-offer{display:block;background:#dff3ea;color:var(--hy-ok);font-weight:700;border-radius:14px;padding:.75rem 1rem;margin-bottom:1rem;font-size:.95rem}
+.hy-jars{display:grid;gap:.55rem;margin:.25rem 0}
+.hy-jar{display:flex;align-items:center;gap:.5rem;border:1px solid var(--hy-line);border-radius:14px;padding:.55rem .6rem .55rem .8rem;background:var(--hy-cream)}
+.hy-jar.on{border-color:var(--hy-amber);background:#fff8e2}
+.hy-jar .nm{flex:1;min-width:0;line-height:1.3;color:var(--hy-dark)}
+.hy-jar .nm b{display:block;font-size:1rem}.hy-jar .nm s{color:#7d6230;font-size:.84rem;margin-left:.35rem}
+.hy-jar .nm em{font-style:normal;font-size:.7rem;font-weight:700;background:var(--hy-gold);border-radius:999px;padding:.1rem .45rem;margin-left:.35rem;vertical-align:middle}
+.hy-jar button{flex:0 0 44px;height:44px;border-radius:12px;border:1px solid var(--hy-line);background:var(--hy-comb);color:var(--hy-dark);font-size:1.35rem;font-weight:700;cursor:pointer}
+.hy-jar button:disabled{opacity:.4;cursor:not-allowed}
+.hy-jar output{flex:0 0 1.9rem;text-align:center;font-weight:700;font-size:1.1rem;color:var(--hy-dark)}
+.hy-bulk{border-top:1px solid var(--hy-line);padding-top:.6rem}
+.hy-bulk summary{cursor:pointer;font-weight:600;color:var(--hy-deep);font-size:.92rem;min-height:44px;display:flex;align-items:center}
+.hy-bulk[open]{display:grid;gap:.55rem}
 .hy-min{font-size:.8rem;color:#6b5328;margin:0}
 .hy-qty{display:flex;align-items:center;gap:.5rem;margin-top:auto}
 .hy-qty button{flex:0 0 52px;height:52px;border-radius:14px;border:1px solid var(--hy-line);background:var(--hy-comb);color:var(--hy-dark);font-size:1.5rem;font-weight:700;cursor:pointer}
@@ -180,12 +193,13 @@ body.hy.sticky-on .mfwa{bottom:84px}
 
 <div class="hy-rule" role="note">
   <div class="ic" aria-hidden="true">🍯</div>
-  <p><b>Buy more, pay less.</b> <b>Extracted honey:</b> Mangrove and Wild Forest together reaching <b id="ruleMin">7 kg</b> get the wholesale price. <b>Honeycomb:</b> <b id="ruleComb">7 kg</b> of comb gets its own wholesale price. The two are counted separately.</p>
+  <p><b>In our jars:</b> 300 g, 500 g and 1 kg, labelled and ready to give. <b>Wholesale:</b> Mangrove and Wild Forest in plain containers, from <b id="ruleMin">7 kg</b> together. <b>Honeycomb</b> is sold by the kg, with its own wholesale price from <b id="ruleComb">7 kg</b>.</p>
 </div>
 
 <section class="hy-sec hy-wrap" id="products" aria-labelledby="prodH">
   <h2 id="prodH">Choose your honey</h2>
-  <p class="sub">Tap + and − to set the kilograms (steps of 0.25 kg). Choose one, two or all three.</p>
+  <p class="sub">Tap + and − to choose your jars. Honeycomb is by the kg.</p>
+  <p class="hy-offer" id="offer" hidden></p>
   <div class="hy-grid" id="grid"><p class="hy-load" id="loading">Loading today's honey and prices…</p></div>
 </section>
 
@@ -193,8 +207,8 @@ body.hy.sticky-on .mfwa{bottom:84px}
   <div class="hy-wrap">
     <h2 id="howH">How ordering works</h2>
     <ol class="hy-steps">
-      <li><b>Choose your honey</b><span>Mangrove, Wild Forest, Honeycomb — from 0.25 kg each.</span></li>
-      <li><b>See your price</b><span>Wholesale is applied automatically when a group reaches 7 kg.</span></li>
+      <li><b>Choose your honey</b><span>Mangrove or Wild Forest in jars, honeycomb by the kg.</span></li>
+      <li><b>See your price</b><span>Add a carrier bag if it is a gift.</span></li>
       <li><b>Send your details</b><span>Delivery or pickup — no account needed.</span></li>
       <li><b>We confirm, you pay</b><span>We message you to confirm, then you pay by M-Pesa.</span></li>
     </ol>
@@ -205,9 +219,9 @@ body.hy.sticky-on .mfwa{bottom:84px}
   <div class="hy-wrap">
     <h2 id="ruleH">Two wholesale prices, counted separately</h2>
     <ol class="hy-steps">
-      <li><b>Extracted honey</b><span>Mangrove + Wild Forest added together. From <b class="js-min-ex">7 kg</b>: wholesale on both.</span></li>
+      <li><b>Extracted honey</b><span>In plain containers. Mangrove + Wild Forest added together, from <b class="js-min-ex">7 kg</b>.</span></li>
       <li><b>Natural honeycomb</b><span>Counted on its own. From <b class="js-min-hc">7 kg</b> of comb: wholesale on the comb.</span></li>
-      <li><b>Never mixed</b><span>3 kg of honey and 4 kg of comb is 7 kg in all, but neither reaches wholesale.</span></li>
+      <li><b>Jars are separate</b><span>Jars keep their jar price and do not count towards the wholesale kilos.</span></li>
     </ol>
   </div>
 </section>
@@ -304,7 +318,7 @@ body.hy.sticky-on .mfwa{bottom:84px}
   var COUNTIES = ['Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado','Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia','Lamu','Machakos','Makueni','Mandera','Marsabit','Meru','Migori','Mombasa',"Murang'a",'Nairobi','Nakuru','Nandi','Narok','Nyamira','Nyandarua','Nyeri','Samburu','Siaya','Taita-Taveta','Tana River','Tharaka-Nithi','Trans Nzoia','Turkana','Uasin Gishu','Vihiga','Wajir','West Pokot'];
   // photos: the catalogue may give one; otherwise these
   var PHOTO = { 'mangrove': 'images/asali-mikoko.jpg', 'wild-forest': 'images/honey-bee-flower.jpg', 'honeycomb': 'images/honey-comb.jpg' };
-  var S = { cat: null, qty: {}, step: 'choose', clientId: null, sending: false, order: null };
+  var S = { cat: null, qty: {}, jars: {}, bags: 0, step: 'choose', clientId: null, sending: false, order: null };
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -330,11 +344,22 @@ body.hy.sticky-on .mfwa{bottom:84px}
   if (!window.mfg) window.mfg = mfg;
   function track(ev, p){ try { window.mfg(ev, p || {}); } catch(e){} }
 
+  function size(g){ return g >= 1000 ? (g / 1000) + ' kg' : g + ' g'; }
+  function hasJars(p){ return !!(p.sizes && p.sizes.length); }
+  function what(l){ return l.jar ? l.p.name + ' ' + size(l.jar.size_g) + ' jar' : l.p.name; }
+  function much(l){ return l.jar ? '× ' + l.n : kg(l.kg); }
+
   // ---------------------------------------------------------- pricing (mirrors the database)
   function quote(){
     var c = S.cat, groups = {}, order = [], lines = [];
     (c.groups || [{ code: 'extracted_honey', label: 'Extracted honey', wholesale_min_kg: c.wholesale_min_kg }]).forEach(function(g){ groups[g.code] = { code: g.code, label: g.label, min: Number(g.wholesale_min_kg), q4: 0, lines: [], sub: 0 }; order.push(g.code); });
+    var J = { code: 'jars', label: 'Honey in jars', q4: 0, kg: 0, short: 0, wholesale: false, lines: [], sub: 0 };
     c.products.forEach(function(p){
+      (p.sizes || []).forEach(function(z){
+        var n = S.jars[p.slug + ':' + z.size_g] || 0; if (n <= 0) return;
+        var l = { p: p, jar: z, n: n, g: J, kg: z.size_g * n / 1000, unit: cents(z.price_kes), line: cents(z.price_kes) * n };
+        J.lines.push(l); J.kg += l.kg; J.sub += l.line; lines.push(l);
+      });
       var q = S.qty[p.slug] || 0; if (q <= 0) return;
       var g = groups[p.pricing_group || 'extracted_honey']; var l = { p: p, kg: q, g: g };
       g.lines.push(l); g.q4 += Math.round(q * 4); lines.push(l);
@@ -343,16 +368,20 @@ body.hy.sticky-on .mfwa{bottom:84px}
     order.forEach(function(k){
       var g = groups[k]; g.kg = g.q4 / 4; total4 += g.q4;
       g.wholesale = g.kg > 0 && g.kg >= g.min; g.short = Math.max(0, Math.round((g.min - g.kg) * 4) / 4);
-      g.lines.forEach(function(l){ l.unit = cents(g.wholesale ? l.p.wholesale_kes_per_kg : l.p.retail_kes_per_kg); l.line = Math.round(l.unit * Math.round(l.kg * 4) / 4); g.sub += l.line; });
+      g.lines.forEach(function(l){ l.unit = cents(g.wholesale || hasJars(l.p) ? l.p.wholesale_kes_per_kg : l.p.retail_kes_per_kg); l.line = Math.round(l.unit * Math.round(l.kg * 4) / 4); g.sub += l.line; });
       sub += g.sub; if (g.lines.length) gl.push(g);
     });
-    return { lines: lines, groups: gl, byCode: groups, totalKg: total4 / 4, sub: sub };
+    if (J.lines.length) gl.unshift(J);
+    var bag = cents(c.bag_kes || 0), ex = groups.extracted_honey;
+    var short = ex && ex.lines.length && !ex.wholesale && hasJars(ex.lines[0].p) ? ex.short : 0;   // wholesale honey below its minimum cannot be ordered
+    return { lines: lines, groups: gl, byCode: groups, totalKg: Math.round((total4 / 4 + J.kg) * 100) / 100, bags: S.bags, bagKes: bag, short: short, sub: sub + J.sub + (lines.length ? S.bags * bag : 0) };
   }
   function groupNote(g){
     if (g.code === 'honeycomb') return g.wholesale ? 'Your honeycomb order qualifies for wholesale pricing at ' + kg(g.min) + '.' : 'Add ' + kg(g.short) + ' more honeycomb to reach the ' + kg(g.min) + ' honeycomb wholesale price.';
+    if (!g.wholesale && hasJars(g.lines[0].p)) return 'Wholesale honey starts from ' + kg(g.min) + '. Add ' + kg(g.short) + ' more, or choose jars instead.';
     return g.wholesale ? 'Your combined extracted honey quantity qualifies for wholesale pricing at ' + kg(g.min) + '.' : 'Add ' + kg(g.short) + ' more Mangrove or Wild Forest honey to reach the ' + kg(g.min) + ' extracted honey wholesale price.';
   }
-  function groupLabel(g){ return g.code === 'honeycomb' ? 'Natural honeycomb' : 'Extracted honey (Mangrove + Wild Forest)'; }
+  function groupLabel(g){ return g.code === 'jars' ? 'Honey in jars' : g.code === 'honeycomb' ? 'Natural honeycomb' : 'Extracted honey (Mangrove + Wild Forest)'; }
 
   // ---------------------------------------------------------- products
   function renderProducts(){
@@ -362,7 +391,9 @@ body.hy.sticky-on .mfwa{bottom:84px}
     document.querySelectorAll('.js-min-ex').forEach(function(e){ e.textContent = kg(gm.extracted_honey || c.wholesale_min_kg); });
     document.querySelectorAll('.js-min-hc').forEach(function(e){ e.textContent = kg(gm.honeycomb || 7); });
     if (!c.products.length) { g.innerHTML = '<p class="hy-empty">No honey is available to order right now. Message us on <a href="https://wa.me/' + WA + '">WhatsApp</a>.</p>'; return; }
+    if (c.offer) { $('offer').textContent = '🍯 ' + c.offer.name + ': lower jar prices until ' + new Date(c.offer.until + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.'; $('offer').hidden = false; }
     g.innerHTML = c.products.map(function(p){
+      if (hasJars(p)) return jarCard(p, c);
       var img = p.image_url || PHOTO[p.slug] || 'images/honey-bee-flower.jpg';
       return '<article class="hy-card" id="card-' + esc(p.slug) + '" data-slug="' + esc(p.slug) + '">'
         + '<div class="hy-im"><img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" width="800" height="550"><span class="badge">' + esc(p.swahili_name || '') + '</span></div>'
@@ -380,6 +411,7 @@ body.hy.sticky-on .mfwa{bottom:84px}
         + '</div></article>';
     }).join('');
     c.products.forEach(function(p){
+      if (hasJars(p)) return wireJars(p, c);
       var card = $('card-' + p.slug), inp = $('q-' + p.slug), st = Number(p.step_kg), mn = Number(p.min_qty_kg);
       card.addEventListener('click', function(e){
         var b = e.target.closest('button'); if (!b) return;
@@ -401,6 +433,41 @@ body.hy.sticky-on .mfwa{bottom:84px}
       inp.addEventListener('focus', function(){ inp.select(); });
     });
   }
+  function jarCard(p, c){
+    var img = p.image_url || PHOTO[p.slug] || 'images/honey-bee-flower.jpg', min = p.wholesale_min_kg || c.wholesale_min_kg;
+    return '<article class="hy-card" id="card-' + esc(p.slug) + '" data-slug="' + esc(p.slug) + '">'
+      + '<div class="hy-im"><img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy" width="800" height="550"><span class="badge">' + esc(p.swahili_name || '') + '</span></div>'
+      + '<div class="hy-bd"><h3>' + esc(p.name) + '</h3><div class="hy-sw">' + esc(p.swahili_name || '') + '</div>'
+      + '<p class="hy-desc">' + esc(p.description || '') + '</p><div class="hy-jars">'
+      + p.sizes.map(function(z){
+          return '<div class="hy-jar" data-jar="' + z.size_g + '"><span class="nm"><b>' + size(z.size_g) + ' jar' + (z.is_new ? '<em>New</em>' : '') + '</b>' + kes(cents(z.price_kes))
+            + (z.normal_kes ? '<s aria-label="normal price ' + z.normal_kes + '">' + kes(cents(z.normal_kes)) + '</s>' : '') + '</span>'
+            + '<button type="button" data-j="-1" aria-label="Less ' + esc(p.name) + ' ' + size(z.size_g) + '">−</button><output>0</output><button type="button" data-j="1" aria-label="More ' + esc(p.name) + ' ' + size(z.size_g) + '">+</button></div>';
+        }).join('') + '</div>'
+      + '<details class="hy-bulk"><summary>Wholesale: ' + kes(cents(p.wholesale_kes_per_kg)) + ' per kg, from ' + kg(min) + '</summary>'
+      + '<p class="hy-min">In a plain container, no jar or label. Mangrove and Wild Forest count together towards ' + kg(min) + '.</p>'
+      + '<div class="hy-quick">' + [min, 10, 20].map(function(v){ return '<button type="button" data-set="' + v + '">' + kg(v) + '</button>'; }).join('') + '</div>'
+      + '<div class="hy-qty"><button type="button" data-d="-1" aria-label="Less wholesale ' + esc(p.name) + '">−</button><label><input type="text" inputmode="decimal" id="q-' + esc(p.slug) + '" value="0" aria-label="Wholesale ' + esc(p.name) + ' in kg"></label><button type="button" data-d="1" aria-label="More wholesale ' + esc(p.name) + '">+</button></div></details>'
+      + '<div class="hy-line-sum" id="ls-' + esc(p.slug) + '"></div></div></article>';
+  }
+  function wireJars(p, c){
+    var card = $('card-' + p.slug), inp = $('q-' + p.slug), min = Number(p.wholesale_min_kg || c.wholesale_min_kg);
+    card.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.j) {
+        var row = b.closest('[data-jar]'), k = p.slug + ':' + row.dataset.jar;
+        S.jars[k] = Math.max(0, Math.min(200, (S.jars[k] || 0) + Number(b.dataset.j)));
+        if (S.step !== 'choose') backToChoose();
+        return renderAll();
+      }
+      var cur = S.qty[p.slug] || 0, others = c.products.some(function(x){ return x.slug !== p.slug && hasJars(x) && S.qty[x.slug] > 0; });
+      if (b.dataset.set) return setQty(p, Number(b.dataset.set));
+      if (b.dataset.d === '1') setQty(p, cur > 0 ? cur + 1 : (others ? 1 : min));
+      else setQty(p, !others && cur <= min ? 0 : cur - 1);
+    });
+    inp.addEventListener('change', function(){ var v = Number(String(inp.value).replace(',', '.')); setQty(p, isFinite(v) ? v : 0); });
+    inp.addEventListener('focus', function(){ inp.select(); });
+  }
   function setQty(p, v){
     v = Math.max(0, Math.min(500, Math.round(Number(v) * 4) / 4));
     S.qty[p.slug] = v;
@@ -414,6 +481,14 @@ body.hy.sticky-on .mfwa{bottom:84px}
     var q = quote();
     S.cat.products.forEach(function(p){
       var card = $('card-' + p.slug), v = S.qty[p.slug] || 0;
+      if (hasJars(p)) {
+        var mine = q.lines.filter(function(x){ return x.p.slug === p.slug; });
+        card.classList.toggle('on', mine.length > 0);
+        card.querySelectorAll('[data-jar]').forEach(function(r){ var n = S.jars[p.slug + ':' + r.dataset.jar] || 0; r.classList.toggle('on', n > 0); r.querySelector('output').textContent = n; r.querySelector('[data-j="-1"]').disabled = n <= 0; });
+        card.querySelector('[data-d="-1"]').disabled = v <= 0;
+        $('ls-' + p.slug).textContent = mine.length ? mine.map(function(l){ return (l.jar ? size(l.jar.size_g) + ' × ' + l.n : kg(l.kg) + ' wholesale') + ' = ' + kes(l.line); }).join(' · ') : '';
+        return;
+      }
       card.classList.toggle('on', v > 0);
       card.querySelector('[data-d="-1"]').disabled = v <= 0;
       var g = q.byCode[p.pricing_group || 'extracted_honey'];
@@ -428,28 +503,34 @@ body.hy.sticky-on .mfwa{bottom:84px}
       b.innerHTML = '<p class="hy-empty">No honey chosen yet — add some above.</p>';
       $('details').hidden = true;
     } else {
-      b.innerHTML = linesTable(q) + '<div class="hy-msgs">' + q.groups.map(function(g){
+      b.innerHTML = linesTable(q) + bagRow(q) + '<div class="hy-msgs">' + q.groups.filter(function(g){ return g.code !== 'jars'; }).map(function(g){
           return g.wholesale ? '<div class="hy-msg go">🎉 ' + esc(groupNote(g)) + '</div>'
             : '<div class="hy-msg more">' + esc(groupNote(g)) + '<div class="hy-bar" aria-hidden="true"><i style="width:' + Math.min(100, g.kg / g.min * 100) + '%"></i></div></div>';
         }).join('') + '</div>';
-      if (S.step === 'choose') $('details').hidden = false;
+      if (S.step === 'choose') $('details').hidden = q.short > 0;
     }
     var sticky = $('sticky');
     $('stTotal').textContent = kes(q.sub);
-    $('stInfo').textContent = q.lines.length ? kg(q.totalKg) + ' · ' + q.groups.map(function(g){ return (g.code === 'honeycomb' ? 'Comb ' : 'Honey ') + (g.wholesale ? 'wholesale' : 'retail'); }).join(' · ') : 'Choose your honey';
+    $('stInfo').textContent = q.lines.length ? kg(q.totalKg) + ' · ' + q.groups.map(function(g){ return g.code === 'jars' ? 'Jars' : g.code === 'honeycomb' ? 'Comb ' + (g.wholesale ? 'wholesale' : 'retail') : q.short ? 'add ' + kg(q.short) + ' for wholesale' : 'Wholesale'; }).join(' · ') : 'Choose your honey';
     var showSticky = q.lines.length > 0 && S.step !== 'done';
     sticky.classList.toggle('show', showSticky); sticky.setAttribute('aria-hidden', showSticky ? 'false' : 'true');
     document.body.classList.toggle('sticky-on', showSticky);
   }
+  function bagRow(q){
+    if (!q.bagKes) return '';
+    return '<div class="hy-jar ' + (S.bags ? 'on' : '') + '" id="bagRow" style="margin-top:1rem"><span class="nm"><b>Carrier bag</b>' + kes(q.bagKes) + ' each · nice for gifts</span>'
+      + '<button type="button" data-bag="-1" aria-label="Fewer bags"' + (S.bags ? '' : ' disabled') + '>−</button><output>' + S.bags + '</output><button type="button" data-bag="1" aria-label="More bags">+</button></div>';
+  }
   function linesTable(q, extra){
     var body = q.groups.map(function(g){
-      return '<tr class="grp"><td colspan="4">' + esc(groupLabel(g)) + ' · <span class="hy-cat ' + (g.wholesale ? 'ws' : '') + '">' + (g.wholesale ? 'Wholesale price' : 'Retail price') + '</span></td></tr>'
-        + g.lines.map(function(l){ return '<tr><td>' + esc(l.p.name) + '<br><small style="color:#8a6a2c">' + esc(l.p.swahili_name || '') + '</small></td><td class="r">' + kg(l.kg) + '</td><td class="r">' + kes(l.unit) + '</td><td class="r">' + kes(l.line) + '</td></tr>'; }).join('')
-        + '<tr class="sub"><td>' + (g.code === 'honeycomb' ? 'Honeycomb' : 'Extracted honey combined') + '</td><td class="r">' + kg(g.kg) + '</td><td></td><td class="r">' + kes(g.sub) + '</td></tr>';
+      return '<tr class="grp"><td colspan="4">' + esc(groupLabel(g)) + ' · <span class="hy-cat ' + (g.wholesale ? 'ws' : '') + '">' + (g.wholesale ? 'Wholesale price' : g.code === 'extracted_honey' && hasJars(g.lines[0].p) ? 'From ' + kg(g.min) : g.code === 'jars' ? 'Jar price' : 'Retail price') + '</span></td></tr>'
+        + g.lines.map(function(l){ return '<tr><td>' + esc(what(l)) + '<br><small style="color:#8a6a2c">' + esc(l.p.swahili_name || '') + '</small></td><td class="r">' + much(l) + '</td><td class="r">' + kes(l.unit) + '</td><td class="r">' + kes(l.line) + '</td></tr>'; }).join('')
+        + '<tr class="sub"><td>' + (g.code === 'honeycomb' ? 'Honeycomb' : g.code === 'jars' ? 'All jars' : hasJars(g.lines[0].p) ? 'Wholesale honey' : 'Extracted honey combined') + '</td><td class="r">' + kg(g.kg) + '</td><td></td><td class="r">' + kes(g.sub) + '</td></tr>';
     }).join('');
-    return '<table class="hy-tbl"><thead><tr><th>Honey</th><th class="r">Qty</th><th class="r">Price / kg</th><th class="r">Subtotal</th></tr></thead><tbody>' + body + '</tbody><tfoot>'
+    return '<table class="hy-tbl"><thead><tr><th>Honey</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Subtotal</th></tr></thead><tbody>' + body + '</tbody><tfoot>'
+      + (q.bags && q.bagKes ? '<tr><td>Carrier bag</td><td class="r">× ' + q.bags + '</td><td class="r">' + kes(q.bagKes) + '</td><td class="r">' + kes(q.bags * q.bagKes) + '</td></tr>' : '')
       + (extra || '')
-      + '<tr class="gt"><td colspan="3">Honey total (' + kg(q.totalKg) + ')</td><td class="r">' + kes(q.sub) + '</td></tr></tfoot></table>';
+      + '<tr class="gt"><td colspan="3">Total (' + kg(q.totalKg) + ')</td><td class="r">' + kes(q.sub) + '</td></tr></tfoot></table>';
   }
 
   // ---------------------------------------------------------- details form
@@ -487,7 +568,7 @@ body.hy.sticky-on .mfwa{bottom:84px}
   }
   function onReview(ev){
     ev.preventDefault();
-    var q = quote(); if (!q.lines.length) { location.hash = '#products'; return; }
+    var q = quote(); if (!q.lines.length || q.short) { location.hash = '#products'; return; }
     var f = readForm(), bad = check(f), err = $('formErr');
     if (bad.length) { err.innerHTML = bad.map(function(b){ return esc(b[1]); }).join('<br>'); err.hidden = false; $(bad[0][0]).focus(); return; }
     err.hidden = true;
@@ -522,7 +603,8 @@ body.hy.sticky-on .mfwa{bottom:84px}
     var src = ''; try { src = sessionStorage.getItem('mf_src') || ''; } catch(e){}
     rpc('mfm_honey_place_order', { p: { client_id: S.clientId, name: f.name, phone: f.phone, email: f.email, county: f.county, town: f.town,
         address: f.address, fulfilment: f.fulfilment, notes: f.notes, source: src,
-        lines: q.lines.map(function(l){ return { slug: l.p.slug, kg: l.kg }; }) } })
+        bags: q.bags,
+        lines: q.lines.map(function(l){ return l.jar ? { slug: l.p.slug, size_g: l.jar.size_g, jars: l.n } : hasJars(l.p) ? { slug: l.p.slug, kg: l.kg, bulk: true } : { slug: l.p.slug, kg: l.kg }; }) } })
       .then(function(r){ done(r, q, f); })
       .catch(function(e){
         S.sending = false; btn.disabled = !$('fConfirm').checked; btn.textContent = 'Place my order';
@@ -534,8 +616,7 @@ body.hy.sticky-on .mfwa{bottom:84px}
   function waLink(t){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
   function waText(q, f, ref){
     return 'Hello MombasaFish, ' + (ref ? 'about my honey order ' + ref + '.' : 'I would like to order honey:') + '\n'
-      + q.lines.map(function(l){ return '• ' + l.p.name + ' ' + kg(l.kg); }).join('\n')
-      + '\n' + q.groups.map(function(g){ return groupLabel(g) + ': ' + (g.wholesale ? 'wholesale' : 'retail'); }).join('; ')
+      + q.lines.map(function(l){ return '• ' + what(l) + ' ' + much(l) + (!l.jar && hasJars(l.p) ? ' wholesale' : ''); }).join('\n') + (q.bags ? '\n• Carrier bag × ' + q.bags : '')
       + '\nTotal ' + kg(q.totalKg) + ' — ' + kes(q.sub)
       + (f ? '\n' + f.name + ', ' + f.town + ', ' + f.county + ' (' + (f.fulfilment === 'pickup' ? 'pickup' : 'delivery') + ')' : '');
   }
@@ -545,7 +626,7 @@ body.hy.sticky-on .mfwa{bottom:84px}
     $('products').hidden = true; document.querySelector('.hy-band').hidden = true; $('summary').hidden = true; document.querySelector('.hy-rule').hidden = true;
     $('doneRef').textContent = r.order_number; $('doneCode').textContent = r.tracking_code || '';
     var serverSub = cents(r.subtotal_kes);
-    var gtxt = r.groups ? Object.keys(r.groups).sort().map(function(k){ return (k === 'honeycomb' ? 'honeycomb ' : 'extracted honey ') + r.groups[k].pricing; }).join(', ') : r.pricing;
+    var gtxt = q.lines.map(function(l){ return what(l) + ' ' + much(l); }).join(', ') + (q.bags ? ', carrier bag × ' + q.bags : '');
     $('doneSum').innerHTML = '<p>' + kg(r.total_kg) + ' · <b>' + kes(serverSub) + '</b> · ' + esc(gtxt)
       + (f.fulfilment === 'pickup' ? ' · pickup' : ' · delivery cost to be confirmed') + '</p>'
       + (serverSub !== q.sub ? '<p class="hy-note">Our prices changed while you were ordering — the amount above is the correct one.</p>' : '');
@@ -553,7 +634,7 @@ body.hy.sticky-on .mfwa{bottom:84px}
     $('doneTrack').href = 'https://mombasafishteam.netlify.app/?order=' + encodeURIComponent(r.order_number) + '&code=' + encodeURIComponent(r.tracking_code || '');
     $('done').hidden = false;
     $('done').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    track('purchase', { transaction_id: r.order_number, currency: 'KES', value: serverSub / 100, items: q.lines.map(function(l){ return { item_name: l.p.name, quantity: l.kg }; }) });
+    track('purchase', { transaction_id: r.order_number, currency: 'KES', value: serverSub / 100, items: q.lines.map(function(l){ return { item_name: what(l), quantity: l.jar ? l.n : l.kg }; }) });
     void 0;
     renderAll();
   }
@@ -571,6 +652,7 @@ body.hy.sticky-on .mfwa{bottom:84px}
     $('btnPlace').addEventListener('click', place);
     $('btnEdit').addEventListener('click', function(){ backToChoose(); $('details').hidden = false; $('details').scrollIntoView({ behavior: 'smooth', block: 'start' }); renderAll(); });
     $('stGo').addEventListener('click', stickyGo);
+    $('sumBody').addEventListener('click', function(e){ var b = e.target.closest('[data-bag]'); if (!b) return; S.bags = Math.max(0, Math.min(50, S.bags + Number(b.dataset.bag))); if (S.step !== 'choose') backToChoose(); renderAll(); });
     rpc('mfm_honey_catalogue').then(function(c){
       S.cat = c; c.products.forEach(function(p){ S.qty[p.slug] = 0; });
       renderProducts(); renderAll();

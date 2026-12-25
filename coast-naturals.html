@@ -25,7 +25,7 @@
 {"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Dried Sea Moss — Cleaned","url":"https://mombasafish.com/fish/mwani-msafi","image":"https://mombasafish.com/images/mwani-msafi.jpg","offers":{"@type":"Offer","price":"900","priceCurrency":"KES","availability":"https://schema.org/InStock"}}},
 {"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Dried Sea Moss — Uncleaned","url":"https://mombasafish.com/fish/mwani-mkavu","image":"https://mombasafish.com/images/mwani-mkavu.jpg","offers":{"@type":"Offer","price":"600","priceCurrency":"KES","availability":"https://schema.org/InStock"}}},
 {"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Sea Moss Powder 500 g","url":"https://mombasafish.com/fish/unga-wa-mwani-500g","offers":{"@type":"Offer","price":"1000","priceCurrency":"KES","availability":"https://schema.org/InStock"}}},
-{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Mangrove Honey — 500g jar","url":"https://mombasafish.com/fish/asali-ya-mikoko","image":"https://mombasafish.com/images/asali-mikoko.jpg","offers":{"@type":"Offer","price":"900","priceCurrency":"KES","availability":"https://schema.org/InStock"}}}
+{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Mangrove Honey — 500g jar","url":"https://mombasafish.com/fish/asali-ya-mikoko","image":"https://mombasafish.com/images/asali-mikoko.jpg","offers":{"@type":"Offer","price":"800","priceCurrency":"KES","availability":"https://schema.org/InStock"}}}
 ]}</script>
 <style>
 :root{
@@ -315,7 +315,7 @@ footer a:hover{color:var(--white)}
         <h2>From the mangrove forests behind Shimoni</h2>
         <p class="lede">Bees working mangrove blossom make a honey that is darker and deeper than anything from inland hives. It comes from the same stretch of coast our boats fish, in a sealed 500g jar.</p>
         <div class="prodfoot" style="max-width:22rem;margin-top:1.8rem">
-          <span class="price">KES 900 <small>/ 500g jar</small></span><span class="stock">In stock</span>
+          <span class="price" data-honey-offer>KES 800 <small>/ 500g jar</small></span><span class="stock">In stock</span>
         </div>
         <p style="margin-top:1.6rem"><a class="btn btn-line" href="fish/asali-ya-mikoko.html">View product</a></p>
       </div>
@@ -454,5 +454,6 @@ footer a:hover{color:var(--white)}
 <script src="ui.js?v=20261215" defer></script>
 <script src="babu.js?v=20261215" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a0dfbad9d92441fe9afdaf972bb97acd"}'></script><!-- End Cloudflare Web Analytics -->
+<script>/* honey offer: ends after 31 Jan 2027 (Kenya time), then the 500g jar goes back to 900 */(function(){if(Date.now()<Date.parse('2027-02-01T00:00:00+03:00'))return;document.querySelectorAll('[data-honey-offer]').forEach(function(e){if(e.dataset.price)e.dataset.price='900';else e.innerHTML=e.innerHTML.replace('800','900').replace(/ ?<s>.*?<\/s>/,'');});})();</script>
 </body>
 </html>

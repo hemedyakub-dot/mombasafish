@@ -562,12 +562,12 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
       <button class="add">Add to cart</button>
       <div class="qty"><button class="mn">−</button><span class="n">0 kg</span><button class="pl">+</button></div></div>
     </div>
-    <div class="card" data-name="Mangrove Honey (Asali ya Mikoko) — 500g jar" data-price="900" data-unit="pc" data-weight="0.5">
+    <div class="card" data-name="Mangrove Honey (Asali ya Mikoko) — 500g jar" data-price="800" data-honey-offer data-unit="pc" data-weight="0.5">
       <div class="im"><img src="images/asali-mikoko.jpg" alt="Mangrove honey" loading="lazy" onerror="this.parentNode.outerHTML=\'&lt;div class=\\'ph\\'&gt;AS&lt;/div&gt;\'" width="800" height="1200"></div>
       <div class="bd"><h3><a href="fish/asali-ya-mikoko.html">Mangrove Honey</a></h3><span class="en">Asali ya Mikoko · 500g jar</span>
       <p class="ds">Rare dark honey from the coastal mangrove forests of the Shimoni coast — a rich flavour ordinary honey can't match. Sealed 500g jar.</p>
-      <span class="pr">KES 900 / jar</span>
-      <a class="more" href="fish/asali-ya-mikoko.html">Full details, cooking &amp; storage →</a>
+      <span class="pr" data-honey-offer>KES 800 / jar <s>900</s></span>
+      <a class="more" href="honey.html">All sizes, wild forest honey &amp; wholesale →</a>
       <button class="add">Add to cart</button>
       <div class="qty"><button class="mn">−</button><span class="n">0</span><button class="pl">+</button></div></div>
     </div>
@@ -1053,6 +1053,7 @@ body.cart-sheet .mfwa{opacity:0;pointer-events:none}
   <p class="fine"><span class="wmf">Mombasa<em>Fish</em></span> — Market · Media · Academy · Ocean · Exports<br>Quality · Delivery · Freshness · Traceable to the Source<br>© 2026 MombasaFish</p>
 </footer>
 
+<script>/* honey offer: ends after 31 Jan 2027 (Kenya time), then the 500g jar goes back to 900 */(function(){if(Date.now()<Date.parse('2027-02-01T00:00:00+03:00'))return;document.querySelectorAll('[data-honey-offer]').forEach(function(e){if(e.dataset.price)e.dataset.price='900';else e.innerHTML=e.innerHTML.replace('800','900').replace(/ ?<s>.*?<\/s>/,'');});})();</script>
 <script>
 (function(){
   var WA='254113286336';
