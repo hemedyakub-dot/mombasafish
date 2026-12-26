@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://mombasafish.com/blog</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -651,6 +651,12 @@
   <url>
     <loc>https://mombasafish.com/blog/seaweed-farming-kenya-south-coast</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://mombasafish.com/blog/why-honey-crystallises-how-to-store-honey</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
