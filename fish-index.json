@@ -12,14 +12,14 @@
  },
  {
   "slug": "jodari",
-  "title": "Tuna Fish",
+  "title": "Tuna Steak",
   "sub": "Jodari",
   "price": 1000,
   "unit": "kg",
   "img": "jodari.jpg",
-  "cat": "Whole Fish",
-  "name": "Tuna Fish (Jodari)",
-  "desc": "Deep red, firm, protein-rich meat. Steaks, searing, grilling, or sushi-style."
+  "cat": "Fish Steaks",
+  "name": "Tuna Steak (Jodari)",
+  "desc": "Deep red, firm, protein-rich meat, cut into steaks. For searing, grilling, or sushi-style."
  },
  {
   "slug": "kolekole",
