@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://mombasafish.com/blog</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -711,6 +711,12 @@
   <url>
     <loc>https://mombasafish.com/blog/kenya-marine-fish-catch-2024</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://mombasafish.com/blog/sea-moss-powder-unga-wa-mwani-how-to-use</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
